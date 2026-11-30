@@ -4947,6 +4947,340 @@ addExtraWords("high", "high-y", [
 
 ;
 
+/* ── data/wordbankMore3.js ── */
+// 초등 단어 보강 (저 · 중 · 고 단계마다 100개). wordbankExtra.js의 addExtraWords로 붙인다.
+// 행 형식: [단어, 발음기호, 뜻, 그림, 설명, [[예문, 해석] × 3]]
+// 그림 퀴즈는 같은 단계에서 그림이 겹치는 단어를 빼므로, 저학년 단어의 그림은 겹치지 않게 고른다.
+
+addExtraWords("elementary-low", "el-low-z", [
+  ["hen", "/hen/", "암탉", "🐓", "알을 낳는 엄마 닭이에요.", [["The hen is red.", "그 암탉은 빨간색이에요."], ["A hen lays eggs.", "암탉은 알을 낳아요."], ["I see a hen.", "암탉이 보여요."]]],
+  ["puppy", "/ˈpʌp.i/", "강아지", "🐕", "어린 개예요.", [["The puppy is cute.", "그 강아지는 귀여워요."], ["I have a puppy.", "나는 강아지가 있어요."], ["The puppy can run.", "그 강아지는 달릴 수 있어요."]]],
+  ["kitten", "/ˈkɪt.ən/", "새끼 고양이", "🐈", "어린 고양이예요.", [["The kitten is small.", "그 새끼 고양이는 작아요."], ["My kitten likes milk.", "내 새끼 고양이는 우유를 좋아해요."], ["Look at the kitten!", "새끼 고양이를 봐요!"]]],
+  ["bat", "/bæt/", "박쥐", "🦇", "밤에 날아다니고 거꾸로 매달려 자요.", [["A bat flies at night.", "박쥐는 밤에 날아요."], ["The bat is black.", "그 박쥐는 검은색이에요."], ["I see a bat in the cave.", "동굴에 박쥐가 보여요."]]],
+  ["parrot", "/ˈper.ət/", "앵무새", "🦜", "사람 말을 따라 하는 알록달록한 새예요.", [["The parrot can talk.", "그 앵무새는 말할 수 있어요."], ["My parrot is green.", "내 앵무새는 초록색이에요."], ["The parrot says hello.", "앵무새가 안녕이라고 해요."]]],
+  ["koala", "/koʊˈɑː.lə/", "코알라", "🐨", "나무에 매달려 잠을 많이 자는 동물이에요.", [["The koala is sleepy.", "코알라는 졸려요."], ["A koala eats leaves.", "코알라는 나뭇잎을 먹어요."], ["The koala is in the tree.", "코알라가 나무에 있어요."]]],
+  ["kangaroo", "/ˌkæŋ.ɡəˈruː/", "캥거루", "🦘", "배에 주머니가 있고 껑충껑충 뛰어요.", [["A kangaroo can jump high.", "캥거루는 높이 뛸 수 있어요."], ["The kangaroo has a baby.", "그 캥거루는 새끼가 있어요."], ["I like kangaroos.", "나는 캥거루를 좋아해요."]]],
+  ["crocodile", "/ˈkrɑː.kə.daɪl/", "악어", "🐊", "입이 크고 이빨이 날카로운 동물이에요.", [["The crocodile has big teeth.", "악어는 이빨이 커요."], ["The crocodile is in the river.", "악어가 강에 있어요."], ["Look out! A crocodile!", "조심해요! 악어예요!"]]],
+  ["lizard", "/ˈlɪz.ɚd/", "도마뱀", "🦎", "꼬리가 길고 네 발로 기어 다녀요.", [["The lizard has a long tail.", "도마뱀은 꼬리가 길어요."], ["A lizard is on the rock.", "도마뱀이 바위 위에 있어요."], ["The lizard is fast.", "그 도마뱀은 빨라요."]]],
+  ["worm", "/wɝːm/", "지렁이", "🪱", "땅속에 사는 길고 말랑한 동물이에요.", [["The bird eats a worm.", "새가 지렁이를 먹어요."], ["The worm is long.", "그 지렁이는 길어요."], ["I see a worm after the rain.", "비가 온 뒤에 지렁이가 보여요."]]],
+  ["swan", "/swɑːn/", "백조", "🦢", "목이 길고 하얀 물새예요.", [["The swan is white.", "백조는 하얘요."], ["A swan is on the lake.", "백조가 호수 위에 있어요."], ["The swan has a long neck.", "백조는 목이 길어요."]]],
+  ["hippo", "/ˈhɪp.oʊ/", "하마", "🦛", "몸이 크고 물을 좋아하는 동물이에요.", [["The hippo is very big.", "하마는 아주 커요."], ["A hippo likes water.", "하마는 물을 좋아해요."], ["The hippo opens its mouth.", "하마가 입을 벌려요."]]],
+  ["seal", "/siːl/", "물범", "🦭", "바다에 살고 헤엄을 잘 치는 동물이에요.", [["The seal can swim well.", "물범은 헤엄을 잘 쳐요."], ["A seal eats fish.", "물범은 물고기를 먹어요."], ["The seal is on the ice.", "물범이 얼음 위에 있어요."]]],
+  ["hamster", "/ˈhæm.stɚ/", "햄스터", "🐹", "볼이 통통하고 작은 동물이에요.", [["My hamster is small.", "내 햄스터는 작아요."], ["The hamster eats seeds.", "햄스터가 씨앗을 먹어요."], ["The hamster runs at night.", "햄스터는 밤에 달려요."]]],
+  ["peacock", "/ˈpiː.kɑːk/", "공작새", "🦚", "꼬리를 부채처럼 활짝 펴는 새예요.", [["The peacock is pretty.", "그 공작새는 예뻐요."], ["A peacock has a big tail.", "공작새는 꼬리가 커요."], ["Look at the blue peacock.", "파란 공작새를 봐요."]]],
+  ["eagle", "/ˈiː.ɡəl/", "독수리", "🦅", "하늘 높이 나는 크고 힘센 새예요.", [["The eagle flies high.", "독수리는 높이 날아요."], ["An eagle is a big bird.", "독수리는 큰 새예요."], ["The eagle sees a fish.", "독수리가 물고기를 봐요."]]],
+  ["gorilla", "/ɡəˈrɪl.ə/", "고릴라", "🦍", "힘이 아주 센 커다란 동물이에요.", [["The gorilla is strong.", "고릴라는 힘이 세요."], ["A gorilla eats fruit.", "고릴라는 과일을 먹어요."], ["The gorilla is black.", "그 고릴라는 검은색이에요."]]],
+  ["ladybug", "/ˈleɪ.di.bʌɡ/", "무당벌레", "🐞", "빨간 등에 까만 점이 있는 벌레예요.", [["The ladybug is red.", "무당벌레는 빨간색이에요."], ["A ladybug is on the leaf.", "무당벌레가 잎 위에 있어요."], ["The ladybug can fly.", "무당벌레는 날 수 있어요."]]],
+  ["hedgehog", "/ˈhedʒ.hɑːɡ/", "고슴도치", "🦔", "등에 뾰족한 가시가 있어요.", [["The hedgehog is small.", "고슴도치는 작아요."], ["I see a hedgehog.", "고슴도치가 보여요."], ["The hedgehog sleeps in the day.", "고슴도치는 낮에 자요."]]],
+  ["turkey", "/ˈtɝː.ki/", "칠면조", "🦃", "닭보다 크고 꼬리를 펼치는 새예요.", [["The turkey is a big bird.", "칠면조는 큰 새예요."], ["The turkey can run fast.", "칠면조는 빨리 달릴 수 있어요."], ["There is a turkey on the farm.", "농장에 칠면조가 있어요."]]],
+  ["flamingo", "/fləˈmɪŋ.ɡoʊ/", "홍학", "🦩", "분홍색이고 한 발로 서 있는 새예요.", [["The flamingo is pink.", "홍학은 분홍색이에요."], ["A flamingo has long legs.", "홍학은 다리가 길어요."], ["The flamingo is in the water.", "홍학이 물속에 있어요."]]],
+  ["otter", "/ˈɑː.t̬ɚ/", "수달", "🦦", "강에 살고 물놀이를 좋아하는 동물이에요.", [["The otter is cute.", "수달은 귀여워요."], ["An otter likes fish.", "수달은 물고기를 좋아해요."], ["The otter swims on its back.", "수달이 누워서 헤엄쳐요."]]],
+  ["leopard", "/ˈlep.ɚd/", "표범", "🐆", "몸에 점무늬가 있는 큰 고양잇과 동물이에요.", [["The leopard is fast.", "표범은 빨라요."], ["A leopard can climb a tree.", "표범은 나무에 오를 수 있어요."], ["The leopard has black spots.", "표범은 검은 점이 있어요."]]],
+  ["raccoon", "/ræˈkuːn/", "미국너구리", "🦝", "눈 주위가 까만 동물이에요.", [["The raccoon has a black face.", "그 미국너구리는 얼굴이 까매요."], ["A raccoon comes out at night.", "미국너구리는 밤에 나와요."], ["The raccoon is in the box.", "미국너구리가 상자 안에 있어요."]]],
+  ["lobster", "/ˈlɑːb.stɚ/", "바닷가재", "🦞", "커다란 집게발이 있는 바다 동물이에요.", [["The lobster is red.", "그 바닷가재는 빨간색이에요."], ["A lobster lives in the sea.", "바닷가재는 바다에 살아요."], ["Dad likes lobster.", "아빠는 바닷가재를 좋아해요."]]],
+  ["shrimp", "/ʃrɪmp/", "새우", "🦐", "등이 굽은 작은 바다 동물이에요.", [["I like shrimp.", "나는 새우를 좋아해요."], ["The shrimp is small.", "그 새우는 작아요."], ["There is shrimp in the soup.", "수프에 새우가 있어요."]]],
+  ["squid", "/skwɪd/", "오징어", "🦑", "다리가 열 개인 바다 동물이에요.", [["A squid has ten legs.", "오징어는 다리가 열 개예요."], ["The squid swims fast.", "오징어는 빨리 헤엄쳐요."], ["We eat squid.", "우리는 오징어를 먹어요."]]],
+  ["kiwi", "/ˈkiː.wiː/", "키위", "🥝", "겉은 갈색이고 속은 초록색인 과일이에요.", [["The kiwi is green.", "키위는 초록색이에요."], ["I want a kiwi.", "키위를 먹고 싶어요."], ["Kiwi juice is good.", "키위 주스는 맛있어요."]]],
+  ["coconut", "/ˈkoʊ.kə.nʌt/", "코코넛", "🥥", "껍데기가 딱딱하고 속에 물이 든 열매예요.", [["The coconut is hard.", "코코넛은 딱딱해요."], ["I drink coconut water.", "나는 코코넛 물을 마셔요."], ["A coconut is on the sand.", "코코넛이 모래 위에 있어요."]]],
+  ["cucumber", "/ˈkjuː.kʌm.bɚ/", "오이", "🥒", "길고 아삭아삭한 초록색 채소예요.", [["The cucumber is long.", "그 오이는 길어요."], ["I eat a cucumber.", "나는 오이를 먹어요."], ["Cucumbers are green.", "오이는 초록색이에요."]]],
+  ["peanut", "/ˈpiː.nʌt/", "땅콩", "🥜", "껍질 속에 든 고소한 알맹이예요.", [["I like peanut butter.", "나는 땅콩버터를 좋아해요."], ["The elephant eats a peanut.", "코끼리가 땅콩을 먹어요."], ["This peanut is small.", "이 땅콩은 작아요."]]],
+  ["pie", "/paɪ/", "파이", "🥧", "과일이나 고기를 넣어 구운 음식이에요.", [["I love apple pie.", "나는 사과파이를 아주 좋아해요."], ["The pie is hot.", "그 파이는 뜨거워요."], ["Mom makes a pie.", "엄마가 파이를 만들어요."]]],
+  ["tea", "/tiː/", "마시는 차", "🍵", "찻잎을 따뜻한 물에 넣어 마셔요.", [["Grandma drinks tea.", "할머니는 차를 마셔요."], ["The tea is hot.", "그 차는 뜨거워요."], ["Do you want some tea?", "차 좀 마실래요?"]]],
+  ["hot dog", "/ˈhɑːt ˌdɑːɡ/", "핫도그", "🌭", "길쭉한 빵에 소시지를 넣은 음식이에요.", [["I want a hot dog.", "핫도그를 먹고 싶어요."], ["This hot dog is big.", "이 핫도그는 커요."], ["We eat hot dogs at the park.", "우리는 공원에서 핫도그를 먹어요."]]],
+  ["spaghetti", "/spəˈɡet̬.i/", "스파게티", "🍝", "소스와 함께 먹는 긴 국수예요.", [["I like spaghetti.", "나는 스파게티를 좋아해요."], ["The spaghetti is long.", "스파게티는 길어요."], ["Dad cooks spaghetti.", "아빠가 스파게티를 요리해요."]]],
+  ["waffle", "/ˈwɑː.fəl/", "와플", "🧇", "네모난 무늬가 있는 달콤한 빵이에요.", [["I eat a waffle.", "나는 와플을 먹어요."], ["The waffle has honey on it.", "와플 위에 꿀이 있어요."], ["Waffles are good.", "와플은 맛있어요."]]],
+  ["lollipop", "/ˈlɑː.li.pɑːp/", "막대사탕", "🍭", "막대기에 붙어 있는 사탕이에요.", [["I have a lollipop.", "나는 막대사탕이 있어요."], ["The lollipop is red.", "그 막대사탕은 빨간색이에요."], ["She likes lollipops.", "그녀는 막대사탕을 좋아해요."]]],
+  ["broccoli", "/ˈbrɑː.kəl.i/", "브로콜리", "🥦", "작은 나무처럼 생긴 초록색 채소예요.", [["Broccoli is green.", "브로콜리는 초록색이에요."], ["I can eat broccoli.", "나는 브로콜리를 먹을 수 있어요."], ["It looks like a small tree.", "그것은 작은 나무처럼 생겼어요."]]],
+  ["taco", "/ˈtɑː.koʊ/", "타코", "🌮", "얇은 빵에 고기와 채소를 넣은 멕시코 음식이에요.", [["I like tacos.", "나는 타코를 좋아해요."], ["This taco is hot.", "이 타코는 뜨거워요."], ["We make tacos at home.", "우리는 집에서 타코를 만들어요."]]],
+  ["mango", "/ˈmæŋ.ɡoʊ/", "망고", "🥭", "노랗고 달콤한 과일이에요.", [["The mango is yellow.", "망고는 노란색이에요."], ["I love mango juice.", "나는 망고 주스를 아주 좋아해요."], ["Give me a mango.", "망고 하나 주세요."]]],
+  ["bacon", "/ˈbeɪ.kən/", "베이컨", "🥓", "얇게 썰어 구워 먹는 짭짤한 고기예요.", [["I eat eggs and bacon.", "나는 달걀과 베이컨을 먹어요."], ["The bacon is hot.", "베이컨이 뜨거워요."], ["Dad likes bacon.", "아빠는 베이컨을 좋아해요."]]],
+  ["fries", "/fraɪz/", "감자튀김", "🍟", "감자를 길게 썰어 튀긴 음식이에요.", [["I like fries.", "나는 감자튀김을 좋아해요."], ["The fries are hot.", "감자튀김이 뜨거워요."], ["Can I have some fries?", "감자튀김 좀 먹어도 돼요?"]]],
+  ["lettuce", "/ˈlet̬.ɪs/", "상추", "🥬", "고기를 싸 먹기도 하는 초록색 잎채소예요.", [["Lettuce is green.", "상추는 초록색이에요."], ["The rabbit eats lettuce.", "토끼가 상추를 먹어요."], ["Wash the lettuce, please.", "상추를 씻어 주세요."]]],
+  ["sushi", "/ˈsuː.ʃi/", "초밥", "🍣", "밥 위에 생선을 올린 음식이에요.", [["I eat sushi with my dad.", "나는 아빠와 초밥을 먹어요."], ["Sushi has rice and fish.", "초밥에는 밥과 생선이 있어요."], ["This sushi is good.", "이 초밥은 맛있어요."]]],
+  ["pretzel", "/ˈpret.səl/", "프레첼", "🥨", "매듭처럼 꼬아서 구운 빵이에요.", [["I want a pretzel.", "프레첼을 먹고 싶어요."], ["The pretzel has salt on it.", "프레첼 위에 소금이 있어요."], ["This pretzel is big.", "이 프레첼은 커요."]]],
+  ["avocado", "/ˌɑː.vəˈkɑː.doʊ/", "아보카도", "🥑", "속이 부드럽고 큰 씨가 있는 초록색 열매예요.", [["The avocado is soft.", "그 아보카도는 부드러워요."], ["Cut the avocado.", "아보카도를 잘라요."], ["It has one big seed.", "그것은 큰 씨가 하나 있어요."]]],
+  ["pan", "/pæn/", "프라이팬", "🍳", "달걀을 부칠 때 쓰는 납작한 조리 도구예요.", [["The pan is hot.", "프라이팬이 뜨거워요."], ["There is an egg in the pan.", "프라이팬에 달걀이 있어요."], ["Wash the pan.", "프라이팬을 씻어요."]]],
+  ["pot", "/pɑːt/", "냄비", "🥘", "국이나 찌개를 끓이는 그릇이에요.", [["The soup is in the pot.", "수프가 냄비에 있어요."], ["This pot is big.", "이 냄비는 커요."], ["The pot is hot.", "냄비가 뜨거워요."]]],
+  ["net", "/net/", "그물", "🥅", "실을 엮어 만들어 공이나 물고기를 잡아요.", [["The ball is in the net.", "공이 그물 안에 있어요."], ["He has a big net.", "그는 큰 그물을 가지고 있어요."], ["The fish is in the net.", "물고기가 그물에 있어요."]]],
+  ["broom", "/bruːm/", "빗자루", "🧹", "바닥을 쓸 때 쓰는 도구예요.", [["I have a broom.", "나는 빗자루를 가지고 있어요."], ["The witch rides a broom.", "마녀가 빗자루를 타요."], ["Give me the broom, please.", "빗자루 좀 주세요."]]],
+  ["hammer", "/ˈhæm.ɚ/", "망치", "🔨", "못을 박을 때 쓰는 도구예요.", [["Dad has a hammer.", "아빠는 망치가 있어요."], ["The hammer is heavy.", "망치는 무거워요."], ["Put the hammer in the box.", "망치를 상자에 넣어요."]]],
+  ["ladder", "/ˈlæd.ɚ/", "사다리", "🪜", "높은 곳에 올라갈 때 써요.", [["Go up the ladder.", "사다리를 올라가요."], ["The ladder is tall.", "그 사다리는 높아요."], ["Dad is on the ladder.", "아빠가 사다리 위에 있어요."]]],
+  ["candle", "/ˈkæn.dəl/", "양초", "🕯️", "불을 붙여 어두운 곳을 밝혀요.", [["Blow out the candle.", "촛불을 불어서 꺼요."], ["There are five candles on the cake.", "케이크에 초가 다섯 개 있어요."], ["The candle is white.", "그 양초는 하얀색이에요."]]],
+  ["watch", "/wɑːtʃ/", "손목시계", "⌚", "손목에 차는 작은 시계예요.", [["I have a new watch.", "나는 새 손목시계가 있어요."], ["My watch is blue.", "내 손목시계는 파란색이에요."], ["Look at your watch.", "네 손목시계를 봐."]]],
+  ["ring", "/rɪŋ/", "반지", "💍", "손가락에 끼는 동그란 장신구예요.", [["Mom has a ring.", "엄마는 반지가 있어요."], ["The ring is small.", "그 반지는 작아요."], ["I like your ring.", "네 반지가 마음에 들어."]]],
+  ["necklace", "/ˈnek.ləs/", "목걸이", "📿", "목에 거는 장신구예요.", [["This is a pretty necklace.", "이것은 예쁜 목걸이예요."], ["Mom has a long necklace.", "엄마는 긴 목걸이가 있어요."], ["I made a necklace.", "나는 목걸이를 만들었어요."]]],
+  ["sneakers", "/ˈsniː.kɚz/", "운동화", "👟", "달리거나 운동할 때 신는 신발이에요.", [["My sneakers are white.", "내 운동화는 하얀색이에요."], ["I run in my sneakers.", "나는 운동화를 신고 달려요."], ["These sneakers are new.", "이 운동화는 새것이에요."]]],
+  ["sandals", "/ˈsæn.dəlz/", "샌들", "👡", "여름에 신는 시원한 신발이에요.", [["I have pink sandals.", "나는 분홍색 샌들이 있어요."], ["Her sandals are pretty.", "그녀의 샌들은 예뻐요."], ["My sandals are wet.", "내 샌들이 젖었어요."]]],
+  ["paper", "/ˈpeɪ.pɚ/", "종이", "📄", "글을 쓰거나 그림을 그리는 얇은 것이에요.", [["I draw on paper.", "나는 종이에 그림을 그려요."], ["Cut the paper.", "종이를 잘라요."], ["I need white paper.", "하얀 종이가 필요해요."]]],
+  ["toothbrush", "/ˈtuːθ.brʌʃ/", "칫솔", "🪥", "이를 닦을 때 쓰는 솔이에요.", [["This is my toothbrush.", "이것은 내 칫솔이에요."], ["My toothbrush is green.", "내 칫솔은 초록색이에요."], ["I need a new toothbrush.", "새 칫솔이 필요해요."]]],
+  ["sponge", "/spʌndʒ/", "스펀지", "🧽", "물을 잘 빨아들이는 말랑한 것이에요.", [["The sponge is soft.", "스펀지는 부드러워요."], ["The sponge is wet.", "스펀지가 젖었어요."], ["I have a yellow sponge.", "나는 노란 스펀지가 있어요."]]],
+  ["truck", "/trʌk/", "트럭", "🚚", "짐을 많이 싣는 큰 차예요.", [["The truck is big.", "그 트럭은 커요."], ["He drives a truck.", "그는 트럭을 운전해요."], ["I have a toy truck.", "나는 장난감 트럭이 있어요."]]],
+  ["tractor", "/ˈtræk.tɚ/", "트랙터", "🚜", "농장에서 일하는 힘센 차예요.", [["The tractor is slow.", "트랙터는 느려요."], ["Grandpa has a red tractor.", "할아버지는 빨간 트랙터가 있어요."], ["The tractor is on the farm.", "트랙터가 농장에 있어요."]]],
+  ["helicopter", "/ˈhel.əˌkɑːp.tɚ/", "헬리콥터", "🚁", "위에 달린 날개가 빙글빙글 돌아서 날아요.", [["The helicopter is loud.", "헬리콥터는 시끄러워요."], ["Look! A helicopter!", "봐! 헬리콥터야!"], ["The helicopter is in the sky.", "헬리콥터가 하늘에 있어요."]]],
+  ["rocket", "/ˈrɑː.kɪt/", "로켓", "🚀", "우주로 슝 날아가요.", [["The rocket goes up.", "로켓이 올라가요."], ["I want to ride a rocket.", "나는 로켓을 타고 싶어요."], ["The rocket is very fast.", "로켓은 아주 빨라요."]]],
+  ["ambulance", "/ˈæm.bjə.ləns/", "구급차", "🚑", "아픈 사람을 병원으로 데려가는 차예요.", [["Call an ambulance!", "구급차를 불러요!"], ["The ambulance is white.", "구급차는 하얀색이에요."], ["The ambulance goes fast.", "구급차는 빨리 가요."]]],
+  ["motorcycle", "/ˈmoʊ.t̬ɚˌsaɪ.kəl/", "오토바이", "🏍️", "바퀴가 두 개이고 엔진이 있어요.", [["The motorcycle is fast.", "그 오토바이는 빨라요."], ["My uncle has a motorcycle.", "삼촌은 오토바이가 있어요."], ["I see a black motorcycle.", "검은 오토바이가 보여요."]]],
+  ["fire truck", "/ˈfaɪr ˌtrʌk/", "소방차", "🚒", "불을 끄러 가는 빨간 차예요.", [["The fire truck is red.", "소방차는 빨간색이에요."], ["I hear a fire truck.", "소방차 소리가 들려요."], ["The fire truck has a long ladder.", "소방차에는 긴 사다리가 있어요."]]],
+  ["scooter", "/ˈskuː.t̬ɚ/", "킥보드", "🛴", "한 발로 밀면서 타는 탈것이에요.", [["I ride my scooter.", "나는 킥보드를 타요."], ["My scooter is blue.", "내 킥보드는 파란색이에요."], ["Let's ride our scooters.", "우리 킥보드 타자."]]],
+  ["skateboard", "/ˈskeɪt.bɔːrd/", "스케이트보드", "🛹", "판에 바퀴가 달려 서서 타요.", [["He has a skateboard.", "그는 스케이트보드가 있어요."], ["My skateboard is fast.", "내 스케이트보드는 빨라요."], ["I can ride a skateboard.", "나는 스케이트보드를 탈 수 있어요."]]],
+  ["sled", "/sled/", "썰매", "🛷", "눈이나 얼음 위에서 미끄러지며 타요.", [["I ride a sled in the snow.", "나는 눈 위에서 썰매를 타요."], ["The sled is fast.", "그 썰매는 빨라요."], ["Santa has a big sled.", "산타는 큰 썰매가 있어요."]]],
+  ["trumpet", "/ˈtrʌm.pət/", "트럼펫", "🎺", "입으로 불어서 소리를 내는 악기예요.", [["He plays the trumpet.", "그는 트럼펫을 연주해요."], ["The trumpet is loud.", "트럼펫은 소리가 커요."], ["I like the trumpet.", "나는 트럼펫을 좋아해요."]]],
+  ["violin", "/ˌvaɪəˈlɪn/", "바이올린", "🎻", "활로 줄을 켜서 소리를 내는 악기예요.", [["She plays the violin.", "그녀는 바이올린을 연주해요."], ["My violin is brown.", "내 바이올린은 갈색이에요."], ["Listen to the violin.", "바이올린 소리를 들어 봐요."]]],
+  ["microphone", "/ˈmaɪ.krə.foʊn/", "마이크", "🎙️", "목소리를 크게 해 주는 기계예요.", [["I sing with a microphone.", "나는 마이크를 들고 노래해요."], ["Give me the microphone.", "마이크를 주세요."], ["The microphone is on.", "마이크가 켜져 있어요."]]],
+  ["radio", "/ˈreɪ.di.oʊ/", "라디오", "📻", "소리로 방송을 듣는 기계예요.", [["Grandpa listens to the radio.", "할아버지는 라디오를 들어요."], ["The radio is old.", "그 라디오는 오래됐어요."], ["There is a song on the radio.", "라디오에서 노래가 나와요."]]],
+  ["magnet", "/ˈmæɡ.nət/", "자석", "🧲", "쇠로 된 물건을 끌어당겨요.", [["I have a magnet.", "나는 자석이 있어요."], ["The magnet is red and blue.", "자석은 빨간색과 파란색이에요."], ["Put the magnet on the door.", "문에 자석을 붙여요."]]],
+  ["flashlight", "/ˈflæʃ.laɪt/", "손전등", "🔦", "손에 들고 어두운 곳을 비춰요.", [["I have a flashlight.", "나는 손전등이 있어요."], ["Take a flashlight at night.", "밤에는 손전등을 가져가요."], ["This flashlight is small.", "이 손전등은 작아요."]]],
+  ["anchor", "/ˈæŋ.kɚ/", "닻", "⚓", "배가 떠내려가지 않게 물속에 내려요.", [["The boat has an anchor.", "그 배에는 닻이 있어요."], ["The anchor is heavy.", "닻은 무거워요."], ["The anchor is in the sea.", "닻이 바닷속에 있어요."]]],
+  ["dice", "/daɪs/", "주사위", "🎲", "1부터 6까지 점이 있고 굴려서 놀아요.", [["Roll the dice.", "주사위를 굴려요."], ["The dice are white.", "주사위들은 하얀색이에요."], ["We play with dice.", "우리는 주사위로 놀아요."]]],
+  ["teddy bear", "/ˈted.i ˌber/", "곰 인형", "🧸", "꼭 껴안고 자는 폭신한 인형이에요.", [["I sleep with my teddy bear.", "나는 곰 인형과 함께 자요."], ["My teddy bear is soft.", "내 곰 인형은 부드러워요."], ["This teddy bear is brown.", "이 곰 인형은 갈색이에요."]]],
+  ["medal", "/ˈmed.əl/", "메달", "🏅", "잘한 사람에게 주는, 목에 거는 상이에요.", [["I have a medal.", "나는 메달이 있어요."], ["She gets a medal.", "그녀가 메달을 받아요."], ["Look at my medal!", "내 메달을 봐!"]]],
+  ["trophy", "/ˈtroʊ.fi/", "트로피", "🏆", "이긴 사람에게 주는 컵 모양의 상이에요.", [["We have a big trophy.", "우리는 큰 트로피가 있어요."], ["The trophy is on the table.", "트로피가 탁자 위에 있어요."], ["I want that trophy.", "저 트로피를 갖고 싶어요."]]],
+  ["pirate", "/ˈpaɪ.rət/", "해적", "🏴‍☠️", "바다에서 배를 타고 보물을 찾아다녀요.", [["The pirate has a ship.", "그 해적은 배가 있어요."], ["I am a pirate!", "나는 해적이다!"], ["The pirate has a black hat.", "해적은 검은 모자가 있어요."]]],
+  ["clown", "/klaʊn/", "광대", "🤡", "빨간 코를 달고 사람들을 웃겨 줘요.", [["The clown is funny.", "그 광대는 웃겨요."], ["The clown has a red nose.", "광대는 코가 빨개요."], ["The clown has a balloon.", "광대가 풍선을 들고 있어요."]]],
+  ["wizard", "/ˈwɪz.ɚd/", "마법사", "🧙", "지팡이를 들고 마법을 부려요.", [["The wizard has a tall hat.", "마법사는 높은 모자를 썼어요."], ["The wizard is old.", "그 마법사는 나이가 많아요."], ["I want to be a wizard.", "나는 마법사가 되고 싶어요."]]],
+  ["fairy", "/ˈfer.i/", "요정", "🧚", "날개가 달린, 이야기 속 작은 사람이에요.", [["The fairy can fly.", "요정은 날 수 있어요."], ["The fairy is very small.", "요정은 아주 작아요."], ["I like fairy stories.", "나는 요정 이야기를 좋아해요."]]],
+  ["mermaid", "/ˈmɝː.meɪd/", "인어", "🧜‍♀️", "위는 사람, 아래는 물고기 모습이에요.", [["The mermaid lives in the sea.", "인어는 바다에 살아요."], ["The mermaid has long hair.", "인어는 머리가 길어요."], ["The mermaid sings a song.", "인어가 노래를 불러요."]]],
+  ["angel", "/ˈeɪn.dʒəl/", "천사", "👼", "하얀 날개가 있고 착한 일을 해요.", [["The angel has wings.", "천사는 날개가 있어요."], ["I draw an angel.", "나는 천사를 그려요."], ["The baby is like an angel.", "그 아기는 천사 같아요."]]],
+  ["alien", "/ˈeɪ.li.ən/", "외계인", "👽", "지구 밖 다른 별에서 온 생명체예요.", [["The alien is green.", "그 외계인은 초록색이에요."], ["An alien comes from the sky.", "외계인이 하늘에서 와요."], ["Hello, alien!", "안녕, 외계인!"]]],
+  ["superhero", "/ˈsuː.pɚˌhɪr.oʊ/", "슈퍼히어로", "🦸", "특별한 힘으로 사람들을 도와줘요.", [["The superhero can fly.", "슈퍼히어로는 날 수 있어요."], ["My dad is my superhero.", "아빠는 나의 슈퍼히어로예요."], ["I like superhero movies.", "나는 슈퍼히어로 영화를 좋아해요."]]],
+  ["rose", "/roʊz/", "장미", "🌹", "줄기에 가시가 있는 예쁜 꽃이에요.", [["The rose is red.", "그 장미는 빨간색이에요."], ["I give Mom a rose.", "나는 엄마에게 장미를 드려요."], ["This rose smells good.", "이 장미는 향기가 좋아요."]]],
+  ["tulip", "/ˈtuː.lɪp/", "튤립", "🌷", "봄에 피는, 컵처럼 생긴 꽃이에요.", [["The tulip is pink.", "그 튤립은 분홍색이에요."], ["I like yellow tulips.", "나는 노란 튤립을 좋아해요."], ["There are ten tulips.", "튤립이 열 송이 있어요."]]],
+  ["sunflower", "/ˈsʌn.flaʊ.ɚ/", "해바라기", "🌻", "키가 크고 해를 닮은 노란 꽃이에요.", [["The sunflower is tall.", "해바라기는 키가 커요."], ["Sunflowers are yellow.", "해바라기는 노란색이에요."], ["I draw a sunflower.", "나는 해바라기를 그려요."]]],
+  ["cactus", "/ˈkæk.təs/", "선인장", "🌵", "사막에 살고 가시가 있는 식물이에요.", [["Don't touch the cactus.", "선인장을 만지지 마세요."], ["The cactus is green.", "선인장은 초록색이에요."], ["I have a small cactus.", "나는 작은 선인장이 있어요."]]],
+  ["clover", "/ˈkloʊ.vɚ/", "클로버", "🍀", "잎이 네 장이면 행운을 준다고 해요.", [["I find a clover.", "나는 클로버를 찾아요."], ["The clover has four leaves.", "그 클로버는 잎이 네 장이에요."], ["Clovers are green.", "클로버는 초록색이에요."]]],
+  ["thirsty", "/ˈθɝː.sti/", "목마른", "🥵", "물을 마시고 싶은 느낌이에요.", [["I am thirsty.", "나는 목말라요."], ["The dog is thirsty.", "그 개는 목이 말라요."], ["Are you thirsty?", "목마르니?"]]],
+  ["yawn", "/jɑːn/", "하품하다", "🥱", "졸릴 때 입을 크게 벌리고 숨을 쉬어요.", [["I yawn at night.", "나는 밤에 하품해요."], ["The cat yawns.", "고양이가 하품해요."], ["Don't yawn, please.", "하품하지 마세요."]]],
+  ["wink", "/wɪŋk/", "윙크하다", "😉", "한쪽 눈만 살짝 감았다 떠요.", [["Can you wink?", "윙크할 수 있어?"], ["She winks at me.", "그녀가 나에게 윙크해요."], ["I can wink with one eye.", "나는 한쪽 눈으로 윙크할 수 있어요."]]],
+  ["point", "/pɔɪnt/", "가리키다", "👆", "손가락으로 어떤 것을 콕 짚어요.", [["Point to the star.", "별을 가리켜 봐요."], ["I point to my nose.", "나는 내 코를 가리켜요."], ["Point to the red ball.", "빨간 공을 가리켜 봐요."]]],
+  ["zero", "/ˈzɪr.oʊ/", "영, 0", "0️⃣", "아무것도 없다는 뜻의 숫자예요.", [["I have zero cookies.", "나는 쿠키가 하나도 없어요."], ["Zero comes before one.", "0은 1 앞에 와요."], ["Three, two, one, zero!", "셋, 둘, 하나, 영!"]]],
+]);
+
+addExtraWords("elementary-mid", "el-mid-z", [
+  ["parents", "/ˈper.ənts/", "부모님", "👫", "엄마와 아빠를 함께 부르는 말이에요.", [["I love my parents.", "나는 부모님을 사랑해요."], ["My parents are kind.", "우리 부모님은 친절하세요."], ["Her parents are teachers.", "그녀의 부모님은 선생님이에요."]]],
+  ["son", "/sʌn/", "아들", "👦", "부모의 남자아이예요.", [["They have one son.", "그들은 아들이 한 명 있어요."], ["Her son is ten.", "그녀의 아들은 열 살이에요."], ["My son likes soccer.", "내 아들은 축구를 좋아해요."]]],
+  ["daughter", "/ˈdɑː.t̬ɚ/", "딸", "👧", "부모의 여자아이예요.", [["He has two daughters.", "그는 딸이 두 명 있어요."], ["Their daughter is tall.", "그들의 딸은 키가 커요."], ["My daughter plays the piano.", "내 딸은 피아노를 쳐요."]]],
+  ["husband", "/ˈhʌz.bənd/", "남편", "🤵", "결혼한 부부 중 남자예요.", [["Her husband is a cook.", "그녀의 남편은 요리사예요."], ["My aunt and her husband live here.", "이모와 이모부는 여기 살아요."], ["Her husband is very funny.", "그녀의 남편은 아주 재미있어요."]]],
+  ["wife", "/waɪf/", "아내", "👰", "결혼한 부부 중 여자예요.", [["His wife is a doctor.", "그의 아내는 의사예요."], ["My uncle loves his wife.", "삼촌은 아내를 사랑해요."], ["His wife sings well.", "그의 아내는 노래를 잘해요."]]],
+  ["birthday", "/ˈbɝːθ.deɪ/", "생일", "🎂", "태어난 날을 축하하는 날이에요.", [["Happy birthday!", "생일 축하해!"], ["My birthday is in May.", "내 생일은 5월이에요."], ["When is your birthday?", "네 생일은 언제야?"]]],
+  ["bedroom", "/ˈbed.ruːm/", "침실", "🛏️", "침대가 있고 잠을 자는 방이에요.", [["My bedroom is small.", "내 침실은 작아요."], ["There are two bedrooms in my house.", "우리 집에는 침실이 두 개 있어요."], ["Clean your bedroom.", "네 침실을 청소해."]]],
+  ["shower", "/ˈʃaʊ.ɚ/", "샤워", "🚿", "서서 물을 맞으며 몸을 씻는 거예요.", [["I take a shower every day.", "나는 매일 샤워해요."], ["He is in the shower.", "그는 샤워 중이에요."], ["Take a warm shower.", "따뜻하게 샤워해."]]],
+  ["bathtub", "/ˈbæθ.tʌb/", "욕조", "🛁", "물을 받아 몸을 담그는 큰 통이에요.", [["The bathtub is full of water.", "욕조에 물이 가득해요."], ["The baby is in the bathtub.", "아기가 욕조에 있어요."], ["We have a white bathtub.", "우리는 하얀 욕조가 있어요."]]],
+  ["toilet", "/ˈtɔɪ.lət/", "변기", "🚽", "화장실에서 볼일을 볼 때 앉는 곳이에요.", [["The toilet is clean.", "변기가 깨끗해요."], ["Don't put paper cups in the toilet.", "변기에 종이컵을 넣지 마세요."], ["Dad is cleaning the toilet.", "아빠가 변기를 청소하고 있어요."]]],
+  ["garage", "/ɡəˈrɑːʒ/", "차고", "🚘", "집에 있는, 차를 세워 두는 곳이에요.", [["Dad's car is in the garage.", "아빠 차는 차고에 있어요."], ["My bike is in the garage, too.", "내 자전거도 차고에 있어요."], ["Open the garage door.", "차고 문을 열어요."]]],
+  ["corner", "/ˈkɔːr.nɚ/", "모퉁이, 구석", "📐", "두 길이나 두 벽이 만나는 곳이에요.", [["Turn left at the corner.", "모퉁이에서 왼쪽으로 도세요."], ["The chair is in the corner.", "의자가 구석에 있어요."], ["The bakery is on the corner.", "빵집은 모퉁이에 있어요."]]],
+  ["stadium", "/ˈsteɪ.di.əm/", "경기장", "🏟️", "많은 사람이 운동 경기를 보는 큰 곳이에요.", [["The stadium is very big.", "그 경기장은 아주 커요."], ["We watch baseball at the stadium.", "우리는 경기장에서 야구를 봐요."], ["The stadium is full today.", "오늘 경기장이 꽉 찼어요."]]],
+  ["theater", "/ˈθiː.ə.t̬ɚ/", "극장", "🎭", "연극이나 영화를 보는 곳이에요.", [["Let's go to the theater.", "극장에 가자."], ["The theater is dark.", "극장 안은 어두워요."], ["Turn off your phone in the theater.", "극장에서는 전화기를 꺼 주세요."]]],
+  ["aquarium", "/əˈkwer.i.əm/", "수족관", "🐠", "물속 동물들을 볼 수 있는 곳이에요.", [["We saw a shark at the aquarium.", "우리는 수족관에서 상어를 봤어요."], ["I like the aquarium.", "나는 수족관을 좋아해요."], ["The aquarium opens at ten.", "수족관은 열 시에 열어요."]]],
+  ["supermarket", "/ˈsuː.pɚˌmɑːr.kɪt/", "슈퍼마켓", "🛒", "음식과 여러 물건을 파는 큰 가게예요.", [["Mom is at the supermarket.", "엄마는 슈퍼마켓에 계세요."], ["We buy fruit at the supermarket.", "우리는 슈퍼마켓에서 과일을 사요."], ["Is there a supermarket near here?", "이 근처에 슈퍼마켓이 있나요?"]]],
+  ["cafe", "/kæfˈeɪ/", "카페", "☕", "음료와 케이크를 먹을 수 있는 가게예요.", [["We drink juice at the cafe.", "우리는 카페에서 주스를 마셔요."], ["The cafe is next to the bank.", "카페는 은행 옆에 있어요."], ["This cafe has good cake.", "이 카페는 케이크가 맛있어요."]]],
+  ["traffic light", "/ˈtræf.ɪk ˌlaɪt/", "신호등", "🚦", "빨간불과 초록불로 멈추고 가는 때를 알려 줘요.", [["Stop at the traffic light.", "신호등에서 멈춰요."], ["The traffic light is green.", "신호등이 초록불이에요."], ["Turn right at the traffic light.", "신호등에서 오른쪽으로 도세요."]]],
+  ["road", "/roʊd/", "도로", "🛣️", "차와 자전거가 다니는 길이에요.", [["There are many cars on the road.", "도로에 차가 많아요."], ["Don't play on the road.", "도로에서 놀지 마세요."], ["This road goes to the beach.", "이 도로는 해변으로 이어져요."]]],
+  ["volleyball", "/ˈvɑː.li.bɑːl/", "배구", "🏐", "손으로 공을 쳐서 그물 너머로 넘기는 운동이에요.", [["We play volleyball at the beach.", "우리는 해변에서 배구를 해요."], ["She is good at volleyball.", "그녀는 배구를 잘해요."], ["Volleyball is fun.", "배구는 재미있어요."]]],
+  ["golf", "/ɡɑːlf/", "골프", "⛳", "긴 막대로 작은 공을 쳐서 구멍에 넣어요.", [["Grandpa plays golf.", "할아버지는 골프를 치세요."], ["A golf ball is small.", "골프공은 작아요."], ["Golf is not easy.", "골프는 쉽지 않아요."]]],
+  ["bowling", "/ˈboʊ.lɪŋ/", "볼링", "🎳", "큰 공을 굴려 핀을 쓰러뜨리는 운동이에요.", [["Let's go bowling.", "볼링 치러 가자."], ["The bowling ball is heavy.", "볼링공은 무거워요."], ["My family likes bowling.", "우리 가족은 볼링을 좋아해요."]]],
+  ["boxing", "/ˈbɑːk.sɪŋ/", "권투", "🥊", "두꺼운 장갑을 끼고 겨루는 운동이에요.", [["He learns boxing.", "그는 권투를 배워요."], ["You need gloves for boxing.", "권투를 하려면 장갑이 필요해요."], ["Boxing is a hard sport.", "권투는 힘든 운동이에요."]]],
+  ["surfing", "/ˈsɝː.fɪŋ/", "파도타기, 서핑", "🏄", "판 위에 서서 파도를 타는 운동이에요.", [["She goes surfing in summer.", "그녀는 여름에 서핑하러 가요."], ["Surfing looks fun.", "서핑은 재미있어 보여요."], ["We can go surfing at this beach.", "이 해변에서 서핑할 수 있어요."]]],
+  ["fishing", "/ˈfɪʃ.ɪŋ/", "낚시", "🎣", "낚싯대로 물고기를 잡는 거예요.", [["I go fishing with my dad.", "나는 아빠와 낚시하러 가요."], ["Fishing is my hobby.", "낚시는 내 취미예요."], ["We went fishing at the lake.", "우리는 호수에 낚시하러 갔어요."]]],
+  ["race", "/reɪs/", "경주", "🏁", "누가 더 빠른지 겨루는 거예요.", [["Let's have a race!", "우리 경주하자!"], ["He won the race.", "그가 경주에서 이겼어요."], ["The race starts at two.", "경주는 두 시에 시작해요."]]],
+  ["team", "/tiːm/", "팀", "🤝", "함께 힘을 모아 경기하거나 일하는 사람들이에요.", [["Our team won the game.", "우리 팀이 경기에서 이겼어요."], ["I am on the soccer team.", "나는 축구팀이에요."], ["There are five students on our team.", "우리 팀에는 학생이 다섯 명 있어요."]]],
+  ["coach", "/koʊtʃ/", "코치", "📣", "선수들에게 운동을 가르치는 사람이에요.", [["The coach helps our team.", "코치님이 우리 팀을 도와주세요."], ["Listen to your coach.", "코치님 말씀을 들어."], ["She is our tennis coach.", "그녀는 우리 테니스 코치예요."]]],
+  ["steak", "/steɪk/", "스테이크", "🥩", "두껍게 썰어 구운 고기예요.", [["I want a steak for dinner.", "저녁으로 스테이크를 먹고 싶어요."], ["This steak is delicious.", "이 스테이크는 맛있어요."], ["Dad cooks steak on Sunday.", "아빠는 일요일에 스테이크를 구워요."]]],
+  ["curry", "/ˈkɝː.i/", "카레", "🍛", "향신료로 만든 소스를 밥과 함께 먹어요.", [["The curry is spicy.", "그 카레는 매워요."], ["I eat curry with rice.", "나는 카레를 밥과 함께 먹어요."], ["Mom makes good curry.", "엄마는 카레를 맛있게 만드세요."]]],
+  ["cereal", "/ˈsɪr.i.əl/", "시리얼", "🥣", "아침에 우유에 말아 먹는 음식이에요.", [["I eat cereal for breakfast.", "나는 아침으로 시리얼을 먹어요."], ["Pour some milk on the cereal.", "시리얼에 우유를 부어요."], ["This cereal is sweet.", "이 시리얼은 달아요."]]],
+  ["blueberry", "/ˈbluːˌber.i/", "블루베리", "🫐", "작고 동그란 파란색 열매예요.", [["I like blueberry pancakes.", "나는 블루베리 팬케이크를 좋아해요."], ["This blueberry is sweet.", "이 블루베리는 달아요."], ["We picked blueberries on the farm.", "우리는 농장에서 블루베리를 땄어요."]]],
+  ["sugar", "/ˈʃʊɡ.ɚ/", "설탕", "🍬", "음식을 달게 만드는 하얀 가루예요.", [["Add some sugar.", "설탕을 좀 넣어요."], ["Sugar is sweet.", "설탕은 달아요."], ["There is no sugar in this tea.", "이 차에는 설탕이 없어요."]]],
+  ["sauce", "/sɑːs/", "소스", "🥫", "음식에 뿌리거나 찍어 먹는 거예요.", [["I like tomato sauce.", "나는 토마토소스를 좋아해요."], ["This sauce is salty.", "이 소스는 짜요."], ["Put the sauce on the noodles.", "국수에 소스를 올려요."]]],
+  ["menu", "/ˈmen.juː/", "메뉴판", "📋", "식당에서 파는 음식이 적혀 있어요.", [["Can I see the menu?", "메뉴판을 볼 수 있을까요?"], ["What is on the menu?", "메뉴판에 뭐가 있어요?"], ["The menu has many pictures.", "메뉴판에 사진이 많아요."]]],
+  ["knife", "/naɪf/", "칼", "🔪", "음식을 자를 때 쓰는 날카로운 도구예요.", [["Be careful with the knife.", "칼을 조심해."], ["The knife is sharp.", "그 칼은 날카로워요."], ["Cut the bread with a knife.", "칼로 빵을 잘라요."]]],
+  ["bottle", "/ˈbɑː.t̬əl/", "병", "🍾", "물이나 주스를 담는, 목이 좁은 그릇이에요.", [["I have a water bottle.", "나는 물병이 있어요."], ["The bottle is empty.", "그 병은 비어 있어요."], ["Open the bottle, please.", "병을 열어 주세요."]]],
+  ["elbow", "/ˈel.boʊ/", "팔꿈치", "💪", "팔이 접히는 가운데 부분이에요.", [["My elbow hurts.", "팔꿈치가 아파요."], ["Touch your elbow.", "팔꿈치를 만져 봐."], ["He fell and hurt his elbow.", "그는 넘어져서 팔꿈치를 다쳤어요."]]],
+  ["bone", "/boʊn/", "뼈", "🦴", "몸속에서 몸을 받쳐 주는 딱딱한 부분이에요.", [["My dog likes bones.", "우리 개는 뼈를 좋아해요."], ["Milk is good for your bones.", "우유는 뼈에 좋아요."], ["This fish has many bones.", "이 생선은 가시가 많아요."]]],
+  ["back", "/bæk/", "등", "🎒", "몸의 뒤쪽, 어깨 아래에서 허리까지예요.", [["My back hurts.", "등이 아파요."], ["The baby is on her back.", "아기가 그녀의 등에 업혀 있어요."], ["The turtle has a hard back.", "거북이는 등이 딱딱해요."]]],
+  ["skin", "/skɪn/", "피부", "🤚", "몸의 겉을 덮고 있어요.", [["The baby has soft skin.", "아기는 피부가 부드러워요."], ["Too much sun is bad for your skin.", "햇볕을 너무 많이 쬐면 피부에 나빠요."], ["A frog has wet skin.", "개구리는 피부가 축축해요."]]],
+  ["bandage", "/ˈbæn.dɪdʒ/", "반창고, 붕대", "🩹", "다친 곳을 덮어 주는 거예요.", [["I need a bandage.", "반창고가 필요해요."], ["Put a bandage on your finger.", "손가락에 반창고를 붙여."], ["The nurse has a bandage.", "간호사 선생님이 붕대를 가지고 계세요."]]],
+  ["mask", "/mæsk/", "마스크, 가면", "😷", "얼굴을 가리려고 쓰는 거예요.", [["Wear a mask when you are sick.", "아플 때는 마스크를 써요."], ["He has a tiger mask.", "그는 호랑이 가면이 있어요."], ["My mask is white.", "내 마스크는 하얀색이에요."]]],
+  ["sweater", "/ˈswet̬.ɚ/", "스웨터", "🧶", "털실로 짠 따뜻한 옷이에요.", [["This sweater is warm.", "이 스웨터는 따뜻해요."], ["Grandma made my sweater.", "할머니가 내 스웨터를 만들어 주셨어요."], ["Wear a sweater today.", "오늘은 스웨터를 입어."]]],
+  ["jeans", "/dʒiːnz/", "청바지", "👖", "파란색의 질긴 천으로 만든 바지예요.", [["I like blue jeans.", "나는 파란 청바지를 좋아해요."], ["These jeans are too long.", "이 청바지는 너무 길어요."], ["She is wearing jeans.", "그녀는 청바지를 입고 있어요."]]],
+  ["shorts", "/ʃɔːrts/", "반바지", "🩳", "길이가 무릎 정도까지 오는 짧은 바지예요.", [["I wear shorts in summer.", "나는 여름에 반바지를 입어요."], ["His shorts are red.", "그의 반바지는 빨간색이에요."], ["Where are my shorts?", "내 반바지 어디 있어요?"]]],
+  ["swimsuit", "/ˈswɪm.suːt/", "수영복", "🩱", "수영할 때 입는 옷이에요.", [["Bring your swimsuit.", "수영복을 가져와."], ["My swimsuit is wet.", "내 수영복이 젖었어요."], ["I got a new swimsuit.", "나는 새 수영복이 생겼어요."]]],
+  ["earring", "/ˈɪr.ɪŋ/", "귀걸이", "👂", "귀에 다는 장신구예요.", [["Mom lost an earring.", "엄마가 귀걸이 한 짝을 잃어버리셨어요."], ["Her earrings are pretty.", "그녀의 귀걸이는 예뻐요."], ["This earring is gold.", "이 귀걸이는 금이에요."]]],
+  ["slippers", "/ˈslɪp.ɚz/", "슬리퍼", "🩴", "집 안에서 편하게 신는 신발이에요.", [["Put on your slippers.", "슬리퍼를 신어."], ["My slippers are soft.", "내 슬리퍼는 폭신해요."], ["Where are Dad's slippers?", "아빠 슬리퍼는 어디 있어요?"]]],
+  ["artist", "/ˈɑːr.t̬ɪst/", "화가, 예술가", "🧑‍🎨", "그림이나 작품을 만드는 사람이에요.", [["The artist draws flowers.", "그 화가는 꽃을 그려요."], ["I want to be an artist.", "나는 화가가 되고 싶어요."], ["She is a famous artist.", "그녀는 유명한 예술가예요."]]],
+  ["actor", "/ˈæk.tɚ/", "배우", "🎬", "영화나 연극에서 연기하는 사람이에요.", [["He is a movie actor.", "그는 영화배우예요."], ["I like that actor.", "나는 저 배우를 좋아해요."], ["The actor is very funny.", "그 배우는 아주 웃겨요."]]],
+  ["baker", "/ˈbeɪ.kɚ/", "제빵사", "🥐", "빵과 과자를 만드는 사람이에요.", [["The baker makes bread.", "제빵사는 빵을 만들어요."], ["A baker wakes up early.", "제빵사는 일찍 일어나요."], ["My uncle is a baker.", "우리 삼촌은 제빵사예요."]]],
+  ["vet", "/vet/", "수의사", "🐾", "아픈 동물을 치료하는 의사예요.", [["The vet helps sick animals.", "수의사는 아픈 동물을 도와줘요."], ["We took our cat to the vet.", "우리는 고양이를 수의사에게 데려갔어요."], ["I want to be a vet.", "나는 수의사가 되고 싶어요."]]],
+  ["magician", "/məˈdʒɪʃ.ən/", "마술사", "🪄", "신기한 마술을 보여 주는 사람이에요.", [["The magician has a rabbit.", "마술사는 토끼가 있어요."], ["The magician is amazing.", "그 마술사는 놀라워요."], ["We saw a magician at the party.", "우리는 파티에서 마술사를 봤어요."]]],
+  ["musician", "/mjuːˈzɪʃ.ən/", "음악가", "🎷", "악기를 연주하거나 음악을 만드는 사람이에요.", [["She is a great musician.", "그녀는 훌륭한 음악가예요."], ["The musician plays the guitar.", "그 음악가는 기타를 연주해요."], ["My brother wants to be a musician.", "우리 형은 음악가가 되고 싶어 해요."]]],
+  ["reporter", "/rɪˈpɔːr.t̬ɚ/", "기자", "📰", "뉴스를 알아내서 알려 주는 사람이에요.", [["The reporter asks questions.", "기자가 질문을 해요."], ["He is a TV reporter.", "그는 텔레비전 기자예요."], ["The reporter writes the news.", "기자는 뉴스를 써요."]]],
+  ["waiter", "/ˈweɪ.t̬ɚ/", "종업원", "🍽️", "식당에서 주문을 받고 음식을 가져다주는 사람이에요.", [["The waiter brought our food.", "종업원이 우리 음식을 가져다줬어요."], ["Ask the waiter for a spoon.", "종업원에게 숟가락을 달라고 해."], ["The waiter is very kind.", "그 종업원은 아주 친절해요."]]],
+  ["noon", "/nuːn/", "정오, 낮 12시", "🕛", "한낮인 열두 시예요.", [["We eat lunch at noon.", "우리는 낮 12시에 점심을 먹어요."], ["It is noon now.", "지금은 정오예요."], ["The bus comes at noon.", "버스는 정오에 와요."]]],
+  ["afternoon", "/ˌæf.tɚˈnuːn/", "오후", "🌤️", "점심때부터 저녁이 되기 전까지예요.", [["Good afternoon!", "안녕하세요! (오후 인사)"], ["I play soccer in the afternoon.", "나는 오후에 축구를 해요."], ["It rained this afternoon.", "오늘 오후에 비가 왔어요."]]],
+  ["midnight", "/ˈmɪd.naɪt/", "자정, 밤 12시", "🌑", "한밤중인 열두 시예요.", [["It is midnight.", "자정이에요."], ["Everyone sleeps at midnight.", "자정에는 모두 자요."], ["The party ended at midnight.", "파티는 자정에 끝났어요."]]],
+  ["foggy", "/ˈfɑː.ɡi/", "안개 낀", "🌫️", "공기가 뿌예서 앞이 잘 보이지 않는 날씨예요.", [["It is foggy this morning.", "오늘 아침은 안개가 꼈어요."], ["Drive slowly on foggy days.", "안개 낀 날에는 천천히 운전해요."], ["I can't see well. It's foggy.", "잘 안 보여요. 안개가 꼈어요."]]],
+  ["lonely", "/ˈloʊn.li/", "외로운", "🥺", "혼자라서 쓸쓸한 마음이에요.", [["I feel lonely.", "나는 외로워요."], ["The dog looks lonely.", "그 개는 외로워 보여요."], ["Are you lonely without your sister?", "누나가 없어서 외롭니?"]]],
+  ["honest", "/ˈɑː.nɪst/", "정직한", "😇", "거짓말하지 않고 사실대로 말하는 거예요.", [["She is honest.", "그녀는 정직해요."], ["Be honest with me.", "나에게 솔직하게 말해."], ["An honest boy found the money.", "정직한 소년이 그 돈을 찾았어요."]]],
+  ["wise", "/waɪz/", "지혜로운", "🦉", "많이 알고 옳은 결정을 잘하는 거예요.", [["My grandpa is wise.", "우리 할아버지는 지혜로우세요."], ["The wise king helped people.", "지혜로운 왕은 사람들을 도왔어요."], ["That is a wise answer.", "그것은 지혜로운 대답이에요."]]],
+  ["messy", "/ˈmes.i/", "지저분한", "🗑️", "물건이 여기저기 어질러져 있는 거예요.", [["My room is messy.", "내 방은 지저분해요."], ["His desk is always messy.", "그의 책상은 항상 지저분해요."], ["Don't make the kitchen messy.", "부엌을 어지르지 마세요."]]],
+  ["curly", "/ˈkɝː.li/", "곱슬곱슬한", "👩‍🦱", "머리카락이 동글동글하게 말려 있는 거예요.", [["She has curly hair.", "그녀는 곱슬머리예요."], ["My dog has curly hair.", "우리 개는 털이 곱슬곱슬해요."], ["His hair is short and curly.", "그의 머리는 짧고 곱슬곱슬해요."]]],
+  ["noisy", "/ˈnɔɪ.zi/", "시끌벅적한", "🔊", "소리가 많이 나서 귀가 아플 정도예요.", [["The classroom is noisy.", "교실이 시끌벅적해요."], ["The street is noisy at night.", "그 거리는 밤에 시끄러워요."], ["Don't be so noisy!", "그렇게 시끄럽게 하지 마!"]]],
+  ["ugly", "/ˈʌɡ.li/", "못생긴", "👹", "보기에 예쁘지 않은 거예요.", [["The monster is ugly.", "그 괴물은 못생겼어요."], ["It is an ugly hat.", "그것은 보기 싫은 모자예요."], ["I read The Ugly Duckling.", "나는 '미운 오리 새끼'를 읽었어요."]]],
+  ["thin", "/θɪn/", "얇은, 마른", "🥢", "두께가 작거나 몸에 살이 적은 거예요.", [["The paper is thin.", "그 종이는 얇아요."], ["The thin dog looks hungry.", "그 마른 개는 배고파 보여요."], ["I like thin pizza.", "나는 얇은 피자를 좋아해요."]]],
+  ["bend", "/bend/", "구부리다", "🙇", "곧은 것을 굽게 만드는 거예요.", [["Bend your knees.", "무릎을 구부려요."], ["I can't bend this spoon.", "이 숟가락은 구부릴 수 없어요."], ["Bend your arms and jump.", "팔을 구부리고 뛰어요."]]],
+  ["boil", "/bɔɪl/", "끓이다, 삶다", "♨️", "물을 아주 뜨겁게 해서 거품이 올라오게 해요.", [["Boil the water.", "물을 끓여요."], ["Mom boils some eggs.", "엄마가 달걀을 삶아요."], ["Boil the noodles for five minutes.", "국수를 5분 동안 삶아요."]]],
+  ["fry", "/fraɪ/", "튀기다, 부치다", "🍤", "뜨거운 기름에 음식을 익히는 거예요.", [["Dad fries an egg.", "아빠가 달걀을 부쳐요."], ["Fry the fish in hot oil.", "생선을 뜨거운 기름에 튀겨요."], ["We fry chicken at home.", "우리는 집에서 닭을 튀겨요."]]],
+  ["hike", "/haɪk/", "등산하다, 하이킹하다", "🥾", "산이나 자연 속을 오래 걷는 거예요.", [["We hike on weekends.", "우리는 주말에 등산해요."], ["Let's hike up the mountain.", "산에 올라가자."], ["They hiked for two hours.", "그들은 두 시간 동안 하이킹했어요."]]],
+  ["hurt", "/hɝːt/", "다치다, 아프다", "🤕", "몸에 상처가 나거나 아픈 거예요.", [["I hurt my knee.", "나는 무릎을 다쳤어요."], ["My foot hurts.", "발이 아파요."], ["Did you hurt your hand?", "손을 다쳤니?"]]],
+  ["whistle", "/ˈwɪs.əl/", "휘파람을 불다", "😗", "입술을 오므리고 바람을 불어 소리를 내요.", [["Can you whistle?", "휘파람 불 수 있어?"], ["Dad whistles a song.", "아빠가 휘파람으로 노래를 불러요."], ["He whistles to his dog.", "그는 개에게 휘파람을 불어요."]]],
+  ["jog", "/dʒɑːɡ/", "조깅하다", "🏃", "운동하려고 천천히 달리는 거예요.", [["I jog with my mom.", "나는 엄마와 조깅해요."], ["He jogs in the park.", "그는 공원에서 조깅해요."], ["We jog every morning.", "우리는 매일 아침 조깅해요."]]],
+  ["erase", "/ɪˈreɪs/", "지우다", "🧼", "쓴 글씨나 그림을 없애는 거예요.", [["Erase the word.", "그 단어를 지워요."], ["Can I erase the board?", "칠판을 지워도 돼요?"], ["She erased her picture.", "그녀는 자기 그림을 지웠어요."]]],
+  ["blow", "/bloʊ/", "불다", "🌬️", "입으로 바람을 내보내거나 바람이 부는 거예요.", [["Blow out the candles.", "촛불을 불어서 꺼요."], ["The wind is blowing.", "바람이 불고 있어요."], ["Blow on the hot soup.", "뜨거운 수프를 후후 불어요."]]],
+  ["dig", "/dɪɡ/", "파다", "⛏️", "땅에 구멍을 내는 거예요.", [["The dog digs in the yard.", "개가 마당을 파요."], ["We dig in the sand.", "우리는 모래를 파요."], ["Dig a small hole.", "작은 구멍을 파요."]]],
+  ["bark", "/bɑːrk/", "짖다", "🐶", "개가 멍멍 소리를 내는 거예요.", [["The dog barks at night.", "그 개는 밤에 짖어요."], ["My dog barks at cats.", "우리 개는 고양이를 보고 짖어요."], ["Why is the dog barking?", "개가 왜 짖고 있어요?"]]],
+  ["crawl", "/krɑːl/", "기어가다", "👶", "손과 무릎을 바닥에 대고 움직이는 거예요.", [["The baby can crawl.", "그 아기는 기어갈 수 있어요."], ["A bug crawls on the wall.", "벌레가 벽을 기어가요."], ["We crawl through the tunnel.", "우리는 터널 속을 기어가요."]]],
+  ["roll", "/roʊl/", "굴리다, 구르다", "🎲", "공처럼 빙글빙글 돌면서 움직이는 거예요.", [["Roll the ball to me.", "나에게 공을 굴려."], ["The ball rolls down the hill.", "공이 언덕 아래로 굴러가요."], ["Roll the dice.", "주사위를 굴려."]]],
+  ["bite", "/baɪt/", "물다", "🧛", "이로 꽉 깨무는 거예요.", [["Does your dog bite?", "너희 개는 무니?"], ["Don't bite your nails.", "손톱을 물어뜯지 마."], ["He bites the apple.", "그는 사과를 베어 물어요."]]],
+  ["often", "/ˈɑːf.ən/", "자주", "🔂", "여러 번 되풀이해서 하는 거예요.", [["I often read books.", "나는 자주 책을 읽어요."], ["We often visit Grandma.", "우리는 할머니 댁에 자주 가요."], ["How often do you swim?", "너는 얼마나 자주 수영하니?"]]],
+  ["again", "/əˈɡen/", "다시, 또", "🔁", "한 번 더 하는 거예요.", [["Try again.", "다시 해 봐."], ["Please say it again.", "다시 말해 주세요."], ["I want to see it again.", "그것을 또 보고 싶어요."]]],
+  ["maybe", "/ˈmeɪ.bi/", "아마, 어쩌면", "🤷", "그럴 수도 있고 아닐 수도 있을 때 써요.", [["Maybe it will rain.", "아마 비가 올 거예요."], ["Maybe he is at home.", "어쩌면 그는 집에 있을 거예요."], ["Maybe tomorrow.", "아마 내일쯤."]]],
+  ["everyone", "/ˈev.ri.wʌn/", "모두, 모든 사람", "👨‍👩‍👧‍👦", "한 사람도 빠짐없이 다예요.", [["Hello, everyone!", "모두 안녕하세요!"], ["Everyone likes ice cream.", "모두 아이스크림을 좋아해요."], ["Everyone is here.", "모두 여기 있어요."]]],
+  ["inside", "/ˌɪnˈsaɪd/", "~ 안에, 안으로", "📥", "바깥이 아니라 속이에요.", [["The cat is inside the box.", "고양이가 상자 안에 있어요."], ["Let's go inside.", "안으로 들어가자."], ["What is inside your bag?", "네 가방 안에 뭐가 있어?"]]],
+  ["outside", "/ˌaʊtˈsaɪd/", "~ 밖에, 밖으로", "📤", "안이 아니라 바깥이에요.", [["Let's play outside.", "밖에서 놀자."], ["It is cold outside.", "밖은 추워요."], ["The dog is outside the house.", "개가 집 밖에 있어요."]]],
+  ["above", "/əˈbʌv/", "~보다 위에", "🔝", "어떤 것보다 더 높은 곳이에요.", [["The plane is above the clouds.", "비행기가 구름 위에 있어요."], ["The clock is above the door.", "시계가 문 위쪽에 있어요."], ["Birds fly above the trees.", "새들이 나무 위로 날아요."]]],
+  ["around", "/əˈraʊnd/", "~ 주위에", "🎠", "어떤 것을 빙 둘러싼 곳이에요.", [["We sit around the table.", "우리는 탁자에 둘러앉아요."], ["Run around the tree.", "나무 주위를 뛰어요."], ["There are trees around the house.", "집 주위에 나무가 있어요."]]],
+  ["nickname", "/ˈnɪk.neɪm/", "별명", "🏷️", "진짜 이름 대신 친하게 부르는 이름이에요.", [["My nickname is Bear.", "내 별명은 곰이에요."], ["Do you have a nickname?", "너는 별명이 있니?"], ["I like my nickname.", "나는 내 별명이 마음에 들어요."]]],
+  ["kettle", "/ˈket̬.əl/", "주전자", "🫖", "물을 담아 끓이는 도구예요.", [["The kettle is hot.", "주전자가 뜨거워요."], ["Fill the kettle with water.", "주전자에 물을 채워요."], ["Mom put the kettle on the stove.", "엄마가 주전자를 가스레인지에 올렸어요."]]],
+  ["campfire", "/ˈkæmp.faɪr/", "모닥불", "🔥", "캠핑할 때 밖에서 피우는 불이에요.", [["We sat around the campfire.", "우리는 모닥불에 둘러앉았어요."], ["The campfire is warm.", "모닥불은 따뜻해요."], ["They sang songs by the campfire.", "그들은 모닥불 옆에서 노래를 불렀어요."]]],
+  ["barbecue", "/ˈbɑːr.bə.kjuː/", "바비큐", "🍖", "밖에서 고기를 불에 구워 먹는 거예요.", [["We had a barbecue in the yard.", "우리는 마당에서 바비큐를 했어요."], ["I love barbecue.", "나는 바비큐를 아주 좋아해요."], ["Come to our barbecue!", "우리 바비큐 파티에 와!"]]],
+  ["fan", "/fæn/", "선풍기, 부채", "🌀", "바람을 일으켜 시원하게 해 줘요.", [["Turn on the fan, please.", "선풍기를 켜 주세요."], ["This fan is cool.", "이 선풍기는 시원해요."], ["Grandma has a paper fan.", "할머니는 종이부채가 있으세요."]]],
+  ["block", "/blɑːk/", "블록", "🧱", "쌓거나 끼워서 모양을 만드는 장난감이에요.", [["I play with blocks.", "나는 블록을 가지고 놀아요."], ["Put the red block here.", "빨간 블록을 여기에 놓아."], ["We made a castle with blocks.", "우리는 블록으로 성을 만들었어요."]]],
+  ["parade", "/pəˈreɪd/", "퍼레이드, 행진", "🎏", "사람들이 음악에 맞춰 줄지어 걷는 행사예요.", [["We watched the parade.", "우리는 퍼레이드를 봤어요."], ["The parade starts at noon.", "퍼레이드는 정오에 시작해요."], ["There is music in the parade.", "퍼레이드에는 음악이 있어요."]]],
+  ["circus", "/ˈsɝː.kəs/", "서커스", "🎪", "큰 천막에서 여러 재주를 보여 주는 공연이에요.", [["The circus is in town.", "서커스가 우리 동네에 왔어요."], ["We went to the circus.", "우리는 서커스를 보러 갔어요."], ["I saw a clown at the circus.", "나는 서커스에서 광대를 봤어요."]]],
+  ["sunglasses", "/ˈsʌnˌɡlæs.ɪz/", "선글라스", "🕶️", "햇빛이 눈부실 때 쓰는 까만 안경이에요.", [["Wear your sunglasses.", "선글라스를 써."], ["My sunglasses are black.", "내 선글라스는 검은색이에요."], ["Dad lost his sunglasses.", "아빠가 선글라스를 잃어버리셨어요."]]],
+]);
+
+addExtraWords("elementary-high", "el-high-z", [
+  ["alarm", "/əˈlɑːrm/", "경보, 알람", "🚨", "위험이나 시간을 소리로 알려 주는 거예요.", [["The fire alarm is ringing.", "화재경보기가 울리고 있어요."], ["I set my alarm for seven.", "나는 알람을 일곱 시로 맞췄어요."], ["The alarm woke me up.", "알람 소리에 잠이 깼어요."]]],
+  ["bottom", "/ˈbɑː.t̬əm/", "맨 아래, 바닥", "⏬", "가장 낮은 부분이에요.", [["Look at the bottom of the page.", "페이지의 맨 아래를 보세요."], ["The ship is at the bottom of the sea.", "그 배는 바다 밑바닥에 있어요."], ["Write your name at the bottom.", "맨 아래에 이름을 쓰세요."]]],
+  ["cage", "/keɪdʒ/", "우리, 새장", "🐦", "동물을 넣어 두는, 창살이 있는 집이에요.", [["The bird is in the cage.", "새가 새장 안에 있어요."], ["Clean the hamster's cage.", "햄스터 우리를 청소해."], ["The lion came out of its cage.", "사자가 우리에서 나왔어요."]]],
+  ["captain", "/ˈkæp.tɪn/", "선장, 주장", "🧑‍✈️", "배나 팀을 이끄는 사람이에요.", [["The captain sailed the ship.", "선장이 배를 몰았어요."], ["She is the captain of our team.", "그녀는 우리 팀의 주장이에요."], ["The captain made a good plan.", "주장이 좋은 계획을 세웠어요."]]],
+  ["cartoon", "/kɑːrˈtuːn/", "만화, 만화 영화", "📺", "그림으로 이야기를 보여 주는 거예요.", [["I watch cartoons on Saturday.", "나는 토요일에 만화 영화를 봐요."], ["He draws funny cartoons.", "그는 웃긴 만화를 그려요."], ["This cartoon is popular.", "이 만화는 인기가 많아요."]]],
+  ["century", "/ˈsen.tʃɚ.i/", "세기, 100년", "💯", "100년 동안의 시간이에요.", [["We live in the 21st century.", "우리는 21세기에 살고 있어요."], ["A century is one hundred years.", "한 세기는 100년이에요."], ["This house was built a century ago.", "이 집은 100년 전에 지어졌어요."]]],
+  ["chapter", "/ˈtʃæp.tɚ/", "(책의) 장", "🔖", "책의 내용을 나눈 한 부분이에요.", [["I read one chapter every night.", "나는 매일 밤 한 장씩 읽어요."], ["The first chapter is short.", "첫 번째 장은 짧아요."], ["This book has ten chapters.", "이 책은 열 장으로 되어 있어요."]]],
+  ["clue", "/kluː/", "단서", "🔎", "문제를 푸는 데 도움이 되는 정보예요.", [["We found a clue.", "우리는 단서를 찾았어요."], ["Give me a clue, please.", "단서를 하나 주세요."], ["The footprint was an important clue.", "그 발자국은 중요한 단서였어요."]]],
+  ["concert", "/ˈkɑːn.sɚt/", "콘서트, 음악회", "🎶", "사람들 앞에서 음악을 들려주는 공연이에요.", [["We went to a concert.", "우리는 콘서트에 갔어요."], ["The concert starts at six.", "콘서트는 여섯 시에 시작해요."], ["The school concert was wonderful.", "학교 음악회는 정말 멋졌어요."]]],
+  ["court", "/kɔːrt/", "코트, 경기장", "🏸", "테니스나 농구 같은 운동을 하는 곳이에요.", [["Let's meet at the tennis court.", "테니스 코트에서 만나자."], ["The basketball court is full.", "농구 코트에 사람이 꽉 찼어요."], ["Two players are on the court.", "선수 두 명이 코트에 있어요."]]],
+  ["date", "/deɪt/", "날짜", "📆", "몇 월 며칠인지를 말해요.", [["What is the date today?", "오늘이 며칠이에요?"], ["Write the date here.", "여기에 날짜를 쓰세요."], ["We chose a date for the trip.", "우리는 여행 날짜를 정했어요."]]],
+  ["detective", "/dɪˈtek.tɪv/", "탐정, 형사", "🕵️", "단서를 찾아 사건을 해결하는 사람이에요.", [["The detective found the thief.", "탐정이 도둑을 찾았어요."], ["I like detective stories.", "나는 탐정 이야기를 좋아해요."], ["The detective asked many questions.", "형사가 많은 질문을 했어요."]]],
+  ["edge", "/edʒ/", "가장자리", "📏", "어떤 것이 끝나는 바깥쪽 부분이에요.", [["Don't stand near the edge.", "가장자리 가까이에 서지 마."], ["The cup is on the edge of the table.", "컵이 탁자 가장자리에 있어요."], ["Fold the edge of the paper.", "종이의 가장자리를 접으세요."]]],
+  ["enemy", "/ˈen.ə.mi/", "적", "⚔️", "서로 싸우거나 미워하는 상대예요.", [["The enemy attacked the castle.", "적이 성을 공격했어요."], ["Cats and mice are enemies in this story.", "이 이야기에서 고양이와 쥐는 적이에요."], ["They were enemies, but now they are friends.", "그들은 적이었지만 지금은 친구예요."]]],
+  ["engine", "/ˈen.dʒɪn/", "엔진", "⚙️", "차나 비행기를 움직이게 하는 기계예요.", [["The car has a powerful engine.", "그 차는 엔진의 힘이 세요."], ["Turn off the engine.", "엔진을 끄세요."], ["The engine makes a loud noise.", "엔진에서 큰 소리가 나요."]]],
+  ["entrance", "/ˈen.trəns/", "입구", "🚪", "안으로 들어가는 곳이에요.", [["Let's meet at the entrance.", "입구에서 만나자."], ["Where is the entrance to the museum?", "박물관 입구가 어디예요?"], ["The entrance is on the left.", "입구는 왼쪽에 있어요."]]],
+  ["exit", "/ˈeɡ.zɪt/", "출구", "↗️", "밖으로 나가는 곳이에요.", [["Where is the exit?", "출구가 어디예요?"], ["Use the exit on the right.", "오른쪽 출구를 이용하세요."], ["The exit sign is green.", "출구 표시는 초록색이에요."]]],
+  ["feeling", "/ˈfiː.lɪŋ/", "감정, 느낌", "💗", "기쁨이나 슬픔처럼 마음으로 느끼는 거예요.", [["Tell me about your feelings.", "네 감정을 나에게 말해 줘."], ["I have a good feeling about this.", "나는 이 일이 잘될 것 같은 느낌이 들어요."], ["Don't hurt her feelings.", "그녀의 마음을 다치게 하지 마."]]],
+  ["flight", "/flaɪt/", "비행, 항공편", "🛫", "비행기를 타고 하늘을 나는 거예요.", [["The flight takes two hours.", "비행은 두 시간 걸려요."], ["Our flight is at noon.", "우리 비행기는 정오에 떠나요."], ["Have a nice flight!", "즐거운 비행 되세요!"]]],
+  ["fog", "/fɑːɡ/", "안개", "🌁", "작은 물방울이 떠 있어 앞이 뿌옇게 보이는 거예요.", [["The fog covered the city.", "안개가 도시를 덮었어요."], ["I can't see the bridge in the fog.", "안개 때문에 다리가 안 보여요."], ["The fog disappeared in the afternoon.", "오후에 안개가 사라졌어요."]]],
+  ["garbage", "/ˈɡɑːr.bɪdʒ/", "음식물 쓰레기, 폐기물", "🗑️", "필요 없어서 버리는 거예요.", [["Take out the garbage, please.", "쓰레기를 밖에 내놓아 주세요."], ["The garbage smells bad.", "쓰레기에서 나쁜 냄새가 나요."], ["The garbage truck comes on Monday.", "쓰레기차는 월요일에 와요."]]],
+  ["giant", "/ˈdʒaɪ.ənt/", "거인", "🗿", "이야기에 나오는 아주 큰 사람이에요.", [["The giant lived in a castle.", "거인은 성에 살았어요."], ["Jack ran away from the giant.", "잭은 거인에게서 도망쳤어요."], ["The giant had huge feet.", "거인은 발이 엄청나게 컸어요."]]],
+  ["glacier", "/ˈɡleɪ.ʃɚ/", "빙하", "🧊", "천천히 움직이는 아주 큰 얼음덩어리예요.", [["The glacier is melting.", "빙하가 녹고 있어요."], ["A glacier moves very slowly.", "빙하는 아주 천천히 움직여요."], ["We saw a glacier in Alaska.", "우리는 알래스카에서 빙하를 봤어요."]]],
+  ["globe", "/ɡloʊb/", "지구본", "🌐", "지구의 모양을 본떠 만든 공 모양의 지도예요.", [["Find Korea on the globe.", "지구본에서 한국을 찾아보세요."], ["There is a globe in our classroom.", "우리 교실에는 지구본이 있어요."], ["She turned the globe.", "그녀가 지구본을 돌렸어요."]]],
+  ["guest", "/ɡest/", "손님", "🙋", "초대를 받거나 찾아온 사람이에요.", [["We have a guest for dinner.", "저녁 식사에 손님이 오세요."], ["The guests arrived early.", "손님들이 일찍 도착했어요."], ["Please welcome our guest.", "우리 손님을 환영해 주세요."]]],
+  ["inventor", "/ɪnˈven.t̬ɚ/", "발명가", "👨‍🔬", "전에 없던 것을 처음 만드는 사람이에요.", [["Edison was a famous inventor.", "에디슨은 유명한 발명가였어요."], ["The inventor made a new machine.", "발명가가 새 기계를 만들었어요."], ["I want to be an inventor.", "나는 발명가가 되고 싶어요."]]],
+  ["jungle", "/ˈdʒʌŋ.ɡəl/", "정글, 밀림", "🌴", "덥고 나무가 빽빽한 숲이에요.", [["Monkeys live in the jungle.", "원숭이는 정글에 살아요."], ["The jungle is hot and humid.", "정글은 덥고 습해요."], ["They explored the jungle.", "그들은 정글을 탐험했어요."]]],
+  ["kingdom", "/ˈkɪŋ.dəm/", "왕국", "🏯", "왕이나 여왕이 다스리는 나라예요.", [["The king ruled a large kingdom.", "왕은 큰 왕국을 다스렸어요."], ["The kingdom was rich and peaceful.", "그 왕국은 부유하고 평화로웠어요."], ["Silla was an ancient kingdom.", "신라는 고대 왕국이었어요."]]],
+  ["laptop", "/ˈlæp.tɑːp/", "노트북 컴퓨터", "👩‍💻", "들고 다닐 수 있는, 접는 컴퓨터예요.", [["My mom works on her laptop.", "엄마는 노트북으로 일하세요."], ["This laptop is light.", "이 노트북은 가벼워요."], ["Can I use your laptop?", "네 노트북을 써도 돼?"]]],
+  ["level", "/ˈlev.əl/", "수준, 단계", "📶", "얼마나 높거나 어려운지를 나눈 거예요.", [["This game has ten levels.", "이 게임에는 열 단계가 있어요."], ["What level is this book?", "이 책은 어느 수준이에요?"], ["I reached the next level.", "나는 다음 단계에 올랐어요."]]],
+  ["liquid", "/ˈlɪk.wɪd/", "액체", "💧", "물처럼 흐르는 거예요.", [["Water is a liquid.", "물은 액체예요."], ["Pour the liquid into the cup.", "액체를 컵에 부으세요."], ["Ice becomes a liquid when it melts.", "얼음은 녹으면 액체가 돼요."]]],
+  ["machine", "/məˈʃiːn/", "기계", "🏧", "사람의 일을 도와주는 장치예요.", [["This machine makes ice cream.", "이 기계는 아이스크림을 만들어요."], ["The washing machine is broken.", "세탁기가 고장 났어요."], ["How does this machine work?", "이 기계는 어떻게 작동해요?"]]],
+  ["metal", "/ˈmet̬.əl/", "금속", "🔩", "쇠나 금처럼 단단하고 반짝이는 물질이에요.", [["This spoon is made of metal.", "이 숟가락은 금속으로 만들었어요."], ["Gold is a soft metal.", "금은 무른 금속이에요."], ["The metal door is heavy.", "그 금속 문은 무거워요."]]],
+  ["microscope", "/ˈmaɪ.krə.skoʊp/", "현미경", "🔬", "아주 작은 것을 크게 보여 주는 도구예요.", [["Look through the microscope.", "현미경을 들여다보세요."], ["We saw a leaf under the microscope.", "우리는 현미경으로 나뭇잎을 봤어요."], ["Scientists use microscopes.", "과학자들은 현미경을 써요."]]],
+  ["million", "/ˈmɪl.jən/", "100만", "🤑", "1,000이 1,000개 모인 큰 수예요.", [["More than a million people live there.", "그곳에는 100만 명이 넘는 사람이 살아요."], ["He won a million won.", "그는 100만 원을 받았어요."], ["There are millions of stars.", "별은 수백만 개나 있어요."]]],
+  ["needle", "/ˈniː.dəl/", "바늘", "🪡", "옷을 꿰맬 때 쓰는 가늘고 뾰족한 도구예요.", [["Be careful with the needle.", "바늘을 조심해."], ["Grandma uses a needle and thread.", "할머니는 바늘과 실을 쓰세요."], ["The needle is very thin.", "바늘은 아주 가늘어요."]]],
+  ["oil", "/ɔɪl/", "기름", "🛢️", "물에 섞이지 않는 미끈한 액체예요.", [["Put some oil in the pan.", "프라이팬에 기름을 좀 두르세요."], ["Oil and water don't mix.", "기름과 물은 섞이지 않아요."], ["Cars need oil.", "자동차에는 기름이 필요해요."]]],
+  ["orchestra", "/ˈɔːr.kə.strə/", "오케스트라, 관현악단", "🎼", "여러 악기를 함께 연주하는 큰 모임이에요.", [["She plays the violin in the orchestra.", "그녀는 오케스트라에서 바이올린을 연주해요."], ["The orchestra played beautiful music.", "오케스트라가 아름다운 음악을 연주했어요."], ["Our school has an orchestra.", "우리 학교에는 오케스트라가 있어요."]]],
+  ["owner", "/ˈoʊ.nɚ/", "주인", "🔑", "어떤 물건이나 가게를 가진 사람이에요.", [["Who is the owner of this dog?", "이 개의 주인은 누구예요?"], ["The owner of the store is kind.", "그 가게 주인은 친절해요."], ["I gave the wallet back to its owner.", "나는 지갑을 주인에게 돌려줬어요."]]],
+  ["percent", "/pɚˈsent/", "퍼센트, 백분율", "📊", "전체를 100으로 볼 때 얼마인지 나타내요.", [["I got ninety percent on the test.", "나는 시험에서 90퍼센트를 맞혔어요."], ["My battery is at ten percent.", "배터리가 10퍼센트 남았어요."], ["Fifty percent means half.", "50퍼센트는 절반이라는 뜻이에요."]]],
+  ["photograph", "/ˈfoʊ.t̬ə.ɡræf/", "사진", "🖼️", "카메라로 찍은 모습이에요.", [["This is a photograph of my family.", "이것은 우리 가족 사진이에요."], ["She took a photograph of the sea.", "그녀는 바다 사진을 찍었어요."], ["The old photograph is black and white.", "그 오래된 사진은 흑백이에요."]]],
+  ["poet", "/ˈpoʊ.ət/", "시인", "🪶", "시를 쓰는 사람이에요.", [["The poet writes about nature.", "그 시인은 자연에 대한 시를 써요."], ["Yun Dong-ju is a famous poet.", "윤동주는 유명한 시인이에요."], ["She wants to be a poet.", "그녀는 시인이 되고 싶어 해요."]]],
+  ["poison", "/ˈpɔɪ.zən/", "독", "☠️", "몸에 들어가면 아주 위험한 거예요.", [["Some mushrooms have poison.", "어떤 버섯에는 독이 있어요."], ["The apple had poison in it.", "그 사과에는 독이 들어 있었어요."], ["Don't touch it. It's poison!", "만지지 마. 그건 독이야!"]]],
+  ["pyramid", "/ˈpɪr.ə.mɪd/", "피라미드", "🔺", "옛날 이집트에서 만든 커다란 왕의 무덤이에요.", [["The pyramids are in Egypt.", "그 피라미드들은 이집트에 있어요."], ["How did they build the pyramid?", "그들은 피라미드를 어떻게 지었을까요?"], ["The pyramid is thousands of years old.", "그 피라미드는 수천 년이 됐어요."]]],
+  ["rhythm", "/ˈrɪð.əm/", "리듬", "🥁", "음악에서 소리가 규칙적으로 되풀이되는 느낌이에요.", [["Clap to the rhythm.", "리듬에 맞춰 손뼉을 치세요."], ["This song has a fast rhythm.", "이 노래는 리듬이 빨라요."], ["I can feel the rhythm.", "나는 리듬을 느낄 수 있어요."]]],
+  ["root", "/ruːt/", "뿌리", "🥕", "땅속에서 물을 빨아들이는 식물의 부분이에요.", [["The tree has deep roots.", "그 나무는 뿌리가 깊어요."], ["A carrot is a root.", "당근은 뿌리예요."], ["Roots take in water.", "뿌리는 물을 빨아들여요."]]],
+  ["season", "/ˈsiː.zən/", "계절", "🍁", "봄, 여름, 가을, 겨울을 말해요.", [["There are four seasons in Korea.", "한국에는 네 계절이 있어요."], ["What is your favorite season?", "가장 좋아하는 계절이 뭐야?"], ["Winter is a cold season.", "겨울은 추운 계절이에요."]]],
+  ["shadow", "/ˈʃæd.oʊ/", "그림자", "👤", "빛이 가려져서 생기는 검은 모양이에요.", [["My shadow is long in the evening.", "저녁에는 내 그림자가 길어요."], ["The cat is chasing its shadow.", "고양이가 자기 그림자를 쫓고 있어요."], ["I can make a rabbit shadow.", "나는 토끼 그림자를 만들 수 있어요."]]],
+  ["smoke", "/smoʊk/", "연기", "💨", "불에 탈 때 나오는 뿌연 기체예요.", [["Smoke came out of the window.", "창문에서 연기가 나왔어요."], ["I smell smoke.", "연기 냄새가 나요."], ["The smoke is black.", "그 연기는 검은색이에요."]]],
+  ["speech", "/spiːtʃ/", "연설", "📢", "많은 사람 앞에서 하는 말이에요.", [["She gave a great speech.", "그녀는 훌륭한 연설을 했어요."], ["His speech was too long.", "그의 연설은 너무 길었어요."], ["I practiced my speech at home.", "나는 집에서 연설을 연습했어요."]]],
+  ["speed", "/spiːd/", "속도", "🏎️", "얼마나 빠른지를 나타내요.", [["The car's speed is very high.", "그 차는 속도가 아주 빨라요."], ["Check your speed.", "속도를 확인하세요."], ["The train goes at high speed.", "그 기차는 빠른 속도로 달려요."]]],
+  ["stage", "/steɪdʒ/", "무대", "🎤", "공연하는 사람이 올라서는 곳이에요.", [["The singer is on the stage.", "가수가 무대 위에 있어요."], ["I was nervous on the stage.", "나는 무대에서 떨렸어요."], ["The stage lights are bright.", "무대 조명이 밝아요."]]],
+  ["statue", "/ˈstætʃ.uː/", "조각상, 동상", "🗽", "돌이나 금속으로 사람이나 동물 모양을 만든 거예요.", [["There is a statue in the park.", "공원에 동상이 있어요."], ["The Statue of Liberty is in New York.", "자유의 여신상은 뉴욕에 있어요."], ["This statue is made of stone.", "이 조각상은 돌로 만들었어요."]]],
+  ["steam", "/stiːm/", "김, 수증기", "♨️", "물이 끓을 때 올라오는 하얀 거예요.", [["Steam is coming from the pot.", "냄비에서 김이 나고 있어요."], ["Be careful. The steam is hot.", "조심해. 김이 뜨거워."], ["Old trains used steam.", "옛날 기차는 증기의 힘으로 움직였어요."]]],
+  ["thief", "/θiːf/", "도둑", "🦹", "남의 물건을 훔치는 사람이에요.", [["The thief ran away.", "도둑이 도망갔어요."], ["The police caught the thief.", "경찰이 도둑을 잡았어요."], ["A thief took her bag.", "도둑이 그녀의 가방을 가져갔어요."]]],
+  ["truth", "/truːθ/", "진실, 사실", "⚖️", "거짓이 아닌 진짜 일이에요.", [["Tell me the truth.", "나에게 진실을 말해 줘."], ["The truth is important.", "진실은 중요해요."], ["Nobody knows the truth.", "아무도 진실을 몰라요."]]],
+  ["tunnel", "/ˈtʌn.əl/", "터널", "🚇", "산이나 땅 밑을 뚫어 만든 길이에요.", [["The train went into the tunnel.", "기차가 터널로 들어갔어요."], ["This tunnel is long and dark.", "이 터널은 길고 어두워요."], ["Workers built a tunnel under the sea.", "일꾼들이 바다 밑에 터널을 만들었어요."]]],
+  ["wheel", "/wiːl/", "바퀴", "🛞", "동그랗고 굴러가는 부분이에요.", [["A bicycle has two wheels.", "자전거는 바퀴가 두 개예요."], ["The wheel is broken.", "바퀴가 부서졌어요."], ["The wheels turn quickly.", "바퀴가 빠르게 돌아요."]]],
+  ["wool", "/wʊl/", "양털, 털실", "🐑", "양의 털로 만든 따뜻한 재료예요.", [["Wool comes from sheep.", "양털은 양에게서 얻어요."], ["This sweater is made of wool.", "이 스웨터는 털실로 만들었어요."], ["Wool keeps you warm.", "양털은 몸을 따뜻하게 해 줘요."]]],
+  ["jewel", "/ˈdʒuː.əl/", "보석", "💎", "반짝이고 값비싼 돌이에요.", [["The queen's crown has many jewels.", "여왕의 왕관에는 보석이 많아요."], ["They found a box of jewels.", "그들은 보석 상자를 찾았어요."], ["This jewel is very expensive.", "이 보석은 아주 비싸요."]]],
+  ["advise", "/ədˈvaɪz/", "조언하다", "🗣️", "어떻게 하면 좋을지 말해 주는 거예요.", [["The doctor advised me to rest.", "의사 선생님이 쉬라고 조언하셨어요."], ["My teacher advised us to read more.", "선생님이 책을 더 읽으라고 조언하셨어요."], ["What do you advise?", "어떻게 하면 좋을까요?"]]],
+  ["beg", "/beɡ/", "간절히 부탁하다", "🙏", "꼭 들어 달라고 애타게 부탁하는 거예요.", [["He begged for help.", "그는 도와 달라고 간절히 부탁했어요."], ["The dog begs for food.", "개가 먹을 것을 달라고 졸라요."], ["I begged my mom for a puppy.", "나는 엄마에게 강아지를 키우자고 졸랐어요."]]],
+  ["burn", "/bɝːn/", "타다, 태우다", "🔥", "불이 붙어 뜨거워지거나 까맣게 되는 거예요.", [["The wood is burning.", "나무가 타고 있어요."], ["I burned the toast.", "나는 토스트를 태웠어요."], ["Be careful not to burn your hand.", "손을 데지 않게 조심해."]]],
+  ["cheer", "/tʃɪr/", "응원하다, 환호하다", "🎉", "큰 소리로 힘을 주거나 기뻐하는 거예요.", [["We cheered for our team.", "우리는 우리 팀을 응원했어요."], ["Everyone cheered when she won.", "그녀가 이기자 모두 환호했어요."], ["Let's cheer together!", "다 같이 응원하자!"]]],
+  ["cheat", "/tʃiːt/", "속이다, 부정행위를 하다", "🃏", "규칙을 어기고 몰래 나쁜 방법을 쓰는 거예요.", [["Don't cheat on the test.", "시험에서 부정행위를 하지 마."], ["He cheated in the game.", "그는 게임에서 속임수를 썼어요."], ["It is wrong to cheat.", "속이는 것은 나빠요."]]],
+  ["crash", "/kræʃ/", "충돌하다", "💥", "빠르게 움직이다가 쾅 부딪치는 거예요.", [["The car crashed into a tree.", "자동차가 나무에 충돌했어요."], ["Two bikes crashed on the road.", "자전거 두 대가 길에서 부딪쳤어요."], ["The toy plane crashed into the wall.", "장난감 비행기가 벽에 부딪쳤어요."]]],
+  ["earn", "/ɝːn/", "(돈을) 벌다, 얻다", "💰", "일하거나 노력해서 돈이나 점수를 받는 거예요.", [["She earns money at the bakery.", "그녀는 빵집에서 돈을 벌어요."], ["You can earn ten points.", "너는 10점을 얻을 수 있어."], ["He earned a prize.", "그는 노력해서 상을 받았어요."]]],
+  ["explode", "/ɪkˈsploʊd/", "폭발하다", "🧨", "큰 소리를 내며 터지는 거예요.", [["The volcano exploded.", "화산이 폭발했어요."], ["The balloon exploded with a loud noise.", "풍선이 큰 소리를 내며 터졌어요."], ["Fireworks exploded in the sky.", "불꽃이 하늘에서 터졌어요."]]],
+  ["forgive", "/fɚˈɡɪv/", "용서하다", "🫂", "잘못한 사람을 더 이상 미워하지 않는 거예요.", [["Please forgive me.", "저를 용서해 주세요."], ["She forgave her brother.", "그녀는 남동생을 용서했어요."], ["It is not easy to forgive.", "용서하는 것은 쉽지 않아요."]]],
+  ["lead", "/liːd/", "이끌다", "🧭", "앞장서서 다른 사람을 데려가는 거예요.", [["She leads our group.", "그녀가 우리 모둠을 이끌어요."], ["The guide led us to the cave.", "안내원이 우리를 동굴로 데려갔어요."], ["I want to lead the team.", "나는 팀을 이끌고 싶어요."]]],
+  ["lock", "/lɑːk/", "잠그다", "🔒", "열쇠나 번호로 열리지 않게 하는 거예요.", [["Lock the door, please.", "문을 잠가 주세요."], ["I forgot to lock my bike.", "나는 자전거를 잠그는 것을 잊었어요."], ["He locked the box with a key.", "그는 열쇠로 상자를 잠갔어요."]]],
+  ["reach", "/riːtʃ/", "닿다, 도착하다", "🤲", "가려던 곳에 가거나 손이 닿는 거예요.", [["I can't reach the top shelf.", "나는 맨 위 선반에 손이 닿지 않아요."], ["We reached the village at night.", "우리는 밤에 마을에 도착했어요."], ["Can you reach the light?", "전등에 손이 닿니?"]]],
+  ["rise", "/raɪz/", "떠오르다, 오르다", "🌄", "아래에서 위로 올라가는 거예요.", [["The sun rises in the east.", "해는 동쪽에서 떠요."], ["The balloon is rising.", "풍선이 올라가고 있어요."], ["The river rose after the rain.", "비가 온 뒤 강물이 불었어요."]]],
+  ["scream", "/skriːm/", "비명을 지르다", "😱", "무섭거나 놀라서 크게 소리치는 거예요.", [["She screamed when she saw the spider.", "그녀는 거미를 보고 비명을 질렀어요."], ["Don't scream in the library.", "도서관에서 비명을 지르지 마세요."], ["We screamed on the roller coaster.", "우리는 롤러코스터에서 비명을 질렀어요."]]],
+  ["serve", "/sɝːv/", "(음식을) 내다, 제공하다", "🍽️", "음식을 가져다주거나 남을 위해 일하는 거예요.", [["The restaurant serves Korean food.", "그 식당은 한국 음식을 팔아요."], ["Dad served us soup.", "아빠가 우리에게 수프를 떠 주셨어요."], ["Breakfast is served at eight.", "아침 식사는 여덟 시에 나와요."]]],
+  ["slip", "/slɪp/", "미끄러지다", "🍌", "미끄러운 곳에서 중심을 잃는 거예요.", [["I slipped on the ice.", "나는 얼음에서 미끄러졌어요."], ["Don't slip on the wet floor.", "젖은 바닥에서 미끄러지지 마."], ["The soap slipped from my hand.", "비누가 내 손에서 미끄러졌어요."]]],
+  ["stretch", "/stretʃ/", "쭉 펴다, 늘이다", "🧘", "몸이나 물건을 길게 펴는 거예요.", [["Stretch your arms.", "팔을 쭉 펴세요."], ["We stretch before running.", "우리는 달리기 전에 스트레칭을 해요."], ["The cat stretched on the sofa.", "고양이가 소파에서 기지개를 켰어요."]]],
+  ["trap", "/træp/", "가두다, 덫으로 잡다", "🪤", "빠져나가지 못하게 잡아 두는 거예요.", [["They trapped the mouse.", "그들은 덫으로 쥐를 잡았어요."], ["The spider traps insects in its web.", "거미는 거미줄로 곤충을 잡아요."], ["The fox was trapped in a hole.", "여우가 구멍에 갇혔어요."]]],
+  ["twist", "/twɪst/", "비틀다, 꼬다", "🥨", "양쪽을 서로 다른 방향으로 돌리는 거예요.", [["Twist the cap to open it.", "뚜껑을 비틀어서 여세요."], ["She twisted the rope.", "그녀는 밧줄을 꼬았어요."], ["Don't twist my arm!", "내 팔을 비틀지 마!"]]],
+  ["warn", "/wɔːrn/", "경고하다", "⚠️", "위험하다고 미리 알려 주는 거예요.", [["The sign warns us of danger.", "그 표지판은 위험을 경고해요."], ["I warned him about the dog.", "나는 그에게 그 개를 조심하라고 했어요."], ["They warned people about the storm.", "그들은 사람들에게 폭풍을 경고했어요."]]],
+  ["yell", "/jel/", "고함치다", "🤬", "화가 나거나 급할 때 아주 크게 말하는 거예요.", [["Don't yell at your sister.", "동생에게 고함치지 마."], ["He yelled for help.", "그는 도와 달라고 소리쳤어요."], ["The coach yelled, \"Run!\"", "코치가 \"뛰어!\" 하고 고함쳤어요."]]],
+  ["asleep", "/əˈsliːp/", "잠든", "😴", "잠을 자고 있는 거예요.", [["The baby is asleep.", "아기가 잠들었어요."], ["I fell asleep on the bus.", "나는 버스에서 잠들었어요."], ["Is he still asleep?", "그는 아직 자고 있어?"]]],
+  ["awake", "/əˈweɪk/", "깨어 있는", "👀", "잠을 자지 않고 있는 거예요.", [["I was awake all night.", "나는 밤새 깨어 있었어요."], ["Are you awake?", "깨어 있니?"], ["Owls are awake at night.", "부엉이는 밤에 깨어 있어요."]]],
+  ["awful", "/ˈɑː.fəl/", "지독한, 형편없는", "🤢", "아주 나쁘거나 싫은 거예요.", [["The food tasted awful.", "그 음식은 맛이 지독했어요."], ["What an awful smell!", "정말 지독한 냄새야!"], ["The weather was awful yesterday.", "어제는 날씨가 형편없었어요."]]],
+  ["blank", "/blæŋk/", "빈, 아무것도 안 쓴", "⬜", "글씨나 그림이 하나도 없는 거예요.", [["Write on the blank page.", "빈 페이지에 쓰세요."], ["The screen went blank.", "화면에 아무것도 안 나왔어요."], ["I left one answer blank.", "나는 답을 하나 비워 두었어요."]]],
+  ["broken", "/ˈbroʊ.kən/", "고장 난, 부서진", "💔", "깨지거나 망가져서 쓸 수 없는 거예요.", [["My watch is broken.", "내 시계는 고장 났어요."], ["Don't touch the broken glass.", "깨진 유리를 만지지 마."], ["He fixed the broken chair.", "그는 부서진 의자를 고쳤어요."]]],
+  ["cheerful", "/ˈtʃɪr.fəl/", "쾌활한, 명랑한", "😄", "밝고 즐거운 성격이나 모습이에요.", [["She is always cheerful.", "그녀는 항상 명랑해요."], ["I like this cheerful song.", "나는 이 경쾌한 노래를 좋아해요."], ["He has a cheerful smile.", "그는 밝게 웃어요."]]],
+  ["female", "/ˈfiː.meɪl/", "여성의, 암컷의", "♀️", "여자나 암컷을 나타내는 말이에요.", [["The female lion hunts.", "암사자는 사냥을 해요."], ["She was the first female president.", "그녀는 첫 여성 대통령이었어요."], ["Is your cat male or female?", "네 고양이는 수컷이야, 암컷이야?"]]],
+  ["male", "/meɪl/", "남성의, 수컷의", "♂️", "남자나 수컷을 나타내는 말이에요.", [["The male bird has bright feathers.", "수컷 새는 깃털이 화려해요."], ["There are two male teachers here.", "여기에는 남자 선생님이 두 분 계세요."], ["The male lion has long hair around its face.", "수사자는 얼굴 주위에 긴 털이 있어요."]]],
+  ["flat", "/flæt/", "평평한", "🫓", "높고 낮은 데가 없이 고른 거예요.", [["The land here is flat.", "이곳 땅은 평평해요."], ["Put it on a flat table.", "평평한 탁자 위에 놓으세요."], ["People once believed the earth was flat.", "옛날 사람들은 지구가 평평하다고 믿었어요."]]],
+  ["invisible", "/ɪnˈvɪz.ə.bəl/", "보이지 않는", "🫥", "있지만 눈으로 볼 수 없는 거예요.", [["Air is invisible.", "공기는 눈에 보이지 않아요."], ["I want to be invisible.", "나는 투명 인간이 되고 싶어요."], ["He wrote with invisible ink.", "그는 보이지 않는 잉크로 썼어요."]]],
+  ["loose", "/luːs/", "헐렁한, 느슨한", "🥋", "꽉 끼지 않고 여유가 있는 거예요.", [["These pants are too loose.", "이 바지는 너무 헐렁해요."], ["My tooth is loose.", "내 이가 흔들려요."], ["The rope is loose.", "밧줄이 느슨해요."]]],
+  ["tight", "/taɪt/", "꽉 끼는, 꽉 조이는", "🤏", "여유 없이 꼭 맞는 거예요.", [["My shoes are too tight.", "내 신발은 너무 꽉 껴요."], ["She made a tight knot.", "그녀는 매듭을 꽉 묶었어요."], ["This shirt is a little tight.", "이 셔츠는 조금 꽉 껴요."]]],
+  ["mysterious", "/mɪˈstɪr.i.əs/", "신비로운, 수수께끼 같은", "🛸", "알 수 없어서 궁금하고 신기한 거예요.", [["We heard a mysterious sound.", "우리는 수수께끼 같은 소리를 들었어요."], ["The old house looks mysterious.", "그 오래된 집은 신비로워 보여요."], ["A mysterious letter came today.", "오늘 수수께끼 같은 편지가 왔어요."]]],
+  ["peaceful", "/ˈpiːs.fəl/", "평화로운", "🕊️", "싸움이나 걱정이 없이 편안한 거예요.", [["The lake is peaceful in the morning.", "아침의 호수는 평화로워요."], ["We live in a peaceful village.", "우리는 평화로운 마을에 살아요."], ["The baby has a peaceful face.", "아기의 얼굴이 평화로워요."]]],
+  ["selfish", "/ˈsel.fɪʃ/", "이기적인", "🙄", "자기만 생각하고 남을 생각하지 않는 거예요.", [["Don't be selfish. Share your toys.", "이기적으로 굴지 마. 장난감을 같이 써."], ["The selfish giant closed his garden.", "이기적인 거인은 정원을 닫았어요."], ["It was selfish to eat all the cake.", "케이크를 혼자 다 먹은 것은 이기적이었어요."]]],
+  ["smooth", "/smuːð/", "매끄러운", "🪨", "만지면 거친 데 없이 고운 거예요.", [["This stone is smooth.", "이 돌은 매끄러워요."], ["The baby's skin is smooth.", "아기 피부는 매끄러워요."], ["Make the wood smooth.", "나무를 매끄럽게 만드세요."]]],
+  ["sticky", "/ˈstɪk.i/", "끈적끈적한", "🍯", "풀이나 꿀처럼 손에 달라붙는 거예요.", [["My hands are sticky.", "손이 끈적끈적해요."], ["Honey is sweet and sticky.", "꿀은 달고 끈적끈적해요."], ["The table is sticky with juice.", "탁자에 주스가 묻어 끈적거려요."]]],
+  ["weak", "/wiːk/", "약한", "🥀", "힘이 세지 않은 거예요.", [["I felt weak when I was sick.", "나는 아팠을 때 힘이 없었어요."], ["The old bridge is weak.", "그 오래된 다리는 약해요."], ["The baby bird is still weak.", "아기 새는 아직 약해요."]]],
+  ["wooden", "/ˈwʊd.ən/", "나무로 된", "🪵", "나무로 만들어진 거예요.", [["He made a wooden toy.", "그는 나무 장난감을 만들었어요."], ["We sat on a wooden bench.", "우리는 나무 벤치에 앉았어요."], ["The wooden door is old.", "그 나무 문은 오래됐어요."]]],
+]);
+
+// 그림만 보고는 답을 하나로 정하기 어려운 단어. 글자 문제에는 나오고 그림 퀴즈 · 그림 게임에서만 뺀다.
+// (bird · flower · candy는 앵무새 · 장미 · 막대사탕 그림도 정답이 될 수 있어서 뺀다)
+const NO_PICTURE_WORDS = new Set([
+  "bird", "flower", "candy",
+  "hen", "puppy", "kitten", "pan", "pot", "thirsty", "point", "cactus", "net",
+  "parents", "son", "daughter", "husband", "wife", "garage", "corner", "supermarket", "theater", "traffic light", "road", "race", "team", "coach",
+  "sugar", "sauce", "menu", "knife", "elbow", "back", "skin", "mask", "sweater", "jeans", "earring", "actor", "baker", "vet", "magician", "musician",
+  "reporter", "waiter", "afternoon", "midnight", "lonely", "honest", "wise", "messy", "curly", "noisy", "ugly", "thin", "bend", "boil", "fry", "hike",
+  "hurt", "whistle", "jog", "erase", "blow", "bark", "crawl", "roll", "bite", "often", "again", "maybe", "everyone", "inside", "outside", "above",
+  "around", "nickname", "fan", "block", "parade",
+  "bottom", "cage", "captain", "cartoon", "century", "chapter", "clue", "court", "date", "edge", "enemy", "entrance", "exit", "feeling", "giant",
+  "guest", "inventor", "kingdom", "level", "liquid", "machine", "metal", "million", "owner", "poet", "pyramid", "root", "season", "smoke", "speed",
+  "stage", "steam", "truth", "tunnel", "wool", "advise", "beg", "burn", "cheer", "cheat", "crash", "earn", "explode", "forgive", "lead", "lock",
+  "reach", "rise", "scream", "serve", "slip", "stretch", "trap", "twist", "warn", "yell", "asleep", "awake", "awful", "blank", "broken",
+  "cheerful", "female", "male", "flat", "invisible", "loose", "tight", "mysterious", "peaceful", "selfish", "smooth", "sticky", "weak", "wooden",
+  "teddy bear", "microscope", "engine", "globe", "flight", "garbage", "speech", "jewel", "glacier", "percent",
+]);
+
+;
+
 /* ── data/grammar.js ── */
 // 독해를 위한 영어 문법 12주제. levelId는 권장 학습 단계(LEVELS의 색/이모지 재사용).
 // questions: q(문제), ko(해석, 선택), choices(보기 4개), answer(정답 보기 번호 0~3), explain(해설)
@@ -22699,6 +23033,7 @@ function updateSettings(patch) {
 }
 
 // ── 프로필 기록 ──
+const isPlainObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 function normalizeProfile(profile) {
   const p = profile || {};
   p.history ||= [];
@@ -22716,6 +23051,14 @@ function normalizeProfile(profile) {
   p.readingRead ||= {};
   p.notesRead ||= {};
   p.wordSeen ||= {};
+  // 단어마다 마지막으로 나온 때(초). wordSeen은 2주만 남아서, 안 나온 단어부터 내려면 따로 오래 남겨야 한다.
+  // 처음 만들 때는 남아 있는 기록(최근 2주 · 단어장 · 오답)을 이미 나온 단어로 친다.
+  if (!isPlainObject(p.wordLast)) {
+    const old = [...Object.keys(p.vocab || {}), ...Object.keys(p.wrongWords || {})].map((id) => [id, 1]);
+    const recent = Object.entries(p.wordSeen).map(([id, v]) => [id, Math.floor(Date.parse(v?.date) / 1000) || 1]);
+    p.wordLast = Object.fromEntries([...old, ...recent]);
+  }
+  if (!isPlainObject(p.playLast)) p.playLast = {};
   if (!Array.isArray(p.diary)) p.diary = [];
   p.shop ||= {};
   p.shop.spent ||= 0;
@@ -22857,8 +23200,18 @@ const WORD_SEEN_KEEP_DAYS = 14;
 
 function markWordSeen(profile, wordId, levelId) {
   profile.wordSeen[wordId] = { levelId, date: dateKey() };
+  profile.wordLast[wordId] = Math.floor(Date.now() / 1000);
   const cutoff = daysAgoKey(WORD_SEEN_KEEP_DAYS);
   for (const [id, v] of Object.entries(profile.wordSeen)) if (!(v.date >= cutoff)) delete profile.wordSeen[id];
+}
+
+// 놀이 게임에 나온 단어 (다음 게임에서는 안 나온 단어부터)
+function markWordsPlayed(profileName, words) {
+  if (!words.length) return;
+  updateProfile(profileName, (profile) => {
+    const now = Math.floor(Date.now() / 1000);
+    for (const w of words) profile.playLast[w.id] = now;
+  });
 }
 
 function getWordsSeen(profileName) {
@@ -23464,6 +23817,8 @@ function importBackup(data) {
       .filter((l) => l && /^wl[a-z0-9]{1,15}$/.test(l.id) && Array.isArray(l.words))
       .slice(0, 30)
       .map((l) => ({ id: l.id, title: cleanText(l.title, 20) || "단어장", words: l.words.map((w) => ({ w: cleanText(w?.w, 40), ko: cleanText(w?.ko, 60) })).filter((w) => w.w && w.ko).slice(0, 100) }));
+    const nowSec = Math.floor(Date.now() / 1000);
+    for (const key of ["wordLast", "playLast"]) p[key] = Object.fromEntries(Object.entries(p[key]).filter(([id, t]) => findWordById(id) && Number.isFinite(t) && t > 0).map(([id, t]) => [id, Math.min(nowSec, Math.floor(t))]));
     p.missionWeeks = p.missionWeeks.filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-60);
     p.bonusStars = Math.max(0, Math.floor(Number(p.bonusStars) || 0));
     p.homeHidden = [...new Set(p.homeHidden.filter(isPinId))].slice(0, 100);
@@ -24126,9 +24481,28 @@ function letterHintPattern(word) {
     .join(" ");
 }
 
+// ── 안 나온 단어부터 내기 ──
+// 한 번도 안 나온 단어 → 나온 지 오래된 단어 순서. 순서가 같으면 무작위. last: { 단어 id: 마지막으로 나온 때(초) }
+function freshFirst(words, last = {}) {
+  return shuffle(words).sort((a, b) => (last[a.id] || 0) - (last[b.id] || 0));
+}
+const activeProfileName = () => (typeof store === "undefined" ? null : store.getState().profileName);
+// 문제로 푸는 곳(퀴즈 · 오늘의 학습 …)과 놀이(답을 기록하지 않는 게임)는 따로 센다.
+// 게임에서 스쳐 간 단어가 퀴즈에서 뒤로 밀리지 않게 하려는 것.
+const studyFirst = (words, name = activeProfileName()) => freshFirst(words, name ? getProfileData(name).wordLast : {});
+const playFirst = (words, name = activeProfileName()) => freshFirst(words, name ? getProfileData(name).playLast : {});
+function playMark(words, name = activeProfileName()) {
+  if (name) markWordsPlayed(name, words);
+}
+function playPick(words, count, name = activeProfileName()) {
+  const picked = playFirst(words, name).slice(0, count);
+  playMark(picked, name);
+  return picked;
+}
+
 function buildQuestions(levelId) {
   const pool = WORD_BANK[levelId] || [];
-  const picked = shuffle(pool).slice(0, QUESTIONS_PER_GAME);
+  const picked = shuffle(studyFirst(pool).slice(0, QUESTIONS_PER_GAME));
   return picked.map((wordData) => toQuestion(wordData, pool, levelId));
 }
 
@@ -24294,7 +24668,7 @@ function buildDailyQuestions(profileName) {
   };
   getDueWrongs(profileName).words.slice(0, 2).forEach((ref) => take(ref.id, ref.levelId, true));
   shuffle(getDueVocabIds(profileName)).forEach((id) => take(id, vocab[id].levelId));
-  shuffle(WORD_BANK[levelId]).forEach((w) => take(w.id, levelId));
+  studyFirst(WORD_BANK[levelId], profileName).forEach((w) => take(w.id, levelId));
   // 문법은 내 단계에 맞춰 기초 문법 · 불규칙 동사 · to/-ing · 독해 문법에서 고른다 (js/drill.js).
   return shuffle([...picked, ...dailyExtraQuestions(levelId, DAILY_EXTRA), ...buildDailyGrammarQuestions(profileName, levelId, DAILY_GRAMMAR)]);
 }
@@ -27510,7 +27884,7 @@ function buildExamQuestions(gradeId) {
   const grammarPool = BASIC_TOPICS.filter((t) => t.grade === gradeId).flatMap((t) => t.practice.map((p, i) => (p.type === "choose" ? [t, i] : null)).filter(Boolean));
   parts.push(...shuffle(grammarPool).slice(0, plan.grammar).map(([t, i]) => tagExam(basicChooseQuestion(t, i), "grammar")));
 
-  parts.push(...shuffle(WORD_BANK[levelId]).slice(0, plan.word).map((w) => tagExam(wordToMcQuestion(w, levelId), "word")));
+  parts.push(...studyFirst(WORD_BANK[levelId]).slice(0, plan.word).map((w) => tagExam(wordToMcQuestion(w, levelId), "word")));
 
   if (plan.irregular) {
     const sets = IRREGULAR_SETS.filter((s) => levelRank(s.levelId) <= levelRank(levelId));
@@ -27791,7 +28165,7 @@ function tryCrossword(words) {
 }
 
 function buildCrossword(levelId) {
-  const pool = crosswordPool(levelId);
+  const pool = playFirst(crosswordPool(levelId)).slice(0, 60); // 안 나온 단어부터 60개 안에서 엮는다
   let best = null;
   for (let attempt = 0; attempt < 30; attempt++) {
     // 긴 단어를 먼저 놓으면 잘 엮인다
@@ -27821,6 +28195,7 @@ function buildCrossword(levelId) {
   starts.forEach(([r, c], i) => (grid[r][c].num = i + 1));
   for (const e of entries) e.num = grid[e.r][e.c].num;
   entries.sort((a, b) => a.num - b.num);
+  playMark(pool.filter((w) => entries.some((e) => e.word === w.word)));
   return { levelId, rows, cols, grid, entries, done: false, revealed: false };
 }
 
@@ -28327,7 +28702,7 @@ const VAGUE_EMOJIS = new Set(["🗓", "🗓️", "📅", "📆", "⏰", "⏳", "
 
 // 같은 단계에서 그림(이모지)이 겹치지 않고, 그림으로 알아볼 수 있는 단어만 쓴다 (보기 그림이 같으면 헷갈리니까)
 function pictureWordPool(levelId) {
-  const list = (WORD_BANK[levelId] || []).filter((w) => w.emoji && !VAGUE_EMOJIS.has(w.emoji) && /^[a-z ]+$/i.test(w.word));
+  const list = (WORD_BANK[levelId] || []).filter((w) => w.emoji && !VAGUE_EMOJIS.has(w.emoji) && !NO_PICTURE_WORDS.has(w.word) && /^[a-z ]+$/i.test(w.word));
   const count = {};
   list.forEach((w) => (count[w.emoji] = (count[w.emoji] || 0) + 1));
   return list.filter((w) => count[w.emoji] === 1);
@@ -28374,8 +28749,7 @@ function pictureQuestion(w, levelId, kind) {
 }
 
 function buildPictureQuestions(levelId, kind) {
-  return shuffle(pictureWordPool(levelId))
-    .slice(0, PICTURE_QUIZ_SIZE)
+  return shuffle(studyFirst(pictureWordPool(levelId)).slice(0, PICTURE_QUIZ_SIZE))
     .map((w, i) => pictureQuestion(w, levelId, kind === "mix" ? (i % 2 ? "picture" : "listen") : kind));
 }
 
@@ -28408,7 +28782,7 @@ function renderPictureQuizListScreen(root, { profileName, start, back }) {
 const MEMORY_PAIRS = 6;
 
 function buildMemoryGame(levelId) {
-  const words = shuffle(pictureWordPool(levelId)).slice(0, MEMORY_PAIRS);
+  const words = playPick(pictureWordPool(levelId), MEMORY_PAIRS);
   const cards = shuffle(words.flatMap((w) => [{ id: `${w.id}-p`, pair: w.id, face: w.emoji, kind: "picture", word: w }, { id: `${w.id}-w`, pair: w.id, face: w.word, kind: "word", word: w }]));
   return { levelId, cards, open: [], matched: [], moves: 0, done: false };
 }
@@ -28654,7 +29028,7 @@ function spellingWordPool(levelId) {
 }
 
 function buildSpellingGame(levelId) {
-  const words = shuffle(spellingWordPool(levelId)).slice(0, SPELLING_WORDS);
+  const words = studyFirst(spellingWordPool(levelId)).slice(0, SPELLING_WORDS);
   return { levelId, words, index: 0, guessed: [], misses: 0, results: [], done: false, isNewBest: false };
 }
 
@@ -28774,7 +29148,7 @@ function buildWeeklyQuestions(profileName) {
   const lastDays = pick(seen.filter((s) => s.date < monday && s.date >= daysAgoKey(7)));
   const chosen = [...shuffle(thisWeek), ...shuffle(lastDays)].slice(0, WEEKLY_TEST_SIZE);
   const levelId = myLevelOf(profileName) || "elementary-low";
-  const fill = shuffle((WORD_BANK[levelId] || []).filter((w) => !chosen.some((c) => c.w.id === w.id)))
+  const fill = studyFirst((WORD_BANK[levelId] || []).filter((w) => !chosen.some((c) => c.w.id === w.id)), profileName)
     .slice(0, WEEKLY_TEST_SIZE - chosen.length)
     .map((w) => ({ s: { levelId }, w }));
   return shuffle([...chosen, ...fill]).map(({ s, w }) => wordToMcQuestion(w, s.levelId || levelId));
@@ -29125,7 +29499,7 @@ const SPEED_SECONDS = 60;
 
 function speedQuestion(levelId, prevId) {
   const pool = (WORD_BANK[levelId] || []).filter((w) => w.id !== prevId);
-  const w = pool[Math.floor(Math.random() * pool.length)];
+  const w = studyFirst(pool)[0];
   const used = new Set([w.meaningKo]);
   const others = [];
   for (const x of shuffle(pool)) {
@@ -29249,7 +29623,7 @@ function buildBattle(names) {
     const m = findMember(name);
     return { name, emoji: m.emoji, color: m.color, levelId: battleLevelOf(name), score: 0 };
   });
-  const perPlayer = players.map((p) => shuffle(WORD_BANK[p.levelId] || []).slice(0, BATTLE_ROUNDS).map((w) => wordToMcQuestion(w, p.levelId)));
+  const perPlayer = players.map((p) => studyFirst(WORD_BANK[p.levelId] || [], p.name).slice(0, BATTLE_ROUNDS).map((w) => wordToMcQuestion(w, p.levelId)));
   const questions = [];
   for (let r = 0; r < BATTLE_ROUNDS; r++) players.forEach((_, k) => questions.push({ ...perPlayer[k][r], player: k }));
   return { players, questions, index: 0, phase: "ready", done: false };
@@ -29868,7 +30242,7 @@ function bingoWordPool(levelId) {
 
 function newBingoPlayer(name, levelId) {
   const m = findMember(name);
-  return { name, emoji: m?.emoji || "🧒", color: m?.color || "#ff8b3d", levelId, board: shuffle(bingoWordPool(levelId)).slice(0, BINGO_N * BINGO_N), marked: Array(BINGO_N * BINGO_N).fill(false), queue: shuffle([...Array(BINGO_N * BINGO_N).keys()]), hits: 0, taps: 0 };
+  return { name, emoji: m?.emoji || "🧒", color: m?.color || "#ff8b3d", levelId, board: shuffle(studyFirst(bingoWordPool(levelId), name).slice(0, BINGO_N * BINGO_N)), marked: Array(BINGO_N * BINGO_N).fill(false), queue: shuffle([...Array(BINGO_N * BINGO_N).keys()]), hits: 0, taps: 0 };
 }
 
 function newBingo(players) {
@@ -30138,7 +30512,7 @@ const WS_COLORS = ["#ffb020", "#6fb92c", "#16a3a3", "#4361ee", "#e8590c", "#c225
 function buildWordSearch(levelId) {
   const conf = WS_CONF[levelId] || WS_CONF["elementary-low"];
   const { size } = conf;
-  const pool = shuffle((WORD_BANK[levelId] || []).filter((w) => /^[a-z]+$/.test(w.word) && w.word.length >= 3 && w.word.length <= conf.maxLen));
+  const pool = playFirst((WORD_BANK[levelId] || []).filter((w) => /^[a-z]+$/.test(w.word) && w.word.length >= 3 && w.word.length <= conf.maxLen));
   for (let attempt = 0; attempt < 20; attempt++) {
     const grid = Array(size * size).fill("");
     const placed = [];
@@ -30158,6 +30532,7 @@ function buildWordSearch(levelId) {
       }
     }
     if (placed.length < conf.count) continue;
+    playMark(placed.map((p) => p.w));
     const letters = "abcdefghijklmnoprstuwy";
     for (let i = 0; i < grid.length; i++) if (!grid[i]) grid[i] = letters[Math.floor(Math.random() * letters.length)];
     return { levelId, size, grid, words: placed, showWord: conf.showWord, foundCells: {}, anchor: null, hintCell: null, hints: 0, start: Date.now(), done: false, seconds: 0, isNewBest: false };
@@ -30345,7 +30720,7 @@ const GUESS_KEYS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
 function newWordGuess(levelId) {
   const pool = (WORD_BANK[levelId] || []).filter((w) => /^[a-z]{3,10}$/.test(w.word));
-  return { levelId, words: shuffle(pool).slice(0, GUESS_ROUND), index: 0, guessed: [], lives: GUESS_LIVES, listened: false, wordDone: null, results: [], done: false, isNewBest: false };
+  return { levelId, words: studyFirst(pool).slice(0, GUESS_ROUND), index: 0, guessed: [], lives: GUESS_LIVES, listened: false, wordDone: null, results: [], done: false, isNewBest: false };
 }
 
 const guessWord = (game) => game.words[game.index];
@@ -31178,7 +31553,7 @@ const TYPING_SENTENCES = 5;
 function newTyping(levelId, kind) {
   const items =
     kind === "word"
-      ? shuffle((WORD_BANK[levelId] || []).filter((w) => /^[a-z]{2,}$/i.test(w.word)).map((w) => w.word)).slice(0, TYPING_WORDS)
+      ? playPick((WORD_BANK[levelId] || []).filter((w) => /^[a-z]{2,}$/i.test(w.word)), TYPING_WORDS).map((w) => w.word)
       : shuffle(dictationPool(levelId).map((s) => s.en)).slice(0, TYPING_SENTENCES);
   return { levelId, kind, items, index: 0, start: null, chars: 0, errors: 0, done: false, cpm: 0, acc: 0, isNewBest: false };
 }
@@ -31382,7 +31757,7 @@ function monsterPool(profileName) {
   const ids = new Set(getWrongWords(profileName).map((r) => r.id));
   const fromWrong = ids.size;
   if (ids.size < 8) getWordsSeen(profileName).forEach((s) => ids.size < 8 && ids.add(s.id));
-  if (ids.size < 8) shuffle(WORD_BANK[getPreferredLevel(profileName) || "elementary-mid"] || []).forEach((w) => ids.size < 8 && ids.add(w.id));
+  if (ids.size < 8) studyFirst(WORD_BANK[getPreferredLevel(profileName) || "elementary-mid"] || [], profileName).forEach((w) => ids.size < 8 && ids.add(w.id));
   const words = [...ids].map(findWordById).filter(Boolean).map((w) => ({ w, levelId: wordLevelOf(w.id) }));
   return { words, fromWrong };
 }
@@ -31711,7 +32086,7 @@ function rainPool(levelId) {
 }
 
 function newWordRain(levelId) {
-  return { levelId, pool: shuffle(rainPool(levelId)), next: 0, score: 0, lives: RAIN_LIVES, fallMs: RAIN_START_MS, done: false, isNewBest: false, misses: [] };
+  return { levelId, pool: playFirst(rainPool(levelId)), next: 0, score: 0, lives: RAIN_LIVES, fallMs: RAIN_START_MS, done: false, isNewBest: false, misses: [] };
 }
 
 function rainNextWord(game) {
@@ -31720,6 +32095,7 @@ function rainNextWord(game) {
     game.next = 0;
   }
   const w = game.pool[game.next++];
+  playMark([w]);
   const others = shuffle(game.pool.filter((x) => x !== w && !meaningsClash(x.meaningKo, w.meaningKo))).slice(0, 3).map((x) => x.meaningKo);
   return { w, choices: shuffle([w.meaningKo, ...others]) };
 }
@@ -32409,7 +32785,7 @@ function newDrawGame(players) {
 
 function drawNextWord(game) {
   const pool = drawWordPool().filter((w) => !game.used.includes(w.word));
-  const w = shuffle(pool)[0];
+  const [w] = playPick(pool, 1);
   game.used.push(w.word);
   game.word = w;
   game.choices = shuffle([w, ...shuffle(pool.filter((x) => x !== w && x.emoji !== w.emoji)).slice(0, 3)]).map((x) => x.word);
@@ -33837,8 +34213,7 @@ const FISH_MODES = [
 
 function newFishGame(mode, levelId) {
   const pool = pictureWordPool(levelId);
-  const rounds = shuffle(pool)
-    .slice(0, FISH_ROUNDS)
+  const rounds = playPick(pool, FISH_ROUNDS)
     .map((w) => ({ w, missed: false, choices: shuffle([w, ...shuffle(pool.filter((x) => x.word !== w.word && !meaningsClash(x.meaningKo, w.meaningKo))).slice(0, 3)]) }));
   return { mode, levelId, rounds, i: 0, score: 0, done: false, isNewBest: false };
 }
@@ -34310,7 +34685,7 @@ const BALLOON_LANES = 6;
 
 function newBalloonGame(levelId) {
   const max = levelId === "elementary-low" ? 5 : 6;
-  const words = shuffle(pictureWordPool(levelId).filter((w) => new RegExp(`^[a-z]{3,${max}}$`).test(w.word))).slice(0, BALLOON_WORDS);
+  const words = playPick(pictureWordPool(levelId).filter((w) => new RegExp(`^[a-z]{3,${max}}$`).test(w.word)), BALLOON_WORDS);
   return { levelId, words: words.map((w) => ({ w, misses: 0 })), i: 0, done: false, isNewBest: false };
 }
 
@@ -34441,7 +34816,7 @@ function boardWordPool(levelId) {
 function boardQuestion(playerName) {
   const level = (findMember(playerName) && getPreferredLevel(playerName)) || "elementary-mid";
   const pool = boardWordPool(level);
-  const w = pool[Math.floor(Math.random() * pool.length)];
+  const [w] = playPick(pool, 1, findMember(playerName) ? playerName : activeProfileName());
   const others = [];
   for (const x of shuffle(pool)) {
     if (others.length === 3) break;
@@ -35373,8 +35748,7 @@ function blendPool() {
 
 function newBlendGame() {
   const pool = blendPool();
-  const rounds = shuffle(pool)
-    .slice(0, BLEND_ROUNDS)
+  const rounds = playPick(pool, BLEND_ROUNDS)
     .map((w) => {
       // 헷갈리는 보기: 글자가 하나만 다른 단어를 먼저
       const near = pool.filter((x) => x !== w && [...x.word].filter((ch, k) => ch === w.word[k]).length === 2);
