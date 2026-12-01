@@ -1186,6 +1186,8 @@ button {
 .wrong-row:last-child { border-bottom: none; }
 .wrong-main { flex: 1; min-width: 0; }
 .wrong-title { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.5; }
+.wrong-title--text { display: block; overflow-wrap: anywhere; }
+.wrong-title--text .blank { margin: 0 2px; }
 .wrong-title .speak-btn { width: 30px; height: 30px; font-size: 14px; }
 .wrong-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .wrong-progress { display: flex; gap: 4px; flex-shrink: 0; }

@@ -24500,7 +24500,7 @@ function removeGrammarWrong(profileName, questionId) {
   });
 }
 
-// 기초 문법 · 불규칙 동사 · to/-ing처럼 문제를 id로 다시 만들 수 있는 연습 문제 오답
+// 기초 문법 · 불규칙 동사 · to/-ing · 비슷한 말 · 반대말처럼 문제를 id로 다시 만들 수 있는 연습 문제 오답
 function recordDrillAnswer(profileName, questionId, isCorrect) {
   updateProfile(profileName, (profile) => updateWrongEntry(profile.drill.wrong, questionId, isCorrect, { id: questionId }));
 }
@@ -25046,7 +25046,7 @@ function importBackup(data) {
     p.drill.wrong = Object.fromEntries(
       Object.entries(p.drill.wrong)
         .filter(([id]) => drillQuestionById(id))
-        .map(([id, e]) => [id, { id, hits: Number(e?.hits) || 0, missed: Number(e?.missed) || 1, lastMissed: cleanText(e?.lastMissed, 10) }])
+        .map(([id, e]) => [id, { id, hits: Number(e?.hits) || 0, missed: Number(e?.missed) || 1, lastMissed: cleanText(e?.lastMissed, 10), lastHit: cleanText(e?.lastHit, 10) || null }])
     );
     // 일기는 고른 표현 번호만, 상점은 있는 물건만 남긴다
     p.diary = p.diary
@@ -25925,8 +25925,8 @@ function buildDailyQuestions(profileName) {
 ;
 
 /* ── js/drill.js ── */
-// 연습 문제(기초 문법 · 불규칙 동사 · to/-ing)를 id로 다시 만들기, 오답 복습, 오늘의 학습용 단계 맞춤 문제.
-// id 형식: "basic|주제id|문제번호" · "irr|세트id|원형|past|pp|base" · "vp|b|동사|정답" · "vp|k|동사"
+// 연습 문제(기초 문법 · 불규칙 동사 · to/-ing · 비슷한 말 · 반대말)를 id로 다시 만들기, 오답 복습, 오늘의 학습용 단계 맞춤 문제.
+// id 형식: "basic|주제id|문제번호" · "irr|세트id|원형|past|pp|base" · "vp|b|동사|정답" · "vp|k|동사" · 비슷한 말(s|…)과 반대말(a|…)은 relatedQuestionById
 const DRILL_REVIEW_LIMIT = 10;
 
 function basicChooseQuestion(topic, index) {
@@ -25951,6 +25951,7 @@ function basicChooseQuestion(topic, index) {
 
 function drillQuestionById(id) {
   const [type, a, b, c] = id.split("|");
+  if (type === "s" || type === "a") return relatedQuestionById(id);
   if (type === "basic") {
     const topic = findBasicTopic(a);
     return topic ? basicChooseQuestion(topic, Number(b)) : null;
@@ -25980,6 +25981,11 @@ function drillSourceLabel(id) {
     const topic = findBasicTopic(a);
     return topic ? `${topic.emoji} ${topic.title}` : "";
   }
+  if (type === "s" || type === "a") {
+    const kind = REL_KINDS[type === "s" ? "synonym" : "antonym"];
+    const level = levelById(a);
+    return level ? `${kind.emoji} ${kind.title} · ${shortLevelLabel(level)}` : "";
+  }
   if (type === "irr") return "🔁 불규칙 동사";
   return "🔀 to부정사 · 동명사";
 }
@@ -26007,7 +26013,7 @@ function openBasicTopicsFor(profileName, levelId) {
   return open;
 }
 
-// 오늘의 학습 문법 문제: 연습 오답 → 문법 오답 → 내 단계에 맞는 새 문제(여러 종류를 돌아가며)
+// 오늘의 학습 문법 문제: 연습 · 문법 오답(오래 기다린 것부터) → 내 단계에 맞는 새 문제(여러 종류를 돌아가며)
 function buildDailyGrammarQuestions(profileName, levelId, count) {
   const rank = Math.max(0, levelRank(levelId));
   const picked = [];
@@ -26020,7 +26026,14 @@ function buildDailyGrammarQuestions(profileName, levelId, count) {
 
   // 복습할 때가 된 오답을 먼저 (최대 2개, 새 문제가 하나는 남도록)
   const due = getDueWrongs(profileName);
-  const dueQs = [...due.drill.map((e) => drillQuestionById(e.id)), ...(rank >= levelRank("middle") ? due.grammar.map((e) => grammarQuestionById(e.id)) : [])].filter(Boolean);
+  const waitingSince = (e) => e.lastHit || e.lastMissed || "";
+  const dueQs = [
+    ...due.drill.map((e) => ({ since: waitingSince(e), make: () => drillQuestionById(e.id) })),
+    ...(rank >= levelRank("middle") ? due.grammar.map((e) => ({ since: waitingSince(e), make: () => grammarQuestionById(e.id) })) : []),
+  ]
+    .sort((x, y) => x.since.localeCompare(y.since))
+    .map((e) => e.make())
+    .filter(Boolean);
   dueQs.slice(0, Math.min(2, count - 1)).forEach((q) => add({ ...q, label: `🔁 지난번에 틀린 문제 · ${q.label}` }));
 
   const pools = [];
@@ -29202,6 +29215,7 @@ function synonymBlankQuestion(group, i) {
   const full = b.q.replace("___", b.answer);
   return {
     id: `${group.id}|${i}`,
+    drill: true,
     kind: "synonym",
     label: "빈칸에 어울리는 말은?",
     q: b.q,
@@ -29209,16 +29223,18 @@ function synonymBlankQuestion(group, i) {
     choices: shuffle(group.words.map((w) => w.word)),
     correctAnswer: b.answer,
     explain: relCompareHtml(group),
-    summary: full,
+    summary: withBlank(b.q, b.answer),
     listenText: full,
     selectedAnswer: null,
   };
 }
 
-function synonymPickQuestion(group, groups) {
-  const [w, answer] = shuffle(group.words);
+// id는 '안 나온 것부터'용, wrongId는 오답노트용 (어느 단어를 물었는지까지 적어서 틀린 문제가 그대로 다시 나온다)
+function synonymPickQuestion(group, groups, [w, answer] = shuffle(group.words)) {
   return {
     id: `${group.id}|p`,
+    wrongId: `${group.id}|p|${w.word}|${answer.word}`,
+    drill: true,
     kind: "synonym",
     label: "비슷한 말은?",
     q: w.word,
@@ -29233,10 +29249,11 @@ function synonymPickQuestion(group, groups) {
   };
 }
 
-function antonymQuestion(pair, groups) {
-  const [w, answer] = shuffle(pair.words);
+function antonymQuestion(pair, groups, [w, answer] = shuffle(pair.words)) {
   return {
     id: pair.id,
+    wrongId: `${pair.id}|${w.word}`,
+    drill: true,
     kind: "antonym",
     label: "반대말은?",
     q: w.word,
@@ -29249,6 +29266,25 @@ function antonymQuestion(pair, groups) {
     listenText: pair.en,
     selectedAnswer: null,
   };
+}
+
+// 오답노트 id로 문제를 다시 만든다 (없어진 묶음이나 단어면 null)
+// "s|단계|첫 단어|빈칸 번호" · "s|단계|첫 단어|p|물은 단어|정답" · "a|단계|첫 단어|물은 단어"
+function relatedQuestionById(id) {
+  const [type, levelId, first, part, asked, answer, extra] = id.split("|");
+  const groups = (type === "s" ? SYNONYM_GROUPS : ANTONYM_PAIRS)[levelId] || [];
+  const group = groups.find((g) => g.id === `${type}|${levelId}|${first}`);
+  if (!group || extra !== undefined) return null;
+  const word = (text) => group.words.find((w) => w.word === text);
+  if (type === "a") {
+    const w = word(part);
+    return w && asked === undefined ? antonymQuestion(group, groups, [w, group.words.find((x) => x !== w)]) : null;
+  }
+  if (part === "p") {
+    const pair = [word(asked), word(answer)];
+    return !group.mix && pair[0] && pair[1] && pair[0] !== pair[1] ? synonymPickQuestion(group, groups, pair) : null;
+  }
+  return /^[0-9]$/.test(part || "") && group.blanks[part] && asked === undefined ? synonymBlankQuestion(group, Number(part)) : null;
 }
 
 // 안 나온 묶음 → 오래된 묶음 순서로 10개. 묶음 안에서도 안 나온 문제부터 낸다.
@@ -39510,7 +39546,7 @@ function renderWrongNoteScreen(root, { profileName, tab, actions }) {
       (e) => `
       <li class="wrong-row">
         <div class="wrong-main">
-          <div class="wrong-title">${e.q.summary}</div>
+          <div class="wrong-title wrong-title--text">${e.q.summary}</div>
           <div class="wrong-sub">${drillSourceLabel(e.id)}${e.missed > 1 ? ` · ${e.missed}번 틀림` : ""}</div>
         </div>
         ${wrongProgressHtml(e)}
@@ -39542,7 +39578,7 @@ function renderWrongNoteScreen(root, { profileName, tab, actions }) {
       return `
       <li class="wrong-row">
         <div class="wrong-main">
-          <div class="wrong-title">${e.q.summary}</div>
+          <div class="wrong-title wrong-title--text">${e.q.summary}</div>
           <div class="wrong-sub">${topic.emoji} ${topic.title}${e.missed > 1 ? ` · ${e.missed}번 틀림` : ""}</div>
         </div>
         ${wrongProgressHtml(e)}
@@ -39566,7 +39602,7 @@ function renderWrongNoteScreen(root, { profileName, tab, actions }) {
 
       ${
         list.length === 0
-          ? `<div class="empty-state"><span class="empty-emoji">🎉</span><p>${{ words: "틀린 단어가 없어요!", grammar: "틀린 문법 문제가 없어요!", drill: "틀린 기초 문법 · 동사 문제가 없어요!" }[current]}</p></div>`
+          ? `<div class="empty-state"><span class="empty-emoji">🎉</span><p>${{ words: "틀린 단어가 없어요!", grammar: "틀린 문법 문제가 없어요!", drill: "틀린 연습 문제가 없어요!" }[current]}</p></div>`
           : `
         <div class="settings-actions">
           ${
@@ -39574,11 +39610,11 @@ function renderWrongNoteScreen(root, { profileName, tab, actions }) {
               words: `<button class="primary-btn" data-review="choice">📚 고르기로 복습</button>
                  <button class="secondary-btn" data-review="spelling">⌨️ 철자로 복습</button>`,
               grammar: `<button class="primary-btn" data-review="grammar">✏️ 문법 오답 복습</button>`,
-              drill: `<button class="primary-btn" data-review="drill">🔁 기초 · 동사 오답 복습</button>`,
+              drill: `<button class="primary-btn" data-review="drill">🔁 연습 오답 복습</button>`,
             }[current]
           }
         </div>
-        <p class="settings-help">${current === "drill" ? "오늘의 학습 · 불규칙 동사 · to부정사/동명사에서 틀린 문제가 모여요." : ""}</p>
+        <p class="settings-help">${current === "drill" ? "기초 문법 · 불규칙 동사 · to부정사/동명사 · 비슷한 말 · 반대말에서 틀린 문제가 모여요." : ""}</p>
         <ul class="wrong-list">${{ words: wordRows, grammar: grammarRows, drill: drillRows }[current]}</ul>`
       }
     </div>
@@ -41069,7 +41105,7 @@ function mcSourceInfo(source) {
     const { series, chapter } = findStoryChapter(source.id);
     return { label: `${series.emoji} ${series.title} ${chapter.no}장`, level: levelById(series.levelId), contextHtml: passageContextHtml(chapter), quitTo: "storyRead", listScreen: "storyList" };
   }
-  if (source.type === "drillReview") return { label: "📝 기초 · 동사 오답 복습", level: null, quitTo: "wrongNote", listScreen: "wrongNote" };
+  if (source.type === "drillReview") return { label: "📝 연습 오답 복습", level: null, quitTo: "wrongNote", listScreen: "wrongNote" };
   if (source.type === "verbPattern") return { label: vpTestLabel(source.id), level: null, quitTo: "verbPattern", listScreen: "verbPattern" };
   if (source.type === "daily") return { label: "☀️ 오늘의 학습", level: null, quitTo: "home", listScreen: "home" };
   if (source.type === "weekly") return { label: "📅 주간 단어 시험", level: null, quitTo: "home", listScreen: "home" };
@@ -41087,7 +41123,7 @@ function selectMcAnswer(question, choice) {
   }
   if (question.kind === "grammar") recordGrammarAnswer(currentProfile(), question.id, isCorrect);
   if (REL_KINDS[question.kind]) markRelatedSeen(currentProfile(), question.id);
-  if (question.drill) recordDrillAnswer(currentProfile(), question.id, isCorrect);
+  if (question.drill) recordDrillAnswer(currentProfile(), question.wrongId || question.id, isCorrect);
   recordActivity(currentProfile());
   set({});
 }
@@ -41220,6 +41256,7 @@ function mcResultActions(source, hasWrong) {
         { label: `${REL_KINDS[other].emoji} ${REL_KINDS[other].title} 퀴즈`, onClick: () => startRelatedTest(other, source.id) },
         { label: "🏠 홈으로", onClick: goHome },
       ],
+      reviewCta: hasWrong ? { label: "📝 틀린 문제는 오답노트에 있어요", onClick: () => set({ screen: "wrongNote", wrongTab: "drill" }) } : null,
     };
   }
   if (source.type === "listening") {
