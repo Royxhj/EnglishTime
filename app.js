@@ -19337,6 +19337,915 @@ IDIOM_SETS.unshift(
 
 ;
 
+/* ── data/synonyms.js ── */
+// 🟰 비슷한 말 정리 (초등). 중등 이상은 synonyms2.js, 반대말은 antonyms.js
+// 한 묶음: [품사(v 동사 · n 명사 · a 형용사 · d 그 밖), 묶음 뜻, 그림, [[단어, 뜻, 쓰임 차이, 예문, 해석]…], [[빈칸 문장, 해석, 정답]…], "mix"]
+// - 빈칸 문장은 묶음 안의 단어 가운데 하나만 맞아야 한다 (문법 · 함께 쓰는 말 · 앞뒤 내용으로 정해지게)
+// - "mix"는 뜻이 통하지만 바꿔 쓸 수 없는 '헷갈리는 말'. '비슷한 말 고르기' 문제에는 내지 않는다
+const SYNONYM_SRC = {
+  "elementary-low": [
+    ["a", "큰", "🐘", [
+      ["big", "큰", "크다고 할 때 가장 많이 써요. 형 · 누나도 big을 써요.", "An elephant is big.", "코끼리는 커요."],
+      ["large", "(크기 · 양이) 큰", "옷이나 음식의 크기를 말할 때 자주 써요.", "I want a large cup of juice.", "주스 큰 컵으로 주세요."],
+      ["huge", "엄청나게 큰", "big보다 훨씬 더 클 때 써요.", "Look at that huge whale!", "저 엄청나게 큰 고래 좀 봐!"],
+    ], [["My ___ brother is twelve years old.", "우리 형은 열두 살이에요.", "big"], ["We have three sizes: small, medium, and ___.", "소, 중, 대 세 가지 크기가 있어요.", "large"]]],
+    ["a", "작은", "🐭", [
+      ["small", "(크기가) 작은", "크기가 작을 때 써요. large의 반대예요.", "This shirt is too small for me.", "이 셔츠는 나에게 너무 작아요."],
+      ["little", "작은, 어린", "작고 귀여운 느낌이에요. 동생을 말할 때도 써요.", "The little kitten is sleeping.", "작은 새끼 고양이가 자고 있어요."],
+      ["tiny", "아주 작은", "small보다 훨씬 더 작을 때 써요.", "An ant is tiny.", "개미는 아주 작아요."],
+    ], [["I have a big brother and a ___ sister.", "나는 형과 여동생이 있어요.", "little"], ["We have three sizes: ___, medium, and large.", "소, 중, 대 세 가지 크기가 있어요.", "small"]]],
+    ["v", "보다", "👀", [
+      ["see", "보다, 보이다", "일부러 보지 않아도 눈에 들어올 때 써요.", "I can see a rainbow.", "무지개가 보여요."],
+      ["look", "(눈을 돌려) 보다", "일부러 눈을 돌려서 볼 때 써요. 뒤에 at이 자주 와요.", "Look at the stars!", "별을 봐!"],
+      ["watch", "지켜보다", "움직이는 것을 한동안 볼 때 써요. TV나 경기에 써요.", "We watch soccer games.", "우리는 축구 경기를 봐요."],
+    ], [["I ___ TV every evening.", "나는 저녁마다 TV를 봐요.", "watch"], ["Please ___ at this picture.", "이 그림을 봐 주세요.", "look"]]],
+    ["v", "듣다", "👂", [
+      ["hear", "듣다, 들리다", "일부러 듣지 않아도 소리가 들릴 때 써요.", "I hear a dog outside.", "밖에서 개 소리가 들려요."],
+      ["listen", "(귀 기울여) 듣다", "일부러 귀를 기울여 들을 때 써요. 뒤에 to가 와요.", "Listen to your teacher.", "선생님 말씀을 잘 들으세요."],
+    ], [["I ___ to music every day.", "나는 날마다 음악을 들어요.", "listen"], ["It's too noisy. I can't ___ you.", "너무 시끄러워요. 당신 말이 안 들려요.", "hear"]]],
+    ["v", "말하다", "💬", [
+      ["say", "(어떤 말을) 하다", "입으로 한 말을 그대로 전할 때 써요.", "They say hello to me.", "그들은 나에게 안녕이라고 말해요."],
+      ["tell", "(누구에게) 말해 주다", "듣는 사람이 바로 뒤에 와요. tell me처럼 써요.", "Tell me your name.", "네 이름을 말해 줘."],
+      ["speak", "(언어를) 말하다", "어느 나라 말을 할 줄 안다고 할 때 써요.", "She can speak Korean.", "그녀는 한국어를 할 줄 알아요."],
+    ], [["Please ___ me a story.", "저에게 이야기를 들려주세요.", "tell"], ["Can you ___ English?", "영어를 할 줄 아나요?", "speak"]]],
+    ["v", "가져오다 · 가져가다", "🎒", [
+      ["bring", "(이쪽으로) 가져오다", "말하는 사람 쪽으로 가져올 때 써요.", "Bring your book to me.", "네 책을 나에게 가져와."],
+      ["take", "(저쪽으로) 가져가다", "여기에서 다른 곳으로 가져갈 때 써요.", "Take this cup to the kitchen.", "이 컵을 부엌으로 가져가."],
+    ], [["Come here, and ___ me your bag.", "이리 와서 네 가방을 나에게 가져다줘.", "bring"], ["I don't want this box here. Please ___ it away.", "이 상자는 여기 두기 싫어요. 치워 주세요.", "take"]], "mix"],
+    ["a", "기쁜", "😊", [
+      ["happy", "행복한, 기쁜", "어디에나 쓸 수 있어요. happy face처럼 이름 앞에도 써요.", "She is a happy girl.", "그녀는 행복한 아이예요."],
+      ["glad", "기쁜, 반가운", "어떤 일이 있어서 기쁠 때 써요. 보통 I'm glad처럼 써요.", "I'm glad you are here.", "네가 와서 기뻐."],
+    ], [["We all said, \"Have a ___ birthday!\"", "우리는 모두 \"생일 축하해!\"라고 말했어요.", "happy"], ["Draw a ___ face on the balloon.", "풍선에 웃는 얼굴을 그려 보세요.", "happy"]]],
+    ["a", "빠른", "⚡", [
+      ["fast", "빠른, 빠르게", "달리기처럼 움직이는 속도가 빠를 때 써요.", "A car is fast.", "자동차는 빨라요."],
+      ["quick", "잠깐의, 빠른", "짧은 시간에 끝나는 일에 써요.", "Let's take a quick break.", "잠깐 쉬자."],
+    ], [["He can run very ___.", "그는 아주 빠르게 달릴 수 있어요.", "fast"], ["I have one minute. Can I ask a ___ question?", "1분밖에 없어요. 잠깐 질문해도 될까요?", "quick"]]],
+    ["a", "추운 · 시원한", "🧊", [
+      ["cold", "추운, 차가운", "온도가 낮아서 춥거나 차가울 때 써요.", "It is cold in winter.", "겨울에는 추워요."],
+      ["cool", "시원한, 멋진", "기분 좋게 시원할 때 써요. '멋지다'라는 뜻도 있어요.", "The wind is nice and cool.", "바람이 기분 좋게 시원해요."],
+    ], [["Wow, your new sunglasses look so ___!", "와, 새 선글라스가 정말 멋져 보여요!", "cool"], ["I'm shaking because it's freezing ___.", "얼어붙을 만큼 추워서 몸이 떨려요.", "cold"]]],
+    ["a", "뜨거운 · 따뜻한", "🔥", [
+      ["hot", "뜨거운, 더운", "온도가 아주 높을 때 써요.", "Be careful! The pan is hot.", "조심해! 프라이팬이 뜨거워."],
+      ["warm", "따뜻한", "기분 좋게 따뜻할 때 써요.", "Spring is warm.", "봄은 따뜻해요."],
+    ], [["Don't touch the fire! It's too ___.", "불을 만지지 마! 너무 뜨거워.", "hot"], ["It's cold outside, but my coat keeps me nice and ___.", "밖은 춥지만 외투 덕분에 포근하고 따뜻해요.", "warm"]]],
+    ["n", "집", "🏠", [
+      ["house", "집 (건물)", "벽과 지붕이 있는 건물을 말해요.", "That house has a red roof.", "저 집은 지붕이 빨간색이에요."],
+      ["home", "집, 우리 집", "내가 가족과 사는 곳을 말해요. go home에는 to를 안 써요.", "I want to stay at home.", "나는 집에 있고 싶어요."],
+    ], [["School is over. Let's go ___!", "학교가 끝났어요. 집에 가자!", "home"], ["Our puppy sleeps outside in a dog ___.", "우리 강아지는 밖에 있는 개집에서 자요.", "house"]]],
+    ["v", "그리다", "🎨", [
+      ["draw", "(선으로) 그리다", "연필이나 크레용으로 그릴 때 써요.", "I draw a cat with my pencil.", "나는 연필로 고양이를 그려요."],
+      ["paint", "(물감으로) 그리다, 칠하다", "물감이나 페인트와 붓을 쓸 때 써요.", "We paint flowers with a brush.", "우리는 붓으로 꽃을 그려요."],
+    ], [["Use your pencil to ___ a straight line.", "연필로 곧은 선을 그려 보세요.", "draw"], ["Dad will ___ the old wall with a big brush.", "아빠가 큰 붓으로 낡은 벽을 칠할 거예요.", "paint"]]],
+    ["v", "배우다 · 공부하다", "📖", [
+      ["learn", "배우다, 알게 되다", "몰랐던 것을 알거나 할 수 있게 될 때 써요.", "I want to learn to swim.", "나는 수영을 배우고 싶어요."],
+      ["study", "공부하다", "책을 보며 열심히 공부할 때 써요.", "I study math after school.", "나는 방과 후에 수학을 공부해요."],
+    ], [["Most babies ___ to walk at about age one.", "아기들은 대부분 한 살쯤에 걸음마를 배워요.", "learn"], ["We have a test tomorrow, so let's ___ for it.", "내일 시험이 있으니까 시험공부를 하자.", "study"]]],
+    ["v", "좋아하다", "❤️", [
+      ["like", "좋아하다", "마음에 들 때 써요. Would you like …?는 '…할래요?'예요.", "I like apples.", "나는 사과를 좋아해요."],
+      ["love", "사랑하다, 아주 좋아하다", "like보다 훨씬 더 좋아할 때 써요.", "I love my family.", "나는 우리 가족을 사랑해요."],
+    ], [["I don't just like pizza. I really ___ it!", "나는 피자를 그냥 좋아하는 게 아니에요. 정말 사랑해요!", "love"], ["Would you ___ some milk or some water?", "우유나 물을 좀 드릴까요?", "like"]]],
+    ["v", "잡다", "🤲", [
+      ["catch", "(움직이는 것을) 잡다", "날아오거나 달아나는 것을 잡을 때 써요.", "The cat can catch a mouse.", "고양이는 쥐를 잡을 수 있어요."],
+      ["hold", "잡고 있다, 들고 있다", "손에 쥐고 계속 있을 때 써요.", "Hold the cup with two hands.", "두 손으로 컵을 잡아."],
+    ], [["I will throw the ball. Try to ___ it!", "내가 공을 던질게. 잡아 봐!", "catch"], ["Please ___ my hand all the way home.", "집에 가는 내내 내 손을 잡고 있어 줘.", "hold"]]],
+    ["v", "찾다", "🔍", [
+      ["find", "찾아내다", "찾던 것을 드디어 찾았을 때 써요.", "I can find my shoes.", "나는 내 신발을 찾을 수 있어요."],
+      ["look for", "찾아보다", "아직 못 찾아서 여기저기 찾고 있을 때 써요.", "Let's look for the lost dog.", "잃어버린 개를 찾아보자."],
+    ], [["I looked everywhere, but I can't ___ my hat.", "다 찾아봤지만 모자를 찾을 수가 없어요.", "find"], ["Every morning, I ___ my glasses for ten minutes.", "아침마다 나는 10분 동안 안경을 찾아다녀요.", "look for"]], "mix"],
+    ["v", "웃다", "😄", [
+      ["smile", "미소 짓다", "소리 없이 방긋 웃을 때 써요.", "The baby smiles at me.", "아기가 나를 보고 방긋 웃어요."],
+      ["laugh", "(소리 내어) 웃다", "재미있어서 '하하' 소리 내어 웃을 때 써요.", "His jokes make me laugh.", "그의 농담은 나를 웃게 해요."],
+    ], [["We ___ out loud at his funny jokes.", "우리는 그의 웃긴 농담에 소리 내어 웃어요.", "laugh"], ["Close your mouth and ___ for the photo.", "사진 찍게 입을 다물고 미소 지어 봐.", "smile"]]],
+    ["v", "입다", "👕", [
+      ["wear", "입고 있다", "옷이나 신발, 안경을 몸에 걸치고 있을 때 써요.", "I wear a blue cap.", "나는 파란 모자를 쓰고 다녀요."],
+      ["put on", "입다, 신다", "옷을 입는 '동작'을 말할 때 써요.", "Put on your shoes, please.", "신발을 신으세요."],
+    ], [["Doctors often ___ white coats all day.", "의사들은 하루 종일 흰 가운을 입고 있을 때가 많아요.", "wear"], ["First I ___ my socks, and then I tie my shoes.", "나는 먼저 양말을 신고, 그다음에 신발 끈을 묶어요.", "put on"]]],
+    ["n", "모자", "🧢", [
+      ["hat", "모자", "둥글게 챙이 있는 모자처럼 여러 가지 모자를 말해요.", "Mom wears a big sun hat.", "엄마는 큰 햇빛 가리개 모자를 써요."],
+      ["cap", "(앞에만 챙이 있는) 모자", "야구 모자처럼 앞에만 챙이 있는 모자예요.", "He has a red cap.", "그는 빨간 야구 모자가 있어요."],
+    ], [["The player is wearing a baseball ___.", "그 선수는 야구 모자를 쓰고 있어요.", "cap"], ["The witch has a tall black ___ with a point on top.", "마녀는 끝이 뾰족하고 긴 검은 모자를 썼어요.", "hat"]]],
+    ["n", "배", "🚢", [
+      ["ship", "(커다란) 배", "바다를 건너는 아주 큰 배예요.", "The ship goes across the sea.", "그 배는 바다를 건너가요."],
+      ["boat", "(작은) 배", "강이나 호수에서 타는 작은 배예요.", "We ride a boat on the lake.", "우리는 호수에서 배를 타요."],
+    ], [["Two people can row this small ___ on the pond.", "두 사람이 연못에서 이 작은 배를 저을 수 있어요.", "boat"], ["A huge cruise ___ carries five thousand people.", "엄청나게 큰 여객선은 오천 명을 태워요.", "ship"]]],
+    ["n", "산 · 언덕", "⛰️", [
+      ["mountain", "산", "아주 높이 솟은 땅이에요.", "There is snow on the mountain.", "산에 눈이 있어요."],
+      ["hill", "언덕", "산보다 낮은 작은 언덕이에요.", "My house is on a small hill.", "우리 집은 작은 언덕 위에 있어요."],
+    ], [["Everest is the highest ___ in the world.", "에베레스트는 세계에서 가장 높은 산이에요.", "mountain"], ["It only takes one minute to walk up this low ___.", "이 낮은 언덕은 걸어서 1분이면 올라가요.", "hill"]]],
+    ["n", "바다", "🌊", [
+      ["sea", "바다", "바다를 말할 때 흔히 써요. 동해는 the East Sea예요.", "Many fish live in the sea.", "바다에는 물고기가 많이 살아요."],
+      ["ocean", "(아주 넓은) 바다, 대양", "태평양처럼 아주 넓은 바다를 말해요.", "A whale swims in the ocean.", "고래가 넓은 바다에서 헤엄쳐요."],
+    ], [["The Pacific ___ is the biggest in the world.", "태평양은 세계에서 가장 큰 바다예요.", "ocean"], ["Dokdo is an island in the East ___.", "독도는 동해에 있는 섬이에요.", "sea"]]],
+    ["n", "소리", "🔊", [
+      ["sound", "소리", "귀에 들리는 모든 소리를 말해요.", "I like the sound of the sea.", "나는 바다 소리를 좋아해요."],
+      ["voice", "목소리", "사람이 말하거나 노래할 때 나는 소리예요.", "She has a sweet voice.", "그녀는 목소리가 고와요."],
+    ], [["I have a cold and lost my ___, so I can't talk.", "감기로 목소리가 안 나와서 말을 할 수 없어요.", "voice"], ["The ___ of rain on the window makes me sleepy.", "창문에 떨어지는 빗소리를 들으면 졸려요.", "sound"]]],
+    ["n", "나무", "🌳", [
+      ["tree", "(살아 있는) 나무", "땅에서 자라는 나무예요.", "A bird is in the tree.", "새가 나무에 있어요."],
+      ["wood", "나무, 목재", "책상이나 의자를 만드는 재료예요.", "This chair is made of wood.", "이 의자는 나무로 만들었어요."],
+    ], [["We pick apples from the apple ___.", "우리는 사과나무에서 사과를 따요.", "tree"], ["My desk is made of ___, not plastic.", "내 책상은 플라스틱이 아니라 나무로 만들었어요.", "wood"]], "mix"],
+    ["n", "저녁 · 밤", "🌙", [
+      ["evening", "저녁", "해가 질 때부터 잠자기 전까지예요. in the evening이라고 해요.", "We eat dinner in the evening.", "우리는 저녁에 저녁밥을 먹어요."],
+      ["night", "밤", "어두워서 잠자는 시간이에요. at night라고 해요.", "The moon is bright at night.", "달은 밤에 밝아요."],
+    ], [["Good ___, Mom. I'm going to bed. Sleep tight!", "엄마, 안녕히 주무세요. 저는 자러 가요. 푹 주무세요!", "night"], ["Hello and good ___! Welcome to our dinner party.", "안녕하세요! 저녁 파티에 오신 것을 환영해요.", "evening"]]],
+    ["a", "키가 큰 · 높은", "🦒", [
+      ["tall", "키가 큰", "사람, 나무, 건물처럼 길쭉하게 높은 것에 써요.", "My dad is tall.", "우리 아빠는 키가 커요."],
+      ["high", "높은, 높이", "땅에서 멀리 떨어져 높이 있을 때 써요.", "The kite is high in the sky.", "연이 하늘 높이 있어요."],
+    ], [["My uncle is a very ___ man.", "우리 삼촌은 키가 아주 큰 사람이에요.", "tall"], ["A plane is flying ___ in the sky.", "비행기가 하늘 높이 날고 있어요.", "high"]]],
+    ["a", "많은", "🍎", [
+      ["many", "(셀 수 있는 것이) 많은", "하나, 둘 셀 수 있는 것에 써요.", "I have many books.", "나는 책이 많아요."],
+      ["much", "(셀 수 없는 것이) 많은", "물이나 우유처럼 하나, 둘 셀 수 없는 것에 써요.", "We don't have much water.", "우리는 물이 많지 않아요."],
+    ], [["How ___ apples do you have?", "사과를 몇 개 가지고 있어요?", "many"], ["How ___ milk do you want?", "우유를 얼마나 줄까요?", "much"]]],
+    ["v", "씻다 · 청소하다", "🧼", [
+      ["wash", "씻다", "물이나 비누로 씻을 때 써요.", "Wash your hands before lunch.", "점심 먹기 전에 손을 씻어."],
+      ["clean", "청소하다, 깨끗하게 하다", "방이나 책상을 깨끗하게 치울 때 써요.", "We clean our classroom.", "우리는 교실을 청소해요."],
+    ], [["I ___ my hair with shampoo.", "나는 샴푸로 머리를 감아요.", "wash"], ["Pick up your toys and ___ your room.", "장난감을 줍고 방을 치우렴.", "clean"]]],
+    ["v", "떨어지다 · 떨어뜨리다", "🍂", [
+      ["fall", "떨어지다, 넘어지다", "저절로 떨어지거나 넘어질 때 써요.", "Leaves fall from the tree.", "나뭇잎이 나무에서 떨어져요."],
+      ["drop", "떨어뜨리다", "손에 든 것을 떨어뜨릴 때 써요.", "Don't drop your ice cream!", "아이스크림을 떨어뜨리지 마!"],
+    ], [["Be careful with the eggs. Don't ___ them!", "달걀 조심해. 떨어뜨리지 마!", "drop"], ["The ice is slippery. Don't slip and ___!", "얼음이 미끄러워. 미끄러져 넘어지지 마!", "fall"]], "mix"],
+    ["v", "원하다 · 필요하다", "🎁", [
+      ["want", "원하다", "없어도 되지만 갖고 싶거나 하고 싶을 때 써요.", "I want a new toy.", "나는 새 장난감을 갖고 싶어요."],
+      ["need", "필요하다", "꼭 있어야 할 때 써요.", "Plants need water.", "식물에게는 물이 필요해요."],
+    ], [["I have enough toys, so I don't need a new one. I just ___ one!", "장난감이 충분해서 새것이 필요하지는 않아요. 그냥 갖고 싶어요!", "want"], ["You can't live without water. All people ___ it.", "물 없이는 살 수 없어요. 모든 사람에게 물이 필요해요.", "need"]]],
+  ],
+
+  "elementary-mid": [
+    ["v", "이야기하다", "🗣️", [
+      ["talk", "말하다, 이야기하다", "서로 말을 주고받을 때 써요. 말을 할 줄 안다는 뜻도 있어요.", "We talk about our day.", "우리는 하루 있었던 일을 이야기해요."],
+      ["chat", "수다 떨다", "친구와 가볍고 편하게 이야기할 때 써요.", "The girls chat over ice cream.", "여자아이들이 아이스크림을 먹으며 수다를 떨어요."],
+      ["discuss", "의논하다", "어떤 주제를 진지하게 이야기할 때 써요. 뒤에 about을 안 써요.", "We discuss the class rules.", "우리는 학급 규칙을 의논해요."],
+    ], [["The baby is too young to walk or ___.", "그 아기는 너무 어려서 걷거나 말하지 못해요.", "talk"], ["Let's ___ the problem and find an answer.", "그 문제를 의논해서 답을 찾자.", "discuss"]]],
+    ["v", "시작하다", "🏁", [
+      ["start", "시작하다, (기계를) 켜다", "일상에서 많이 써요. 자동차나 기계의 시동을 켤 때도 써요.", "Let's start the game.", "게임을 시작하자."],
+      ["begin", "시작하다", "start와 뜻이 같지만, 기계를 켠다는 뜻으로는 안 써요.", "The class begins at nine.", "수업은 아홉 시에 시작해요."],
+    ], [["Dad turned the key, but the car didn't ___.", "아빠가 열쇠를 돌렸지만 차 시동이 걸리지 않았어요.", "start"], ["Press this button to ___ the washing machine.", "이 버튼을 눌러 세탁기를 켜세요.", "start"]]],
+    ["n", "시계", "⏰", [
+      ["clock", "(벽 · 탁자의) 시계", "벽에 걸거나 탁자에 놓는 시계예요.", "There is a clock on the wall.", "벽에 시계가 있어요."],
+      ["watch", "손목시계", "손목에 차고 다니는 시계예요.", "My watch says it's noon.", "내 손목시계는 정오를 가리켜요."],
+    ], [["She wears a ___ on her wrist.", "그녀는 손목에 시계를 차고 있어요.", "watch"], ["My alarm ___ rings at seven every morning.", "내 자명종 시계는 매일 아침 일곱 시에 울려요.", "clock"]]],
+    ["v", "고르다", "👉", [
+      ["choose", "고르다, 선택하다", "잘 생각해서 고를 때 써요.", "Choose the best answer.", "가장 알맞은 답을 고르세요."],
+      ["pick", "고르다, 따다", "편하게 고를 때 써요. 꽃이나 열매를 딸 때도 써요.", "Pick any card you like.", "마음에 드는 카드를 아무거나 골라."],
+    ], [["Those flowers are for everyone, so don't ___ them from the garden.", "모두를 위한 꽃이니까 꽃밭에서 꺾지 마세요.", "pick"], ["Use a tissue. Don't ___ your nose!", "휴지를 써. 코를 파지 마!", "pick"]]],
+    ["v", "대답하다", "📞", [
+      ["answer", "대답하다, (전화를) 받다", "뒤에 질문이나 전화가 바로 와요. to를 안 써요.", "Answer my question, please.", "제 질문에 대답해 주세요."],
+      ["reply", "답하다, 답장하다", "편지나 메시지에 답할 때 자주 써요. 뒤에 to가 와요.", "Please reply to this letter.", "이 편지에 답장해 주세요."],
+    ], [["The phone is ringing. Can you ___ it?", "전화가 울려요. 받아 줄래요?", "answer"], ["I need to ___ to her email.", "나는 그녀의 이메일에 답장해야 해요.", "reply"]]],
+    ["v", "만나다 · 방문하다", "🚪", [
+      ["visit", "방문하다", "어떤 곳에 찾아가거나 누구를 보러 갈 때 써요.", "We visit the museum.", "우리는 박물관에 가요."],
+      ["meet", "만나다", "사람을 만날 때 써요. 장소에는 쓰지 않아요.", "Let's meet after school.", "방과 후에 만나자."],
+    ], [["I want to ___ many countries someday.", "나는 언젠가 여러 나라에 가 보고 싶어요.", "visit"], ["Let's ___ at the bus stop at two.", "두 시에 버스 정류장에서 만나자.", "meet"]]],
+    ["v", "지내다 · 살다", "🏨", [
+      ["stay", "머무르다", "잠깐 지내거나 한곳에 그대로 있을 때 써요.", "Stay here until I come back.", "내가 돌아올 때까지 여기 있어."],
+      ["live", "살다", "집으로 삼고 살거나 살아 있다고 할 때 써요.", "I live in Seoul.", "나는 서울에 살아요."],
+    ], [["On our trip, we will ___ at a hotel for two nights.", "여행 가서 우리는 호텔에서 이틀 밤 묵을 거예요.", "stay"], ["Some turtles can ___ to be over a hundred years old.", "어떤 거북이는 백 살이 넘도록 살 수 있어요.", "live"]]],
+    ["v", "이기다", "🏆", [
+      ["win", "(경기에서) 이기다, (상을) 타다", "뒤에 경기나 상이 와요.", "I want to win the game.", "나는 경기에서 이기고 싶어요."],
+      ["beat", "(상대를) 이기다", "뒤에 사람이나 팀이 와요.", "I can beat my brother at chess.", "나는 체스로 형을 이길 수 있어요."],
+    ], [["She practiced hard to ___ first prize.", "그녀는 일등상을 타려고 열심히 연습했어요.", "win"], ["Our team is strong, so we can ___ your team.", "우리 팀은 강해서 너희 팀을 이길 수 있어.", "beat"]]],
+    ["v", "빌리다 · 빌려주다", "🖊️", [
+      ["borrow", "빌리다", "다른 사람 것을 내가 빌릴 때 써요.", "I borrow books from the library.", "나는 도서관에서 책을 빌려요."],
+      ["lend", "빌려주다", "내 것을 다른 사람에게 빌려줄 때 써요.", "I will lend you my umbrella.", "내 우산을 빌려줄게."],
+    ], [["I forgot my pen. Can I ___ yours?", "펜을 깜빡했어. 네 것 좀 빌릴 수 있을까?", "borrow"], ["I forgot my pen. Can you ___ me yours?", "펜을 깜빡했어. 네 것을 나에게 빌려줄래?", "lend"]], "mix"],
+    ["v", "알려 주다", "👩‍🏫", [
+      ["tell", "말해 주다", "사람이 바로 뒤에 와요. tell me라고 해요.", "Tell me the truth.", "나에게 사실을 말해 줘."],
+      ["explain", "설명하다", "이해할 수 있게 자세히 말할 때 써요. explain it to me라고 해요.", "She explained the rules to us.", "그녀는 우리에게 규칙을 설명해 주었어요."],
+    ], [["Please ___ me your phone number.", "전화번호를 저에게 알려 주세요.", "tell"], ["I don't understand this math problem. Can you ___ it to me?", "이 수학 문제가 이해가 안 돼. 설명해 줄래?", "explain"]]],
+    ["v", "깨다 · 찢다", "💔", [
+      ["break", "깨다, 부수다", "유리나 장난감처럼 단단한 것에 써요.", "Don't break the window.", "창문을 깨지 마."],
+      ["tear", "찢다", "종이나 옷처럼 얇은 것에 써요.", "Be careful not to tear the page.", "책장이 찢어지지 않게 조심해."],
+    ], [["If you drop that glass, it will ___ into pieces.", "그 유리잔을 떨어뜨리면 산산조각 날 거야.", "break"], ["You can ___ this paper in half with your hands.", "이 종이는 손으로 반으로 찢을 수 있어요.", "tear"]]],
+    ["v", "요리하다 · 굽다", "🍳", [
+      ["cook", "요리하다", "불로 익혀서 음식을 만들 때 두루 써요.", "My dad cooks dinner.", "아빠가 저녁을 요리해요."],
+      ["bake", "(오븐에) 굽다", "빵이나 쿠키를 오븐에 구울 때 써요.", "We bake cookies on Sunday.", "우리는 일요일에 쿠키를 구워요."],
+    ], [["Put the bread in the oven and ___ it for thirty minutes.", "빵을 오븐에 넣고 30분 동안 구우세요.", "bake"], ["Boil some water and ___ the noodles in it.", "물을 끓여서 국수를 삶으세요.", "cook"]]],
+    ["v", "도착하다 · 닿다", "🚉", [
+      ["arrive", "도착하다", "뒤에 at이나 in이 와요.", "We arrive at school at eight.", "우리는 여덟 시에 학교에 도착해요."],
+      ["reach", "도착하다, 닿다", "뒤에 장소가 바로 와요. 손이 닿는다는 뜻도 있어요.", "They will reach the top soon.", "그들은 곧 꼭대기에 닿을 거예요."],
+    ], [["What time does the train ___ at the station?", "기차는 몇 시에 역에 도착하나요?", "arrive"], ["The cookies are on the top shelf. I can't ___ them.", "쿠키가 맨 위 선반에 있어요. 손이 닿지 않아요.", "reach"]]],
+    ["v", "들어가다", "🙋", [
+      ["enter", "(장소에) 들어가다", "방이나 건물 안으로 들어갈 때 써요.", "Knock before you enter.", "들어가기 전에 노크해."],
+      ["join", "함께하다, 가입하다", "사람들과 함께하거나 모임에 들어갈 때 써요.", "I want to join the art club.", "나는 미술 동아리에 들고 싶어요."],
+    ], [["We're having lunch. Would you like to ___ us?", "우리는 점심을 먹고 있어요. 같이 드실래요?", "join"], ["Take off your shoes before you ___ the room.", "방에 들어가기 전에 신발을 벗으세요.", "enter"]]],
+    ["a", "조용한 · 차분한", "🤫", [
+      ["quiet", "조용한", "소리가 나지 않거나 작을 때 써요.", "The library is quiet.", "도서관은 조용해요."],
+      ["calm", "차분한, 침착한", "마음이 편안하고 떨리지 않을 때 써요.", "She stayed calm during the test.", "그녀는 시험 보는 동안 침착했어요."],
+    ], [["Don't be scared. Take a deep breath and ___ down.", "무서워하지 마. 숨을 깊이 쉬고 진정해.", "calm"], ["Your music is too loud. Please play it at a ___ volume.", "음악 소리가 너무 커요. 작은 소리로 틀어 주세요.", "quiet"]]],
+    ["a", "무서워하는 · 무서운", "👻", [
+      ["afraid", "무서워하는", "사람이 무서움을 느낄 때 써요. afraid of라고 해요.", "I'm afraid of the dark.", "나는 어둠이 무서워요."],
+      ["scary", "무서운", "무섭게 만드는 것을 말할 때 써요.", "It was a scary story.", "그것은 무서운 이야기였어요."],
+    ], [["My sister is ___ of spiders.", "내 여동생은 거미를 무서워해요.", "afraid"], ["I can't watch that ___ ghost movie.", "나는 저 무서운 귀신 영화를 못 보겠어요.", "scary"]], "mix"],
+    ["a", "피곤한 · 졸린", "🥱", [
+      ["tired", "피곤한, 지친", "몸에 힘이 없을 때 써요. tired of는 '…에 싫증 난'이에요.", "I'm tired after the race.", "달리기를 하고 나니 피곤해요."],
+      ["sleepy", "졸린", "잠이 올 때 써요.", "I feel sleepy after lunch.", "점심을 먹으면 졸려요."],
+    ], [["I'm ___ of eating the same lunch every day.", "날마다 똑같은 점심을 먹는 데 질렸어요.", "tired"], ["I walked all day, and now my legs are ___.", "하루 종일 걸어서 다리가 피곤해요.", "tired"]]],
+    ["a", "틀린 · 나쁜", "❌", [
+      ["wrong", "틀린, 잘못된", "맞지 않을 때 써요. right의 반대예요.", "That is the wrong way.", "그 길은 잘못된 길이에요."],
+      ["bad", "나쁜, 해로운", "좋지 않을 때 써요. good의 반대예요.", "The weather is bad today.", "오늘은 날씨가 나빠요."],
+    ], [["Too much candy is ___ for your teeth.", "사탕을 너무 많이 먹으면 이에 나빠요.", "bad"], ["There's no Tom here. You have the ___ number.", "여기 톰이라는 사람은 없어요. 전화를 잘못 거셨어요.", "wrong"]]],
+    ["a", "재미", "🎉", [
+      ["fun", "재미, 재미있는", "하면 즐거운 일에 써요. have fun처럼 '재미'라는 뜻도 있어요.", "Swimming is fun.", "수영은 재미있어요."],
+      ["funny", "웃기는", "웃음이 나게 할 때 써요.", "The funny clown made us laugh.", "웃긴 광대가 우리를 웃게 했어요."],
+    ], [["We had a lot of ___ at the party.", "우리는 파티에서 정말 재미있게 놀았어요.", "fun"], ["What's so ___? Why are you laughing at me?", "뭐가 그렇게 웃겨? 왜 나를 보고 웃어?", "funny"]], "mix"],
+    ["a", "혼자인 · 외로운", "🧍", [
+      ["alone", "혼자", "옆에 아무도 없을 때 써요. 이름 앞에는 쓰지 않아요.", "I can go to school alone.", "나는 혼자 학교에 갈 수 있어요."],
+      ["lonely", "외로운", "혼자라서 슬픈 마음이 들 때 써요. 이름 앞에도 써요.", "He felt lonely in the new school.", "그는 새 학교에서 외로웠어요."],
+    ], [["The ___ boy wanted to make a friend.", "그 외로운 소년은 친구를 사귀고 싶었어요.", "lonely"], ["I'm busy now. Please leave me ___.", "지금 바빠요. 혼자 있게 해 주세요.", "alone"]], "mix"],
+    ["a", "같은 · 비슷한", "👯", [
+      ["same", "똑같은", "완전히 똑같을 때 써요. 앞에 the를 써요.", "We go to the same school.", "우리는 같은 학교에 다녀요."],
+      ["similar", "비슷한", "거의 같지만 조금 다를 때 써요. 뒤에 to가 자주 와요.", "Our bags are similar.", "우리 가방은 비슷해요."],
+    ], [["Twins are usually born on the ___ day.", "쌍둥이는 보통 같은 날 태어나요.", "same"], ["Your hat is ___ to mine, but yours is a little bigger.", "네 모자는 내 것과 비슷하지만 조금 더 커.", "similar"]]],
+    ["a", "얇은 · 좁은", "📏", [
+      ["thin", "얇은, 마른", "두께가 얇거나 몸이 말랐을 때 써요.", "This paper is thin.", "이 종이는 얇아요."],
+      ["narrow", "좁은", "길이나 문의 너비가 좁을 때 써요.", "The road is narrow.", "길이 좁아요."],
+    ], [["This street is too ___ for a bus to pass through.", "이 길은 버스가 지나가기에는 너무 좁아요.", "narrow"], ["I'm cold because my jacket is very ___. I need a thicker one.", "외투가 아주 얇아서 추워요. 더 두꺼운 게 필요해요.", "thin"]]],
+    ["n", "일 · 직업", "💼", [
+      ["job", "직업, 일자리", "하나, 둘 셀 수 있어요. a job이라고 해요.", "He has a good job.", "그는 좋은 직업이 있어요."],
+      ["work", "일", "해야 하는 일 전체를 말해요. 셀 수 없어서 a를 안 써요.", "Mom has work to do.", "엄마는 할 일이 있어요."],
+    ], [["She found a ___ at a bank.", "그녀는 은행에 일자리를 구했어요.", "job"], ["I have too much ___ to do today.", "오늘은 할 일이 너무 많아요.", "work"]]],
+    ["v", "여행", "✈️", [
+      ["travel", "여행하다", "주로 '여행하다'라는 동작을 말할 때 써요.", "I love to travel by train.", "나는 기차 여행을 정말 좋아해요."],
+      ["trip", "(짧은) 여행", "한 번 갔다 오는 여행이에요. a trip이라고 해요.", "The trip to Jeju was great.", "제주 여행은 아주 좋았어요."],
+    ], [["We took a short ___ to Busan.", "우리는 부산으로 짧은 여행을 다녀왔어요.", "trip"], ["I want to ___ around the world.", "나는 세계 여행을 하고 싶어요.", "travel"]]],
+    ["n", "바닷가", "🏖️", [
+      ["beach", "해변", "모래가 있어서 놀 수 있는 바닷가예요.", "We play on the beach.", "우리는 해변에서 놀아요."],
+      ["coast", "해안", "바다와 땅이 만나는 긴 지역을 말해요.", "We drove along the coast.", "우리는 해안을 따라 차를 타고 갔어요."],
+    ], [["We built a sandcastle on the ___.", "우리는 해변에서 모래성을 쌓았어요.", "beach"], ["Busan is a big city on the southeast ___ of Korea.", "부산은 한국 동남쪽 해안에 있는 큰 도시예요.", "coast"]]],
+    ["n", "선물 · 상", "🎁", [
+      ["present", "선물", "생일이나 크리스마스에 주고받는 선물이에요.", "I opened my Christmas present.", "나는 크리스마스 선물을 열었어요."],
+      ["prize", "상, 상품", "대회에서 이기거나 잘해서 받는 것이에요.", "The prize was a new bike.", "상품은 새 자전거였어요."],
+    ], [["He won first ___ in the singing contest.", "그는 노래 대회에서 일등상을 탔어요.", "prize"], ["I made a birthday ___ for my mom.", "나는 엄마 생일 선물을 만들었어요.", "present"]]],
+    ["n", "음식 · 식사", "🍱", [
+      ["food", "음식", "먹는 것을 통틀어 말해요.", "My favorite food is pizza.", "내가 가장 좋아하는 음식은 피자예요."],
+      ["meal", "식사, 끼니", "아침, 점심, 저녁처럼 한 번 먹는 식사예요.", "We had a nice meal together.", "우리는 함께 맛있는 식사를 했어요."],
+    ], [["Breakfast is the first ___ of the day.", "아침밥은 하루의 첫 끼니예요.", "meal"], ["The cat is hungry, but we have no cat ___ left.", "고양이가 배고픈데 고양이 먹이가 하나도 안 남았어요.", "food"]]],
+    ["n", "도시 · 마을", "🏙️", [
+      ["city", "도시", "사람과 높은 건물이 많은 곳이에요.", "New York is a busy city.", "뉴욕은 북적이는 도시예요."],
+      ["village", "(시골) 마을", "시골에 있는 작은 마을이에요.", "My grandma lives in a village.", "우리 할머니는 시골 마을에 사세요."],
+    ], [["Seoul is the capital ___ of Korea.", "서울은 한국의 수도예요.", "city"], ["Only fifty farmers live in this small mountain ___.", "이 작은 산골 마을에는 농부 쉰 명만 살아요.", "village"]]],
+    ["d", "전에", "⏪", [
+      ["ago", "(지금부터) … 전에", "지금부터 얼마 전인지 말해요. 시간 뒤에 써요.", "I moved here a year ago.", "나는 일 년 전에 여기로 이사 왔어요."],
+      ["before", "… 전에, … 하기 전에", "어떤 일보다 먼저라고 말할 때 앞에 써요.", "Brush your teeth before bed.", "자기 전에 이를 닦아."],
+    ], [["I saw him two days ___, on Monday.", "나는 이틀 전 월요일에 그를 봤어요.", "ago"], ["Wash your hands ___ you eat.", "먹기 전에 손을 씻어.", "before"]], "mix"],
+    ["v", "바라다", "🌠", [
+      ["hope", "바라다, 희망하다", "정말 일어날 수 있는 일을 바랄 때 써요.", "I hope it snows tomorrow.", "내일 눈이 오면 좋겠어요."],
+      ["wish", "(이루기 어려운 일을) 바라다", "일어나기 어려운 일을 바랄 때 써요. I wish I were …라고 해요.", "I wish I had wings.", "나에게 날개가 있으면 좋을 텐데."],
+    ], [["I ___ I were a bird, but I'm not.", "내가 새라면 좋을 텐데, 새가 아니에요.", "wish"], ["I think you can win, and I ___ you will!", "나는 네가 이길 수 있다고 생각하고, 그러길 바라!", "hope"]]],
+  ],
+
+  "elementary-high": [
+    ["v", "발견하다 · 발명하다", "💡", [
+      ["discover", "발견하다", "원래 있었지만 몰랐던 것을 찾아낼 때 써요.", "They discovered a new island.", "그들은 새로운 섬을 발견했어요."],
+      ["invent", "발명하다", "세상에 없던 것을 처음 만들 때 써요.", "Who invented the telephone?", "누가 전화기를 발명했나요?"],
+    ], [["Scientists hope to ___ life on other planets.", "과학자들은 다른 행성에서 생명체를 발견하기를 바라요.", "discover"], ["This robot doesn't exist yet, but I will design and ___ it.", "이런 로봇은 아직 없지만 내가 설계해서 발명할 거예요.", "invent"]], "mix"],
+    ["v", "오르다 · 올리다", "🌅", [
+      ["rise", "오르다, (해가) 뜨다", "스스로 위로 올라갈 때 써요. 뒤에 '무엇을'이 오지 않아요.", "The moon rises at night.", "달은 밤에 떠요."],
+      ["raise", "올리다, 들다", "무엇을 위로 올릴 때 써요. 뒤에 '무엇을'이 와요.", "She raised the flag.", "그녀는 깃발을 올렸어요."],
+    ], [["What time does the sun ___ in summer?", "여름에는 해가 몇 시에 뜨나요?", "rise"], ["If you know the answer, ___ your hand.", "답을 알면 손을 드세요.", "raise"]], "mix"],
+    ["v", "눕다 · 놓다", "🛏️", [
+      ["lie", "눕다, 누워 있다", "스스로 누울 때 써요. 뒤에 '무엇을'이 오지 않아요.", "I like to lie on the grass.", "나는 잔디에 눕는 것을 좋아해요."],
+      ["lay", "놓다, (알을) 낳다", "무엇을 내려놓거나 알을 낳을 때 써요.", "Please lay the book on the desk.", "책을 책상 위에 놓아 주세요."],
+    ], [["Most hens ___ eggs almost every day.", "암탉은 대부분 거의 날마다 알을 낳아요.", "lay"], ["You look sick. You should ___ down on your bed.", "아파 보여요. 침대에 눕는 게 좋겠어요.", "lie"]], "mix"],
+    ["v", "기억하다 · 생각나게 하다", "🧠", [
+      ["remember", "기억하다", "내가 스스로 기억할 때 써요.", "I remember my first day at school.", "나는 학교에 처음 간 날을 기억해요."],
+      ["remind", "생각나게 하다, 알려 주다", "잊지 않게 다른 사람에게 알려 줄 때 써요. remind me라고 해요.", "This song reminds me of summer.", "이 노래를 들으면 여름이 생각나요."],
+    ], [["I know her face, but I can't ___ her name.", "얼굴은 아는데 이름이 기억나지 않아요.", "remember"], ["I might forget, so please ___ me to call Dad.", "잊을지도 모르니까 아빠한테 전화하라고 알려 주세요.", "remind"]], "mix"],
+    ["v", "하게 하다", "✅", [
+      ["let", "…하게 두다", "편한 말이에요. let me go처럼 to 없이 써요.", "Let me help you.", "제가 도와드릴게요."],
+      ["allow", "허락하다", "let보다 격식 있는 말이에요. allow me to go처럼 to를 써요.", "The school doesn't allow pets.", "학교에는 반려동물을 데려올 수 없어요."],
+    ], [["My parents don't ___ me go out at night.", "부모님은 내가 밤에 나가지 못하게 하세요.", "let"], ["My parents don't ___ me to go out at night.", "부모님은 내가 밤에 나가는 것을 허락하지 않으세요.", "allow"]]],
+    ["v", "돕다 · 구하다", "🛟", [
+      ["help", "돕다", "누가 하는 일을 거들 때 써요.", "I help my mom cook.", "나는 엄마가 요리하는 것을 도와요."],
+      ["save", "구하다, 아끼다", "위험에서 구할 때 써요. 돈이나 시간을 아낄 때도 써요.", "The doctor saved his life.", "의사가 그의 목숨을 구했어요."],
+      ["rescue", "구조하다", "위험한 곳에서 사람이나 동물을 빼낼 때 써요.", "They rescued a cat from the tree.", "그들은 나무에서 고양이를 구조했어요."],
+    ], [["Turn off the lights to ___ energy.", "에너지를 아끼게 불을 끄세요.", "save"], ["Can you ___ me do my homework?", "내가 숙제하는 것 좀 도와줄래?", "help"]]],
+    ["v", "정하다 · 고르다", "🤔", [
+      ["decide", "결정하다", "무엇을 할지 마음을 정할 때 써요.", "She decided to learn the piano.", "그녀는 피아노를 배우기로 결정했어요."],
+      ["choose", "고르다", "여러 개 가운데 하나를 고를 때 써요.", "He chose the blue one.", "그는 파란 것을 골랐어요."],
+    ], [["I can't ___ if I should go or not.", "갈지 말지 결정을 못 하겠어요.", "decide"], ["You can ___ your favorite from these three cakes.", "이 케이크 세 개 중에서 가장 좋아하는 것을 고를 수 있어요.", "choose"]]],
+    ["v", "모으다 · 모이다", "🧺", [
+      ["collect", "모으다, 수집하다", "취미로 모으거나 여기저기에서 거둘 때 써요.", "I collect coins from many countries.", "나는 여러 나라의 동전을 모아요."],
+      ["gather", "모이다, 모으다", "사람들이 한곳에 모일 때 자주 써요.", "We gathered around the fire.", "우리는 모닥불 주위에 모였어요."],
+    ], [["His hobby is to ___ old stamps.", "그의 취미는 오래된 우표를 수집하는 거예요.", "collect"], ["On New Year's Day, my whole family will ___ together at Grandma's house.", "설날에는 온 가족이 할머니 댁에 모일 거예요.", "gather"]]],
+    ["v", "참석하다 · 참가하다", "🙌", [
+      ["attend", "(학교에) 다니다, 참석하다", "뒤에 학교나 행사가 바로 와요. in을 안 써요.", "Many people attended the concert.", "많은 사람이 음악회에 갔어요."],
+      ["participate", "참가하다", "직접 활동에 함께할 때 써요. 뒤에 in이 와요.", "I participated in the race.", "나는 달리기 대회에 참가했어요."],
+    ], [["Which school do you ___?", "어느 학교에 다니나요?", "attend"], ["All students can ___ in the quiz contest.", "모든 학생이 퀴즈 대회에 참가할 수 있어요.", "participate"]]],
+    ["v", "맞다 · 어울리다", "👟", [
+      ["fit", "(크기가) 맞다", "옷이나 신발의 크기가 맞을 때 써요.", "These gloves fit me well.", "이 장갑은 나에게 잘 맞아요."],
+      ["match", "(서로) 어울리다, 짝이 맞다", "두 물건의 색이나 모양이 서로 어울릴 때 써요.", "Your bag matches your shoes.", "네 가방은 신발과 잘 어울려."],
+      ["suit", "(사람에게) 어울리다", "옷이나 색이 사람에게 잘 어울릴 때 써요.", "That color suits you.", "그 색은 너에게 잘 어울려."],
+    ], [["I need a bigger size. These shoes are too small to ___ my feet.", "더 큰 크기가 필요해요. 이 신발은 작아서 발에 안 맞아요.", "fit"], ["One sock is red and the other is blue. The two socks don't ___.", "양말 하나는 빨갛고 하나는 파래요. 두 짝이 안 맞아요.", "match"]]],
+    ["v", "쓰다 · 낭비하다", "💸", [
+      ["spend", "(돈을) 쓰다, (시간을) 보내다", "돈을 쓰거나 시간을 보낼 때 써요.", "I spent ten dollars on a book.", "나는 책을 사는 데 10달러를 썼어요."],
+      ["waste", "낭비하다", "필요 없는 데 헛되이 쓸 때 써요.", "Don't waste your time.", "시간을 낭비하지 마."],
+    ], [["Turn off the tap when you brush your teeth. Don't ___ water.", "이를 닦을 때는 수도꼭지를 잠가. 물을 낭비하지 마.", "waste"], ["We will ___ a happy Christmas with Grandma.", "우리는 할머니와 즐거운 크리스마스를 보낼 거예요.", "spend"]]],
+    ["a", "슬픈 · 속상한", "😢", [
+      ["sad", "슬픈", "슬픈 기분에도, 슬픈 이야기에도 써요.", "I cried at the sad news.", "나는 슬픈 소식에 울었어요."],
+      ["upset", "속상한, (배가) 불편한", "속이 상했을 때 써요. 배가 아플 때도 an upset stomach라고 해요.", "She was upset about her test.", "그녀는 시험 때문에 속상했어요."],
+    ], [["I ate too fast, and now I have an ___ stomach.", "너무 빨리 먹어서 배탈이 났어요.", "upset"], ["We cried because the movie had a ___ ending.", "영화의 결말이 슬퍼서 우리는 울었어요.", "sad"]]],
+    ["v", "숨기다 · 덮다", "🙈", [
+      ["hide", "숨다, 숨기다", "보이지 않는 곳에 숨을 때 써요.", "The cat hid under the bed.", "고양이가 침대 밑에 숨었어요."],
+      ["cover", "가리다, 덮다", "위에 무엇을 덮거나 가릴 때 써요.", "Snow covered the ground.", "눈이 땅을 덮었어요."],
+    ], [["Please ___ your mouth when you cough.", "기침할 때는 입을 가려 주세요.", "cover"], ["Let's play a game. I'll count to ten while you ___.", "놀이하자. 내가 열까지 세는 동안 너는 숨어.", "hide"]]],
+    ["v", "동의하다 · 받아들이다", "🤝", [
+      ["agree", "동의하다", "생각이 같을 때 써요. agree with라고 해요.", "We all agree on the plan.", "우리는 모두 그 계획에 동의해요."],
+      ["accept", "받다, 받아들이다", "주는 것이나 부탁을 받아들일 때 써요.", "She accepted my invitation.", "그녀는 내 초대를 받아들였어요."],
+    ], [["You're right. I ___ with you.", "네 말이 맞아. 나도 너와 같은 생각이야.", "agree"], ["Please ___ this small gift from me.", "제가 드리는 작은 선물을 받아 주세요.", "accept"]]],
+    ["v", "바꾸다", "🔄", [
+      ["change", "바꾸다, 바뀌다", "모습이나 생각이 달라질 때 써요.", "He changed his mind.", "그는 마음을 바꿨어요."],
+      ["exchange", "교환하다, 주고받다", "서로 무엇을 주고받을 때 써요.", "We exchanged phone numbers.", "우리는 전화번호를 주고받았어요."],
+    ], [["Friends often ___ presents with each other at Christmas.", "친구들은 크리스마스에 서로 선물을 주고받곤 해요.", "exchange"], ["In fall, the leaves ___ from green to red.", "가을이 되면 나뭇잎이 초록색에서 빨간색으로 변해요.", "change"]]],
+    ["a", "유명한 · 인기 있는", "🌟", [
+      ["famous", "유명한", "많은 사람이 알고 있을 때 써요. famous for라고 해요.", "She is a famous singer.", "그녀는 유명한 가수예요."],
+      ["popular", "인기 있는", "많은 사람이 좋아할 때 써요. popular with라고 해요.", "Soccer is a popular sport.", "축구는 인기 있는 운동이에요."],
+    ], [["Paris is ___ for the Eiffel Tower.", "파리는 에펠탑으로 유명해요.", "famous"], ["Many students like him. He is ___ with his classmates.", "많은 학생이 그를 좋아해요. 그는 반 친구들에게 인기가 많아요.", "popular"]]],
+    ["a", "흥미", "🤩", [
+      ["interested", "흥미를 느끼는", "사람이 흥미를 느낄 때 써요. interested in이라고 해요.", "He is interested in robots.", "그는 로봇에 관심이 있어요."],
+      ["interesting", "흥미로운", "흥미를 느끼게 하는 것에 써요.", "I read an interesting book.", "나는 흥미로운 책을 읽었어요."],
+    ], [["I'm very ___ in space and stars.", "나는 우주와 별에 관심이 아주 많아요.", "interested"], ["I can't stop reading this ___ story.", "이 흥미로운 이야기에서 손을 뗄 수가 없어요.", "interesting"]], "mix"],
+    ["a", "진짜의", "💎", [
+      ["real", "진짜의", "가짜가 아니라 진짜일 때 써요. fake의 반대예요.", "Is that a real diamond?", "저것은 진짜 다이아몬드인가요?"],
+      ["true", "사실인", "말이나 이야기가 사실일 때 써요. false의 반대예요.", "What he said is true.", "그가 한 말은 사실이에요."],
+    ], [["Is it ___ that you won the contest?", "네가 대회에서 우승했다는 게 사실이야?", "true"], ["This isn't a ___ snake. It's only a plastic toy.", "이건 진짜 뱀이 아니에요. 플라스틱 장난감일 뿐이에요.", "real"]]],
+    ["a", "전부의", "🎂", [
+      ["whole", "전체의", "하나를 통째로 말해요. the whole cake처럼 the 뒤에 써요.", "I cleaned the whole house.", "나는 집 전체를 청소했어요."],
+      ["all", "모든", "all the cookies처럼 the 앞에 써요.", "All my friends came.", "내 친구들이 모두 왔어요."],
+    ], [["He was so hungry that he ate the ___ pizza.", "그는 너무 배가 고파서 피자 한 판을 다 먹었어요.", "whole"], ["I finished ___ the books on my desk.", "나는 책상에 있는 책을 모두 다 읽었어요.", "all"]]],
+    ["a", "싼 · 낮은", "🏷️", [
+      ["cheap", "(물건이) 싼", "물건 값이 쌀 때 써요. 뜻에 '가격'이 들어 있어요.", "This pen is cheap.", "이 펜은 싸요."],
+      ["low", "낮은", "price와 함께 쓸 때는 cheap보다 low가 알맞아요.", "The price is low.", "가격이 낮아요."],
+    ], [["These ___ shoes cost only five dollars.", "이 싼 신발은 5달러밖에 안 해요.", "cheap"], ["Today's temperature is very ___: ten below zero.", "오늘은 기온이 아주 낮아요. 영하 10도예요.", "low"]]],
+    ["a", "아픈", "🤒", [
+      ["sore", "(목 · 근육이) 아픈", "목이나 근육이 따갑고 쑤실 때 써요.", "My legs are sore after running.", "달리고 나니 다리가 쑤셔요."],
+      ["painful", "고통스러운", "어떤 일이나 상처가 아픔을 줄 때 써요.", "It was a painful fall.", "아프게 넘어졌어요."],
+    ], [["I have a cold and a ___ throat.", "감기에 걸려서 목이 아파요.", "sore"], ["Getting a shot can be ___, but it's over quickly.", "주사를 맞는 건 아플 수 있지만 금방 끝나요.", "painful"]]],
+    ["a", "오래된", "🏛️", [
+      ["old", "오래된, 나이가 …인", "사람의 나이나 물건이 오래된 것을 두루 말해요.", "This is an old bike.", "이것은 낡은 자전거예요."],
+      ["ancient", "고대의, 아주 오래된", "수천 년 전의 일에 써요.", "We saw ancient temples in Rome.", "우리는 로마에서 고대 신전을 봤어요."],
+    ], [["My brother is ten years ___.", "내 남동생은 열 살이에요.", "old"], ["Kings were buried in pyramids thousands of years ago in ___ Egypt.", "수천 년 전 고대 이집트에서는 왕을 피라미드에 묻었어요.", "ancient"]]],
+    ["n", "습관 · 관습", "🙇", [
+      ["habit", "(개인의) 습관", "한 사람이 자꾸 되풀이하는 행동이에요.", "Reading every day is a good habit.", "매일 책을 읽는 것은 좋은 습관이에요."],
+      ["custom", "관습, 풍습", "한 나라나 마을 사람들이 오래 지켜 온 일이에요.", "It's a custom to eat rice cake soup.", "떡국을 먹는 것은 풍습이에요."],
+    ], [["I want to stop biting my nails. It's a bad ___.", "손톱 깨무는 것을 그만두고 싶어요. 나쁜 습관이에요.", "habit"], ["Bowing to older people on New Year's Day is a traditional Korean ___.", "설날에 어른들께 세배하는 것은 한국의 전통 풍습이에요.", "custom"]]],
+    ["n", "경기", "🏃", [
+      ["race", "경주", "누가 더 빠른지 겨루는 경기예요.", "He came first in the race.", "그는 경주에서 1등을 했어요."],
+      ["game", "게임, 경기", "놀이와 경기를 두루 말해요.", "Let's play a board game.", "보드게임을 하자."],
+      ["contest", "대회", "말하기, 노래처럼 누가 더 잘하는지 겨루는 대회예요.", "She won the singing contest.", "그녀는 노래 대회에서 우승했어요."],
+    ], [["The fastest runner will win the 100-meter ___.", "가장 빠른 선수가 100미터 경주에서 이길 거예요.", "race"], ["My brother is playing a computer ___ in his room.", "형은 방에서 컴퓨터 게임을 하고 있어요.", "game"]]],
+    ["n", "날씨 · 기후", "🌦️", [
+      ["weather", "날씨", "오늘이나 이번 주처럼 짧은 동안의 날씨예요.", "The weather is nice today.", "오늘은 날씨가 좋아요."],
+      ["climate", "기후", "한 지역에서 오랫동안 나타나는 날씨예요.", "The desert has a dry climate.", "사막은 기후가 건조해요."],
+    ], [["Check the ___ forecast for this afternoon.", "오늘 오후 일기 예보를 확인해 봐.", "weather"], ["Because of ___ change, the Earth is slowly getting hotter.", "기후 변화 때문에 지구가 점점 더워지고 있어요.", "climate"]]],
+    ["n", "손님", "🛎️", [
+      ["guest", "(초대받은) 손님", "집이나 결혼식에 초대받은 손님이에요. 호텔 손님도 guest예요.", "We have a guest for dinner.", "저녁 식사에 손님이 와요."],
+      ["customer", "(가게의) 손님", "물건을 사러 온 손님이에요.", "The customer bought two shirts.", "손님이 셔츠를 두 장 샀어요."],
+    ], [["Every wedding ___ was invited by the bride.", "결혼식 손님은 모두 신부가 초대했어요.", "guest"], ["The shoe store gives a free pair of socks to every paying ___.", "그 신발 가게는 물건을 사는 손님 모두에게 양말을 공짜로 줘요.", "customer"]]],
+    ["a", "어려운", "🧗", [
+      ["hard", "어려운, 단단한", "편하게 쓰는 말이에요. '단단한', '열심히'라는 뜻도 있어요.", "This question is hard.", "이 문제는 어려워요."],
+      ["difficult", "어려운", "hard보다 격식 있는 말이에요. '어려운'이라는 뜻으로만 써요.", "It is difficult to climb the mountain.", "그 산을 오르는 것은 어려워요."],
+    ], [["Rocks are ___, but pillows are soft.", "바위는 단단하지만 베개는 부드러워요.", "hard"], ["She studied very ___ for the test.", "그녀는 시험을 위해 아주 열심히 공부했어요.", "hard"]]],
+    ["n", "부분 · 조각", "🍰", [
+      ["part", "부분, 일부", "전체 가운데 한 부분이에요.", "This is my favorite part of the book.", "여기가 이 책에서 내가 가장 좋아하는 부분이에요."],
+      ["piece", "조각, 한 개", "잘라 낸 한 조각이나 종이 한 장을 말할 때 써요.", "May I have a piece of cake?", "케이크 한 조각 먹어도 될까요?"],
+    ], [["Please write your name on a ___ of paper.", "종이 한 장에 이름을 써 주세요.", "piece"], ["The first ___ of the movie was boring, but the ending was great.", "영화의 앞부분은 지루했지만 결말은 아주 좋았어요.", "part"]]],
+    ["d", "벌써 · 아직", "⏳", [
+      ["already", "벌써, 이미", "생각보다 빨리 끝났을 때 써요. 보통 동사 앞에 써요.", "I have already eaten lunch.", "나는 벌써 점심을 먹었어요."],
+      ["yet", "아직, 벌써", "'아직 안 했다'고 하거나 '벌써 했어?'라고 물을 때 문장 끝에 써요.", "I'm not ready yet.", "나는 아직 준비가 안 됐어요."],
+    ], [["We're too late. The train has ___ left.", "너무 늦었어요. 기차가 벌써 떠났어요.", "already"], ["I'm still doing my homework. It isn't done ___.", "아직 숙제하고 있어요. 아직 안 끝났어요.", "yet"]], "mix"],
+    ["d", "정말", "‼️", [
+      ["so", "아주, 정말", "so good처럼 바로 뒤에 꾸미는 말만 와요.", "The baby is so cute.", "아기가 정말 귀여워요."],
+      ["such", "아주, 정말", "such a good day처럼 뒤에 이름을 나타내는 말까지 와요.", "It was such a funny movie.", "정말 웃긴 영화였어요."],
+    ], [["Thank you! You are ___ a kind person.", "고마워요! 정말 친절한 분이시네요.", "such"], ["Thank you! You are ___ kind.", "고마워요! 정말 친절하시네요.", "so"]]],
+  ],
+};
+
+;
+
+/* ── data/synonyms2.js ── */
+// 🟰 비슷한 말 정리 (중등 · 고등 · 성인). 형식은 synonyms.js와 같다.
+Object.assign(SYNONYM_SRC, {
+  middle: [
+    ["v", "이루다 · 성공하다", "🎯", [
+      ["achieve", "이루다, 달성하다", "뒤에 목표나 꿈이 바로 온다.", "She achieved her dream of becoming a pilot.", "그녀는 조종사가 되겠다는 꿈을 이루었다."],
+      ["succeed", "성공하다", "뒤에 목표가 바로 오지 않는다. succeed in으로 쓴다.", "He finally succeeded in business.", "그는 마침내 사업에 성공했다."],
+    ], [["You must work hard to ___ your goals.", "목표를 이루려면 열심히 노력해야 한다.", "achieve"], ["I'm sure you will ___ in finding the answer.", "나는 네가 꼭 답을 찾아낼 거라고 믿는다.", "succeed"]]],
+    ["v", "주다 · 제공하다", "🍽️", [
+      ["provide", "제공하다", "필요한 것을 준비해서 준다. provide A with B로 쓴다.", "The hotel provides guests with towels.", "호텔은 손님에게 수건을 제공한다."],
+      ["offer", "제안하다, 권하다", "받을지 말지 상대가 정한다. offer to …(…해 주겠다고 하다)로도 쓴다.", "He offered me a cup of tea.", "그는 나에게 차 한 잔을 권했다."],
+    ], [["If you look lost, kind people may ___ to show you the way.", "길을 잃은 것처럼 보이면 친절한 사람들이 길을 알려 주겠다고 할지도 모른다.", "offer"], ["Cows can ___ us with milk.", "소는 우리에게 우유를 준다.", "provide"]]],
+    ["v", "피하다 · 막다", "🚧", [
+      ["avoid", "피하다", "나쁜 일이나 사람을 피해 간다. 뒤에 -ing가 온다.", "Try to avoid eating late at night.", "밤늦게 먹는 것은 피하도록 해라."],
+      ["prevent", "막다, 예방하다", "일이 일어나지 못하게 한다. prevent A from -ing로 쓴다.", "Washing your hands helps prevent colds.", "손 씻기는 감기를 예방하는 데 도움이 된다."],
+    ], [["Nothing can ___ her from following her dream.", "아무것도 그녀가 꿈을 좇는 것을 막을 수 없다.", "prevent"], ["She is angry with me, so she tries to ___ meeting me.", "그녀는 나에게 화가 나서 나와 만나는 것을 피하려고 한다.", "avoid"]]],
+    ["v", "기대하다", "📅", [
+      ["expect", "예상하다, 기대하다", "그렇게 될 거라고 생각한다. 좋은 일에도 나쁜 일에도 쓴다.", "We expect heavy snow tonight.", "오늘 밤 폭설이 예상된다."],
+      ["look forward to", "손꼽아 기다리다", "좋은 일을 기다린다. 뒤에 -ing나 명사가 온다.", "I look forward to the weekend.", "나는 주말이 몹시 기다려진다."],
+    ], [["I ___ seeing you again soon.", "곧 다시 만나기를 고대합니다.", "look forward to"], ["I didn't ___ him to fail the test.", "나는 그가 시험에 떨어질 거라고 예상하지 못했다.", "expect"]]],
+    ["v", "깨닫다 · 알아보다", "💡", [
+      ["realize", "깨닫다", "몰랐던 사실을 알게 된다. 뒤에 that이 자주 온다.", "I realized that I was wrong.", "나는 내가 틀렸다는 것을 깨달았다."],
+      ["recognize", "알아보다", "전에 보거나 들은 적이 있어서 누구인지, 무엇인지 안다.", "I recognized her voice at once.", "나는 그녀의 목소리를 바로 알아들었다."],
+    ], [["You've changed so much! I didn't ___ your face.", "정말 많이 변했구나! 네 얼굴을 못 알아봤어.", "recognize"], ["I was so busy that I didn't ___ how hungry I was.", "너무 바빠서 내가 얼마나 배고픈지도 깨닫지 못했다.", "realize"]]],
+    ["v", "연결하다 · 붙이다", "📎", [
+      ["connect", "연결하다", "떨어진 두 곳이나 기기를 서로 잇는다.", "This road connects the two towns.", "이 도로는 두 마을을 연결한다."],
+      ["attach", "붙이다, 첨부하다", "큰 것에 작은 것을 붙인다. 이메일에 파일을 첨부할 때도 쓴다.", "Attach a photo to the form.", "신청서에 사진을 붙이세요."],
+    ], [["Don't forget to ___ the file to your email.", "이메일에 파일을 첨부하는 것을 잊지 마세요.", "attach"], ["A new bridge will ___ the island with the city.", "새 다리가 그 섬과 도시를 연결할 것이다.", "connect"]]],
+    ["v", "불평하다 · 다투다", "😤", [
+      ["complain", "불평하다, 항의하다", "마음에 들지 않는다고 말한다. complain to 사람으로 쓴다.", "He complained about the cold food.", "그는 음식이 식었다고 불평했다."],
+      ["argue", "말다툼하다, 주장하다", "생각이 다른 사람과 다툰다. argue with 사람으로 쓴다.", "My sisters argue over clothes.", "내 여동생들은 옷 때문에 말다툼한다."],
+    ], [["My brother never listens, so I don't want to ___ with him.", "형은 남의 말을 듣지 않아서 나는 형과 말다툼하고 싶지 않다.", "argue"], ["Our room was dirty, so we had to ___ to the hotel manager.", "방이 더러워서 우리는 호텔 지배인에게 항의해야 했다.", "complain"]]],
+    ["v", "설명하다 · 묘사하다", "🖼️", [
+      ["describe", "묘사하다", "어떻게 생겼는지, 어떤 느낌인지 말한다.", "She described her new house to me.", "그녀는 나에게 새집이 어떤지 말해 주었다."],
+      ["explain", "설명하다", "이유나 방법을 알기 쉽게 말한다.", "He explained how the machine works.", "그는 그 기계가 어떻게 움직이는지 설명했다."],
+    ], [["Can you ___ the thief's face and hair?", "도둑의 얼굴과 머리 모양이 어땠는지 말해 줄 수 있나요?", "describe"], ["You're an hour late. Please ___ why.", "한 시간이나 늦었네요. 왜 그랬는지 설명해 주세요.", "explain"]]],
+    ["v", "다치게 하다 · 망가뜨리다", "🩹", [
+      ["injure", "다치게 하다", "사고로 사람이나 동물이 다칠 때 쓴다.", "Two people were injured in the accident.", "그 사고로 두 사람이 다쳤다."],
+      ["damage", "손상시키다", "보통 물건이나 건물이 망가질 때 쓴다.", "The storm damaged many houses.", "폭풍으로 많은 집이 피해를 입었다."],
+    ], [["Warm up before you run, or you may ___ yourself.", "달리기 전에 준비 운동을 하지 않으면 다칠 수 있다.", "injure"], ["The flood may ___ roads and buildings.", "홍수로 도로와 건물이 망가질 수 있다.", "damage"]]],
+    ["v", "훔치다 · 빼앗다", "🦹", [
+      ["steal", "훔치다", "뒤에 훔친 물건이 온다.", "Someone stole my bike.", "누군가 내 자전거를 훔쳤다."],
+      ["rob", "털다, 빼앗다", "뒤에 은행이나 사람처럼 도둑맞은 쪽이 온다.", "The gang robbed a jewelry store.", "그 일당은 보석 가게를 털었다."],
+    ], [["Three men in masks tried to ___ the bank.", "복면을 쓴 세 남자가 은행을 털려고 했다.", "rob"], ["Put your phone away, or someone may ___ it.", "휴대폰을 치워 둬. 안 그러면 누가 훔쳐 갈지도 몰라.", "steal"]]],
+    ["v", "거절하다 · 부인하다", "🙅", [
+      ["refuse", "거절하다, 거부하다", "하지 않겠다고 한다. refuse to …로 쓴다.", "She refused my help.", "그녀는 내 도움을 거절했다."],
+      ["deny", "부인하다", "사실이 아니라고 한다. 뒤에 -ing나 that이 온다.", "He denied the rumor.", "그는 그 소문을 부인했다."],
+    ], [["You can't ___ breaking the window, because I saw you do it.", "네가 창문을 깨는 것을 내가 봤으니 안 깼다고 할 수 없어.", "deny"], ["Babies often ___ to eat when they are full.", "아기는 배가 부르면 먹지 않으려고 할 때가 많다.", "refuse"]]],
+    ["v", "제안하다 · 조언하다", "🗨️", [
+      ["suggest", "제안하다", "생각이나 방법을 꺼내 놓는다. suggest to me처럼 쓰고 suggest me라고 하지 않는다.", "I suggested a short break.", "나는 잠깐 쉬자고 제안했다."],
+      ["advise", "조언하다, 충고하다", "도움이 될 말을 해 준다. advise 사람 to …로 쓴다.", "She advised me to rest.", "그녀는 나에게 쉬라고 조언했다."],
+    ], [["The doctor may ___ you to lose some weight.", "의사가 살을 조금 빼라고 조언할 수도 있다.", "advise"], ["May I ___ a better idea to the team?", "팀에 더 좋은 생각을 제안해도 될까요?", "suggest"]]],
+    ["v", "녹다", "🫠", [
+      ["melt", "녹다, 녹이다", "열 때문에 단단한 것이 액체로 변한다.", "The snow melted in the sun.", "눈이 햇볕에 녹았다."],
+      ["dissolve", "녹다, 용해되다", "소금이나 설탕이 물 같은 액체에 섞여 녹는다.", "Sugar dissolves in water.", "설탕은 물에 녹는다."],
+    ], [["It's hot today! Eat your ice cream now, or it will ___ in the sun.", "오늘은 덥네! 지금 아이스크림을 안 먹으면 햇볕에 녹을 거야.", "melt"], ["Stir the salt into cold water, and it will ___.", "찬물에 소금을 넣고 저으면 녹는다.", "dissolve"]]],
+    ["v", "찾다 · 탐험하다", "🧭", [
+      ["search", "찾다, 수색하다", "잃어버린 것이나 정보를 찾는다. search for로 쓴다.", "They searched the house for the key.", "그들은 열쇠를 찾으려고 집을 뒤졌다."],
+      ["explore", "탐험하다, 둘러보다", "잘 모르는 곳을 알아보려고 돌아다닌다.", "They explored the deep sea.", "그들은 깊은 바다를 탐험했다."],
+    ], [["The police will ___ for the missing child all night.", "경찰은 밤새 실종된 아이를 찾을 것이다.", "search"], ["On vacation, I just love to walk around and ___ new cities.", "휴가 때 나는 걸어 다니며 새로운 도시를 둘러보는 것을 아주 좋아한다.", "explore"]]],
+    ["v", "존중하다 · 감탄하다", "🙏", [
+      ["respect", "존중하다, 존경하다", "상대를 귀하게 여긴다. 다른 생각이나 규칙을 존중할 때도 쓴다.", "We should respect our elders.", "우리는 어른을 공경해야 한다."],
+      ["admire", "존경하다, 감탄하며 보다", "훌륭하거나 아름다워서 감탄한다.", "I admire her courage.", "나는 그녀의 용기에 감탄한다."],
+    ], [["I don't agree with you, but I ___ your right to say no.", "네 생각에 동의하지는 않지만, 거절할 권리는 존중해.", "respect"], ["We stopped the car to ___ the beautiful sunset.", "우리는 아름다운 노을을 감상하려고 차를 세웠다.", "admire"]]],
+    ["v", "빌리다", "🚲", [
+      ["borrow", "(공짜로) 빌리다", "돈을 내지 않고 빌렸다가 돌려준다. 돈을 빌릴 때도 쓴다.", "Can I borrow your eraser?", "지우개 좀 빌려도 될까?"],
+      ["rent", "(돈을 내고) 빌리다", "집, 차, 자전거 등을 돈을 내고 빌려 쓴다.", "We rented bikes for a day.", "우리는 하루 동안 자전거를 빌렸다."],
+    ], [["You can ___ a car here for fifty dollars a day.", "여기에서 하루에 50달러를 내고 차를 빌릴 수 있다.", "rent"], ["You can ___ these library books for free.", "이 도서관 책들은 무료로 빌릴 수 있다.", "borrow"]]],
+    ["a", "흔한 · 평소의", "🔁", [
+      ["common", "흔한, 공통의", "여기저기서 자주 볼 수 있다. in common(공통으로)으로도 쓴다.", "Colds are common in winter.", "감기는 겨울에 흔하다."],
+      ["usual", "평소의", "늘 하던 대로다. than usual(평소보다)로 자주 쓴다.", "She sat in her usual seat.", "그녀는 늘 앉던 자리에 앉았다."],
+    ], [["I got up earlier than ___ this morning.", "나는 오늘 아침 평소보다 일찍 일어났다.", "usual"], ["We are best friends because we have a lot in ___.", "우리는 공통점이 많아서 가장 친한 친구다.", "common"]]],
+    ["a", "가능한 · 그럴듯한", "🎲", [
+      ["possible", "가능한", "할 수 있거나 일어날 수 있다. as soon as possible로도 쓴다.", "Anything is possible.", "무엇이든 가능하다."],
+      ["likely", "그럴 것 같은", "일어날 확률이 높다. be likely to …로 쓴다.", "Snow is likely tonight.", "오늘 밤 눈이 올 것 같다."],
+    ], [["Those dark clouds mean it is ___ to rain soon.", "저 먹구름을 보니 곧 비가 올 것 같다.", "likely"], ["Please call me back as soon as ___.", "되도록 빨리 다시 전화해 주세요.", "possible"]]],
+    ["a", "궁금한 · 관심 있는", "🔭", [
+      ["curious", "궁금해하는", "알고 싶어 한다. curious about으로 쓴다.", "Cats are curious animals.", "고양이는 호기심이 많은 동물이다."],
+      ["interested", "관심 있는", "좋아하거나 더 알고 싶어 한다. interested in으로 쓴다.", "Are you interested in art?", "미술에 관심이 있니?"],
+    ], [["Are you ___ in joining our club?", "우리 동아리에 들어오는 데 관심 있니?", "interested"], ["Little kids are ___ about everything around them.", "어린아이들은 주변의 모든 것을 궁금해한다.", "curious"]]],
+    ["a", "공평한 · 똑같은", "⚖️", [
+      ["fair", "공평한, 공정한", "누구에게나 규칙에 맞고 올바르다.", "The referee was fair.", "심판은 공정했다."],
+      ["equal", "같은, 동등한", "수, 크기, 권리 등이 똑같다. equal to로 쓴다.", "All people are equal.", "모든 사람은 평등하다."],
+    ], [["He cheated and still won. It's not ___!", "그는 반칙을 하고도 이겼어. 공평하지 않아!", "fair"], ["One hundred centimeters is ___ to one meter.", "100센티미터는 1미터와 같다.", "equal"]]],
+    ["n", "값 · 비용", "💲", [
+      ["price", "가격", "물건에 붙어 있는 값이다.", "The price of this bag is too high.", "이 가방은 가격이 너무 비싸다."],
+      ["cost", "비용", "무엇을 하거나 만드는 데 드는 돈이다.", "The cost of building the bridge was huge.", "그 다리를 짓는 비용은 엄청났다."],
+    ], [["Look at the ___ tag on that shirt.", "저 셔츠에 달린 가격표를 봐.", "price"], ["The ___ of living is very high in big cities.", "대도시는 생활비가 아주 많이 든다.", "cost"]]],
+    ["n", "기회 · 가능성", "🍀", [
+      ["chance", "기회, 가능성", "일상에서 많이 쓴다. '가능성'과 '우연'이라는 뜻도 있다.", "Give me one more chance.", "한 번만 더 기회를 줘."],
+      ["opportunity", "(좋은) 기회", "chance보다 격식 있는 말이다. 좋은 일을 할 기회에 쓴다.", "Studying abroad is a great opportunity.", "유학은 아주 좋은 기회다."],
+    ], [["There is a 70 percent ___ of rain today.", "오늘 비가 올 확률은 70퍼센트다.", "chance"], ["We didn't plan it. We met by ___ on the train.", "계획한 게 아니었다. 우리는 기차에서 우연히 만났다.", "chance"]]],
+    ["n", "방법", "🛠️", [
+      ["way", "방법, 길", "편하게 쓰는 말이다. '길'이라는 뜻도 있다.", "There is no easy way to learn English.", "영어를 쉽게 배우는 방법은 없다."],
+      ["method", "방법, 방식", "순서를 짜 둔 체계적인 방법이다.", "The teacher uses a new teaching method.", "그 선생님은 새로운 교수법을 쓴다."],
+    ], [["I'm lost. Could you show me the ___ to the station?", "길을 잃었어요. 역으로 가는 길을 알려 주시겠어요?", "way"], ["Scientists test their ideas with the scientific ___.", "과학자들은 과학적 방법으로 생각을 검증한다.", "method"]]],
+    ["n", "주제 · 과목", "📚", [
+      ["subject", "과목, 주제", "학교에서 배우는 과목을 말할 때도 쓴다.", "Science is an interesting subject.", "과학은 재미있는 과목이다."],
+      ["topic", "주제, 화제", "글이나 대화에서 다루는 내용이다.", "The topic of today's talk is music.", "오늘 강연의 주제는 음악이다."],
+      ["theme", "주제, 테마", "작품이나 행사 전체에 깔린 중심 생각이다.", "Love is the theme of the novel.", "그 소설의 주제는 사랑이다."],
+    ], [["Math is the hardest school ___ for me.", "나에게는 수학이 가장 어려운 과목이다.", "subject"], ["We rode a roller coaster at the ___ park.", "우리는 테마파크에서 롤러코스터를 탔다.", "theme"]]],
+    ["n", "잘못 · 실수", "🤦", [
+      ["fault", "잘못, 책임", "나쁜 일이 생긴 책임이 누구에게 있는지 말할 때 쓴다.", "It was my fault that we lost.", "우리가 진 것은 내 잘못이었다."],
+      ["mistake", "실수", "몰라서, 또는 조심하지 않아서 틀린 것이다. make a mistake로 쓴다.", "I made a spelling mistake.", "나는 철자를 틀렸다."],
+    ], [["Don't blame yourself. It's not your ___.", "자책하지 마. 네 잘못이 아니야.", "fault"], ["Sorry, I took your umbrella by ___.", "미안해, 실수로 네 우산을 가져갔어.", "mistake"]]],
+    ["n", "이유 · 원인", "❔", [
+      ["reason", "이유", "왜 그랬는지 설명하는 까닭이다. reason for로 쓴다.", "What is the reason for your visit?", "방문하신 이유가 무엇인가요?"],
+      ["cause", "원인", "어떤 일을 일으킨 원인이다. cause of로 쓴다.", "Smoking is a cause of cancer.", "흡연은 암의 원인이다."],
+    ], [["Can you give me one good ___ why I should help you?", "내가 너를 도와야 하는 타당한 이유를 하나만 말해 줄래?", "reason"], ["Scientists are studying the ___ and effect of the disease.", "과학자들은 그 병의 원인과 결과를 연구하고 있다.", "cause"]]],
+    ["n", "가장자리 · 국경", "🧱", [
+      ["edge", "가장자리, 끝", "탁자나 절벽처럼 어떤 것의 끝부분이다.", "Don't put the cup on the edge of the table.", "컵을 탁자 끝에 놓지 마."],
+      ["border", "국경, 경계", "두 나라나 지역이 만나는 선이다.", "They live near the Canadian border.", "그들은 캐나다 국경 근처에 산다."],
+    ], [["You need your passport to cross the ___ into Mexico.", "국경을 넘어 멕시코로 들어가려면 여권이 필요하다.", "border"], ["Be careful! That knife has a sharp ___.", "조심해! 그 칼은 날이 날카로워.", "edge"]]],
+    ["d", "사이에", "↔️", [
+      ["between", "(둘) 사이에", "보통 둘 사이를 말한다. between A and B로 쓴다.", "The park is between the school and the bank.", "공원은 학교와 은행 사이에 있다."],
+      ["among", "(셋 이상) 가운데", "셋 이상의 무리 가운데를 말한다.", "He found a ring among the old clothes.", "그는 헌 옷 사이에서 반지를 찾았다."],
+    ], [["Call me ___ two and three o'clock.", "두 시에서 세 시 사이에 전화해.", "between"], ["This singer is very popular ___ teenagers.", "이 가수는 십 대 사이에서 인기가 아주 많다.", "among"]]],
+    ["d", "…까지", "⏲️", [
+      ["by", "…까지 (끝내다)", "그때까지 한 번 끝내면 되는 일에 쓴다.", "Be home by ten.", "열 시까지 집에 와."],
+      ["until", "…까지 (계속)", "그때까지 계속되는 일에 쓴다.", "The store is open until nine.", "그 가게는 아홉 시까지 문을 연다."],
+    ], [["I was so tired that I slept ___ noon.", "나는 너무 피곤해서 정오까지 잤다.", "until"], ["You must hand in your homework ___ Friday at the latest.", "늦어도 금요일까지는 숙제를 내야 한다.", "by"]], "mix"],
+    ["d", "…지만 · …에도", "🌧️", [
+      ["although", "…이지만", "뒤에 주어와 동사가 있는 문장이 온다.", "Although he was tired, he kept working.", "그는 피곤했지만 일을 계속했다."],
+      ["despite", "…에도 불구하고", "뒤에 명사나 -ing가 온다. 뒤에 of를 쓰지 않는다.", "Despite his age, he runs fast.", "그는 나이가 많은데도 빨리 달린다."],
+    ], [["We played soccer ___ the heavy rain.", "비가 많이 오는데도 우리는 축구를 했다.", "despite"], ["We played soccer ___ it was raining heavily.", "비가 많이 왔지만 우리는 축구를 했다.", "although"]]],
+  ],
+
+  high: [
+    ["v", "영향을 주다", "🌊", [
+      ["affect", "영향을 미치다", "주로 동사로 쓴다. 상태를 바꿀 만큼 직접 영향을 준다.", "Lack of sleep affects your memory.", "수면 부족은 기억력에 영향을 미친다."],
+      ["influence", "영향을 주다, 영향", "동사로도 명사로도 쓴다. 생각이나 행동을 서서히 바꾼다는 느낌이 있다.", "Her books influenced many young writers.", "그녀의 책은 많은 젊은 작가에게 영향을 주었다."],
+    ], [["My grandfather was a great ___ on my life.", "할아버지는 내 삶에 큰 영향을 주신 분이었다.", "influence"], ["The disease can ___ the lungs.", "그 병은 폐에 영향을 미칠 수 있다.", "affect"]]],
+    ["v", "보존하다", "🏺", [
+      ["preserve", "보존하다, (상하지 않게) 보관하다", "원래 상태를 그대로 지킨다. 음식이 상하지 않게 할 때도 쓴다.", "We must preserve old buildings.", "우리는 오래된 건물을 보존해야 한다."],
+      ["conserve", "아껴 쓰다, 보호하다", "물이나 에너지를 낭비하지 않고 아낀다.", "Solar power helps conserve oil.", "태양열 발전은 석유를 아끼는 데 도움이 된다."],
+    ], [["Salt was used to ___ meat so it wouldn't go bad.", "고기가 상하지 않게 보관하는 데 소금을 썼다.", "preserve"], ["Take shorter showers to ___ water.", "물을 아끼려면 샤워 시간을 줄이세요.", "conserve"]]],
+    ["v", "암시하다 · 추론하다", "🕵️", [
+      ["imply", "넌지시 말하다, 암시하다", "말하거나 글을 쓰는 쪽이 직접 말하지 않고 뜻을 내비친다.", "Her smile implied that she knew the answer.", "그녀의 미소는 답을 안다는 뜻을 내비쳤다."],
+      ["infer", "추론하다", "듣거나 읽는 쪽이 단서를 보고 뜻을 짐작한다. infer from으로 쓴다.", "We can infer his mood from his voice.", "목소리로 그의 기분을 짐작할 수 있다."],
+    ], [["What can readers ___ from the last sentence?", "독자는 마지막 문장에서 무엇을 추론할 수 있는가?", "infer"], ["Did the speaker ___ in his speech that he would quit?", "연설자가 연설에서 그만두겠다는 뜻을 내비쳤나요?", "imply"]], "mix"],
+    ["v", "확실히 하다", "🔒", [
+      ["ensure", "반드시 …하게 하다", "어떤 일이 꼭 이루어지게 한다. 뒤에 that이나 명사가 온다.", "Please ensure that all doors are locked.", "모든 문이 잠겼는지 확실히 해 주세요."],
+      ["assure", "장담하다, 안심시키다", "사람에게 틀림없다고 말해 준다. assure 사람 that으로 쓴다.", "He assured us that the water was clean.", "그는 우리에게 물이 깨끗하다고 장담했다."],
+    ], [["Don't worry. I can ___ you that it is safe.", "걱정하지 마세요. 안전하다고 장담할 수 있어요.", "assure"], ["Strong locks help ___ that nobody can break in.", "튼튼한 자물쇠는 아무도 침입하지 못하게 하는 데 도움이 된다.", "ensure"]]],
+    ["v", "평가하다 · 추산하다", "📊", [
+      ["evaluate", "평가하다", "얼마나 좋은지, 얼마나 잘했는지 판단한다.", "Teachers evaluate students' essays.", "교사는 학생들의 에세이를 평가한다."],
+      ["estimate", "추산하다, 어림잡다", "수, 양, 시간 등을 대략 계산한다.", "Experts estimate that the tree is 500 years old.", "전문가들은 그 나무가 500년쯤 되었다고 추산한다."],
+    ], [["Can you ___ how many people will come? A rough number is fine.", "몇 명이 올지 어림잡아 줄 수 있나요? 대략적인 숫자면 돼요.", "estimate"], ["Each semester, students ___ their teachers' classes and give feedback.", "학생들은 학기마다 교사의 수업을 평가하고 의견을 준다.", "evaluate"]]],
+    ["v", "그만두다 · 버리다", "🚪", [
+      ["quit", "그만두다, 끊다", "일이나 버릇을 그만둔다. 뒤에 -ing가 온다.", "She quit her job last week.", "그녀는 지난주에 일을 그만두었다."],
+      ["abandon", "버리고 떠나다, 포기하다", "사람, 장소, 계획을 내버려 두고 떠난다.", "They found an abandoned puppy.", "그들은 버려진 강아지를 발견했다."],
+    ], [["It's hard for many people to ___ smoking.", "많은 사람에게 담배를 끊는 일은 힘들다.", "quit"], ["The captain ordered everyone to ___ the sinking ship.", "선장은 모두에게 가라앉는 배를 버리고 떠나라고 명령했다.", "abandon"]]],
+    ["v", "구별하다 · 알아내다", "🪪", [
+      ["distinguish", "구별하다", "둘 이상의 차이를 알아본다. distinguish between A and B로 쓴다.", "Some people can't distinguish red from green.", "빨간색과 초록색을 구별하지 못하는 사람도 있다."],
+      ["identify", "(신원 · 정체를) 확인하다", "누구인지, 무엇인지 알아낸다.", "The victim was identified by his ring.", "피해자의 신원은 반지로 확인되었다."],
+    ], [["It's hard to ___ between the two twins.", "그 쌍둥이 둘을 구별하기는 어렵다.", "distinguish"], ["Police used a fingerprint to ___ the thief as John Smith.", "경찰은 지문을 이용해 도둑이 존 스미스임을 알아냈다.", "identify"]]],
+    ["v", "기여하다 · 기부하다", "🩸", [
+      ["contribute", "기여하다, 원인이 되다", "결과에 한몫한다. 나쁜 일에도 쓴다. contribute to로 쓴다.", "Everyone contributed to the project.", "모두가 그 프로젝트에 기여했다."],
+      ["donate", "기부하다", "돈, 물건, 피를 대가 없이 내놓는다.", "He donated his old books to the school.", "그는 헌책을 학교에 기부했다."],
+    ], [["Too much stress can ___ to poor health.", "스트레스를 너무 많이 받으면 건강이 나빠질 수 있다.", "contribute"], ["Healthy adults can ___ blood at the Red Cross center.", "건강한 성인은 적십자 센터에서 헌혈할 수 있다.", "donate"]]],
+    ["v", "확인하다 · 증명하다", "🧾", [
+      ["confirm", "확인하다, 확정하다", "이미 알고 있거나 정한 것이 맞는지 확인한다.", "The airline confirmed my flight.", "항공사가 내 항공편을 확정해 주었다."],
+      ["prove", "증명하다", "증거로 사실임을 보여 준다. prove A wrong으로도 쓴다.", "The photo proves that he was there.", "그 사진은 그가 거기 있었음을 증명한다."],
+    ], [["They say I can't do it, but I will ___ them wrong.", "그들은 내가 못 한다고 하지만, 나는 그들이 틀렸음을 증명할 것이다.", "prove"], ["I'm calling the hotel to ___ my reservation for Friday.", "금요일 예약을 확인하려고 호텔에 전화하는 거예요.", "confirm"]]],
+    ["v", "관찰하다 · 응시하다", "🦉", [
+      ["observe", "관찰하다", "알아내려고 주의 깊게 살펴본다. at을 쓰지 않는다.", "We observed the stars with a telescope.", "우리는 망원경으로 별을 관찰했다."],
+      ["stare", "빤히 쳐다보다", "눈을 떼지 않고 오래 쳐다본다. stare at으로 쓴다.", "He stared at the screen in shock.", "그는 충격을 받아 화면을 빤히 쳐다보았다."],
+    ], [["Don't ___ at strangers like that. It's rude.", "낯선 사람을 그렇게 빤히 쳐다보지 마. 무례한 행동이야.", "stare"], ["Researchers hide in the forest to ___ wild gorillas.", "연구자들은 야생 고릴라를 관찰하려고 숲에 숨어 있다.", "observe"]]],
+    ["v", "미루다 · 취소하다", "🗓️", [
+      ["postpone", "미루다, 연기하다", "나중에 하기로 한다.", "The game was postponed because of rain.", "비 때문에 경기가 연기되었다."],
+      ["cancel", "취소하다", "아예 하지 않기로 한다.", "They canceled the concert.", "그들은 음악회를 취소했다."],
+    ], [["Let's ___ the picnic from this Saturday until next Saturday.", "소풍을 이번 토요일에서 다음 토요일로 미루자.", "postpone"], ["I don't want this anymore. Please ___ my order and give me my money back.", "이제 필요 없어요. 주문을 취소하고 환불해 주세요.", "cancel"]], "mix"],
+    ["v", "비판하다 · 탓하다", "👎", [
+      ["criticize", "비판하다", "잘못되었거나 부족한 점을 말한다.", "Many people criticized the new law.", "많은 사람이 새 법을 비판했다."],
+      ["blame", "탓하다, 책임을 돌리다", "나쁜 일이 누구 때문인지 말한다. blame A on B로도 쓴다.", "Don't blame others for your mistakes.", "네 실수를 남 탓으로 돌리지 마."],
+    ], [["You broke the vase, so don't ___ it on your little brother.", "꽃병은 네가 깼으니까 동생 탓으로 돌리지 마.", "blame"], ["Film reviewers often ___ weak acting and boring stories.", "영화 평론가들은 어설픈 연기와 지루한 이야기를 자주 비판한다.", "criticize"]]],
+    ["v", "믿다 · 의지하다", "🤝", [
+      ["trust", "믿다, 신뢰하다", "정직하거나 좋은 사람이라고 믿는다. 뒤에 사람이 바로 온다.", "I trust my best friend.", "나는 가장 친한 친구를 믿는다."],
+      ["rely", "의지하다, 기대다", "도움이 필요할 때 기댄다. 꼭 rely on으로 쓴다.", "Many farmers rely on rain.", "많은 농부가 비에 의지한다."],
+    ], [["You can always ___ on me when you need help.", "도움이 필요할 때는 언제든지 나에게 기대도 돼.", "rely"], ["He lies all the time, so I don't ___ him.", "그는 늘 거짓말을 해서 나는 그를 믿지 않는다.", "trust"]]],
+    ["v", "드러내다 · 노출하다", "🎩", [
+      ["reveal", "밝히다, 드러내다", "몰랐던 사실이나 비밀을 알려 준다.", "She didn't reveal her age.", "그녀는 나이를 밝히지 않았다."],
+      ["expose", "노출하다, 폭로하다", "위험에 드러내거나 숨긴 잘못을 폭로한다. expose A to B로 쓴다.", "The report exposed the company's lies.", "그 보도는 회사의 거짓말을 폭로했다."],
+    ], [["Wear a hat, and don't ___ your skin to strong sunlight.", "모자를 쓰고, 강한 햇빛에 피부를 노출하지 마세요.", "expose"], ["Tonight, the host will ___ the winner's name.", "오늘 밤 진행자가 우승자의 이름을 밝힐 것이다.", "reveal"]]],
+    ["v", "이루어지다 · 포함하다", "🧩", [
+      ["consist", "(…로) 이루어지다", "부분을 모두 말한다. 꼭 consist of로 쓴다.", "Water consists of hydrogen and oxygen.", "물은 수소와 산소로 이루어져 있다."],
+      ["include", "포함하다", "일부만 말해도 된다. 뒤에 of를 쓰지 않는다.", "The tour includes lunch.", "그 여행에는 점심이 포함된다."],
+    ], [["Does the price ___ breakfast?", "가격에 아침 식사가 포함되어 있나요?", "include"], ["Basketball teams ___ of five players on the court.", "농구는 한 팀 다섯 명이 코트에서 뛴다.", "consist"]]],
+    ["v", "닮다 · 흉내 내다", "🦜", [
+      ["resemble", "닮다", "모습이 비슷하다. 뒤에 with를 쓰지 않는다.", "She closely resembles her mother.", "그녀는 어머니를 많이 닮았다."],
+      ["imitate", "흉내 내다, 모방하다", "행동이나 소리를 일부러 따라 한다.", "Children imitate their parents.", "아이들은 부모를 따라 한다."],
+    ], [["With practice, some parrots can ___ human speech.", "연습하면 사람의 말을 흉내 낼 수 있는 앵무새도 있다.", "imitate"], ["Your eyes and nose ___ your father's.", "네 눈과 코는 아버지를 닮았다.", "resemble"]]],
+    ["v", "일으키다 · 이어지다", "🔗", [
+      ["cause", "일으키다, 초래하다", "뒤에 결과가 바로 온다. 주로 나쁜 일에 쓴다.", "The heavy rain caused a flood.", "폭우로 홍수가 났다."],
+      ["lead", "(…로) 이어지다", "나중에 어떤 결과가 생긴다. 이 뜻으로는 lead to로 쓴다.", "Hard work leads to success.", "노력은 성공으로 이어진다."],
+    ], [["Eating too much sugar can ___ to serious health problems.", "설탕을 너무 많이 먹으면 심각한 건강 문제로 이어질 수 있다.", "lead"], ["Loud noise can ___ headaches.", "큰 소음은 두통을 일으킬 수 있다.", "cause"]]],
+    ["v", "조사하다", "🔎", [
+      ["examine", "자세히 살펴보다, 진찰하다", "상태를 알아보려고 꼼꼼히 살핀다. 의사가 진찰할 때도 쓴다.", "She examined the painting closely.", "그녀는 그림을 자세히 살펴보았다."],
+      ["investigate", "조사하다, 수사하다", "사건이나 문제의 진실을 밝히려고 조사한다.", "Detectives are investigating the crime.", "형사들이 그 사건을 수사하고 있다."],
+    ], [["Open your mouth, and the dentist will ___ your teeth.", "입을 벌리면 치과 의사가 이를 살펴볼 거예요.", "examine"], ["The police sent two detectives to ___ the bank robbery.", "경찰은 은행 강도 사건을 수사하려고 형사 두 명을 보냈다.", "investigate"]]],
+    ["n", "요청 · 요구", "📣", [
+      ["request", "요청, 부탁", "정중하게 부탁하는 것이다. 상대가 거절할 수도 있다.", "We made a request for more time.", "우리는 시간을 더 달라고 요청했다."],
+      ["demand", "요구, 수요", "강하게 요구하는 것이다. supply and demand(공급과 수요)로도 쓴다.", "The workers made a demand for higher pay.", "노동자들은 임금을 올려 달라고 요구했다."],
+    ], [["Prices depend on supply and ___.", "가격은 공급과 수요에 따라 정해진다.", "demand"], ["You can say no. It's only a polite ___.", "거절해도 돼요. 그냥 정중히 부탁드리는 거예요.", "request"]]],
+    ["a", "가짜의 · 거짓의", "🎭", [
+      ["fake", "가짜의, 가짜", "진짜처럼 보이게 만든 것이다. '가짜 물건'이라는 명사로도 쓴다.", "She was wearing a fake diamond.", "그녀는 가짜 다이아몬드를 하고 있었다."],
+      ["false", "사실이 아닌, 틀린", "사실이 아니다. true의 반대말이다.", "He gave the police false information.", "그는 경찰에게 거짓 정보를 주었다."],
+    ], [["This isn't a real Picasso painting. It's a ___.", "이건 진짜 피카소 그림이 아니다. 위작이다.", "fake"], ["Read each sentence and circle \"true\" or \"___.\"", "각 문장을 읽고 '참' 또는 '거짓'에 동그라미 하세요.", "false"]]],
+    ["a", "엄격한 · 혹독한", "🥶", [
+      ["strict", "엄격한", "규칙을 꼭 지키게 한다. strict about으로 쓴다.", "Our school has strict rules.", "우리 학교는 규칙이 엄격하다."],
+      ["harsh", "혹독한, 가혹한", "너무 심해서 견디기 힘들다. 날씨나 말에도 쓴다.", "Her harsh words hurt me.", "그녀의 가혹한 말에 나는 상처를 받았다."],
+    ], [["Few plants can survive the ___ Arctic winter.", "혹독한 북극의 겨울을 견딜 수 있는 식물은 거의 없다.", "harsh"], ["He is kind, but he is ___ about being on time.", "그는 친절하지만 시간을 지키는 데는 엄격하다.", "strict"]]],
+    ["a", "경제의 · 경제적인", "📉", [
+      ["economic", "경제의", "나라나 사회의 경제와 관련된 것이다.", "Economic growth has slowed down.", "경제 성장이 느려졌다."],
+      ["economical", "경제적인, 절약되는", "돈이나 연료가 적게 든다.", "It's more economical to cook at home.", "집에서 요리하는 것이 더 경제적이다."],
+    ], [["Small cars use less gas, so they are more ___ to drive.", "소형차는 기름을 덜 써서 타고 다니기에 더 경제적이다.", "economical"], ["Many people lost their jobs during the global ___ crisis.", "세계 경제 위기 때 많은 사람이 일자리를 잃었다.", "economic"]], "mix"],
+    ["a", "알고 있는 · 익숙한", "🧠", [
+      ["aware", "알고 있는, 의식하는", "사실이나 문제를 알고 있다. aware of로 쓴다.", "Are you aware of the danger?", "위험하다는 것을 알고 있나요?"],
+      ["familiar", "익숙한, 잘 아는", "자주 보거나 겪어서 잘 안다. familiar with로 쓴다.", "I'm familiar with this program.", "나는 이 프로그램에 익숙하다."],
+    ], [["I just moved here, so I'm not ___ with this area.", "얼마 전에 이사 와서 이 지역을 잘 몰라요.", "familiar"], ["Most smokers are ___ of the health risks.", "흡연자는 대부분 건강에 해롭다는 것을 알고 있다.", "aware"]]],
+    ["a", "할 수 있는", "💪", [
+      ["able", "할 수 있는", "be able to …로 쓴다.", "She is able to swim.", "그녀는 수영할 수 있다."],
+      ["capable", "할 능력이 있는, 유능한", "be capable of -ing로 쓴다. '유능한'이라는 뜻도 있다.", "He is a capable leader.", "그는 유능한 지도자다."],
+    ], [["This robot is ___ of lifting heavy boxes.", "이 로봇은 무거운 상자를 들 수 있다.", "capable"], ["I'm sorry, but I won't be ___ to come tomorrow.", "죄송하지만 내일은 갈 수 없을 것 같아요.", "able"]]],
+    ["n", "증거 · 단서", "🔦", [
+      ["evidence", "증거", "사실임을 보여 주는 것이다. 셀 수 없어서 an을 쓰지 않는다.", "There is no evidence of life on the moon.", "달에 생명체가 있다는 증거는 없다."],
+      ["clue", "단서, 실마리", "답을 찾는 데 도움이 되는 작은 실마리다. 셀 수 있다.", "The detective found a clue.", "형사는 단서를 찾았다."],
+    ], [["I have no idea. Please give me one small ___.", "전혀 모르겠어요. 작은 실마리를 하나만 주세요.", "clue"], ["There isn't much scientific ___ for this theory.", "이 이론을 뒷받침하는 과학적 증거는 많지 않다.", "evidence"]]],
+    ["n", "발전 · 진전", "🚀", [
+      ["progress", "진전, 발전", "목표에 점점 가까워지는 것이다. 셀 수 없다. make progress로 쓴다.", "She is making progress in math.", "그녀는 수학 실력이 나아지고 있다."],
+      ["advance", "발전, 진보", "기술이나 지식의 발전이다. 셀 수 있다. in advance는 '미리'다.", "New medical advances save lives.", "새로운 의학의 발전이 생명을 구한다."],
+    ], [["Please book your tickets two weeks in ___.", "2주 전에 미리 표를 예매하세요.", "advance"], ["His English is getting better. He is making a lot of ___.", "그의 영어가 좋아지고 있다. 실력이 많이 늘고 있다.", "progress"]]],
+    ["n", "능력 · 용량", "🏟️", [
+      ["ability", "능력", "무엇을 할 수 있는 힘이나 재주다. ability to …로 쓴다.", "She has the ability to learn quickly.", "그녀는 빨리 배우는 능력이 있다."],
+      ["capacity", "수용력, 능력", "얼마나 담거나 만들 수 있는지를 말한다.", "The factory is working at full capacity.", "그 공장은 최대한으로 돌아가고 있다."],
+    ], [["The concert hall has a seating ___ of 2,000.", "그 공연장의 좌석은 2,000석이다.", "capacity"], ["He showed great musical ___ when he was only four.", "그는 겨우 네 살 때 뛰어난 음악적 능력을 보였다.", "ability"]]],
+    ["n", "감정 · 기분", "🎭", [
+      ["emotion", "감정", "기쁨, 분노, 두려움 같은 강한 감정이다.", "He couldn't hide his emotions.", "그는 감정을 숨길 수 없었다."],
+      ["mood", "기분, 분위기", "한동안 이어지는 기분이다. in a good mood로 쓴다.", "The music changed my mood.", "그 음악이 내 기분을 바꿔 놓았다."],
+    ], [["Don't talk to him now. He's in a bad ___.", "지금은 그에게 말 걸지 마. 기분이 안 좋아.", "mood"], ["Anger is a strong ___ that all people feel at times.", "분노는 누구나 가끔 느끼는 강한 감정이다.", "emotion"]]],
+    ["n", "부족 · 없음", "🚱", [
+      ["lack", "부족, 결핍", "필요한 것이 모자라거나 없다. a lack of로 쓴다.", "The plant died from a lack of water.", "그 식물은 물이 부족해서 죽었다."],
+      ["shortage", "(공급) 부족", "필요한 만큼 구할 수 없다. water shortage처럼 명사 뒤에도 쓴다.", "There is a shortage of nurses.", "간호사가 부족하다."],
+      ["absence", "결석, 없음", "사람이 그 자리에 없거나 어떤 것이 없다.", "Nobody noticed his absence.", "아무도 그가 없다는 것을 알아채지 못했다."],
+    ], [["He has missed three classes. His teacher is worried about his ___ from school.", "그는 수업에 세 번 빠졌다. 선생님은 그의 결석을 걱정한다.", "absence"], ["After months without rain, the city faced a serious water ___.", "몇 달 동안 비가 오지 않아 그 도시는 심각한 물 부족을 겪었다.", "shortage"]]],
+    ["n", "태도 · 행동", "🙂", [
+      ["attitude", "태도, 마음가짐", "어떻게 생각하고 느끼는지를 말한다. attitude toward로 쓴다.", "She has a positive attitude toward life.", "그녀는 삶을 대하는 태도가 긍정적이다."],
+      ["behavior", "행동", "겉으로 보이는 행동이다. 동물에게도 쓴다.", "The boy was punished for bad behavior.", "그 소년은 나쁜 행동으로 벌을 받았다."],
+    ], [["Scientists use cameras to record animal ___ in the wild.", "과학자들은 카메라로 야생 동물의 행동을 기록한다.", "behavior"], ["Change your negative ___ toward math, and you may start to like it.", "수학을 부정적으로 보는 태도를 바꾸면 수학이 좋아질지도 모른다.", "attitude"]]],
+  ],
+
+  adult: [
+    ["n", "요금", "🎫", [
+      ["fee", "(서비스) 요금, 수수료", "전문가의 서비스나 가입, 입장에 내는 돈이다.", "The lawyer's fee was high.", "변호사 비용이 비쌌다."],
+      ["fare", "(교통) 요금", "버스, 택시, 비행기를 탈 때 내는 돈이다.", "How much is the taxi fare?", "택시 요금이 얼마예요?"],
+      ["charge", "(청구되는) 요금", "서비스를 이용한 값으로 청구되는 돈이다. free of charge는 '무료로'다.", "There is an extra charge for parking.", "주차 요금이 따로 있습니다."],
+    ], [["The bus ___ has gone up by 200 won.", "버스 요금이 200원 올랐다.", "fare"], ["Breakfast is included free of ___.", "아침 식사는 무료로 포함되어 있습니다.", "charge"]]],
+    ["n", "급여", "💵", [
+      ["salary", "연봉, 월급", "보통 정해진 금액을 매달 받는 급여다. 주로 사무직에 쓴다.", "Her salary is paid on the 25th.", "그녀의 월급은 25일에 나온다."],
+      ["wage", "임금, 시급", "일한 시간이나 날짜로 계산하는 급여다.", "He earns an hourly wage.", "그는 시급을 받는다."],
+    ], [["The government raised the minimum ___ to 10,000 won an hour.", "정부는 최저 임금을 시간당 만 원으로 올렸다.", "wage"], ["The manager gets a fixed annual ___ of 60 million won, no matter how many hours she works.", "그 관리자는 일한 시간과 상관없이 정해진 연봉 6천만 원을 받는다.", "salary"]]],
+    ["n", "영수증 · 청구서", "🧾", [
+      ["receipt", "영수증", "돈을 냈다는 증거로 받는다.", "Would you like a receipt?", "영수증 드릴까요?"],
+      ["invoice", "청구서, 송장", "얼마를 내야 하는지 적어서 보낸다.", "We sent the invoice by email.", "청구서를 이메일로 보냈습니다."],
+    ], [["You've already paid, so here is your ___. Keep it as proof.", "결제하셨으니 영수증을 드릴게요. 증빙용으로 보관하세요.", "receipt"], ["Please pay the amount on this ___ within 30 days.", "이 청구서의 금액을 30일 안에 내 주세요.", "invoice"]]],
+    ["n", "고객", "🛍️", [
+      ["customer", "(가게의) 손님, 고객", "가게에서 물건을 사는 사람이다.", "The customer asked for a refund.", "손님이 환불을 요청했다."],
+      ["client", "의뢰인, 고객", "변호사나 디자이너에게 일을 맡긴 사람이나 회사다.", "I have a meeting with a client.", "의뢰인과 회의가 있다."],
+    ], [["The lawyer promised to defend her ___ in court.", "변호사는 법정에서 의뢰인을 변호하겠다고 약속했다.", "client"], ["The supermarket gives a free bag to each ___ at the checkout.", "그 슈퍼마켓은 계산대에서 손님마다 봉투를 공짜로 준다.", "customer"]]],
+    ["n", "약속 · 예약", "📆", [
+      ["appointment", "(만날) 약속, 진료 예약", "병원이나 업무로 정해진 시간에 사람을 만나는 약속이다.", "I have an appointment with the doctor.", "진료 예약이 있다."],
+      ["reservation", "(자리) 예약", "식당, 호텔, 비행기의 자리나 방을 잡아 두는 것이다.", "We have a dinner reservation at seven.", "우리는 일곱 시에 저녁 식사를 예약해 두었다."],
+      ["promise", "(하겠다는) 약속", "무엇을 꼭 하겠다고 하는 말이다.", "She kept her promise.", "그녀는 약속을 지켰다."],
+    ], [["My tooth hurts, so I made an ___ to see the dentist.", "이가 아파서 치과 진료를 예약했다.", "appointment"], ["He broke his ___ to quit drinking.", "그는 술을 끊겠다는 약속을 어겼다.", "promise"]]],
+    ["n", "임대", "🔑", [
+      ["rent", "집세, 임대료", "집이나 사무실을 빌려 쓰고 정기적으로 내는 돈이다.", "Our rent is due on the first.", "우리 집세는 매달 1일에 내야 한다."],
+      ["lease", "임대차 계약", "정해진 기간 동안 집이나 차를 빌리는 계약이다.", "Our lease ends in May.", "우리 임대차 계약은 5월에 끝난다."],
+      ["deposit", "보증금, 계약금", "미리 맡기는 돈이다. 보증금은 문제가 없으면 나중에 돌려받는다.", "The deposit is two months' rent.", "보증금은 두 달 치 집세다."],
+    ], [["We signed a two-year ___ for the apartment.", "우리는 그 아파트를 2년 동안 빌리는 계약서에 서명했다.", "lease"], ["When we moved out, the landlord returned our full ___.", "우리가 이사 나갈 때 집주인은 보증금을 전액 돌려주었다.", "deposit"]], "mix"],
+    ["n", "직업 · 경력", "📈", [
+      ["job", "일자리, 직업", "돈을 벌려고 하는 일을 가장 흔히 말한다.", "He lost his job last month.", "그는 지난달에 일자리를 잃었다."],
+      ["career", "경력, 직업 생활", "오랫동안 한 분야에서 쌓아 온 직업 생활이다.", "She had a long career in teaching.", "그녀는 오랫동안 교직에 있었다."],
+      ["occupation", "직업", "서류에 적는 격식 있는 말이다.", "Please write your occupation here.", "여기에 직업을 적어 주세요."],
+    ], [["The student works evenings at a part-time ___ in a cafe.", "그 학생은 저녁마다 카페에서 아르바이트를 한다.", "job"], ["After one bad injury, the player's 20-year soccer ___ came to an end.", "큰 부상 한 번으로 그 선수의 20년 축구 인생은 끝났다.", "career"]]],
+    ["n", "보증 · 보험", "🛡️", [
+      ["warranty", "품질 보증(서)", "산 물건이 고장 나면 고쳐 주거나 바꿔 준다는 약속이다.", "This laptop has a one-year warranty.", "이 노트북은 보증 기간이 1년이다."],
+      ["insurance", "보험", "사고나 병에 대비해 보험료를 내고 가입한다.", "Do you have car insurance?", "자동차 보험에 들었나요?"],
+    ], [["My health ___ paid most of the hospital bill.", "병원비는 대부분 건강 보험으로 냈다.", "insurance"], ["The new TV stopped working, but the maker fixed it for free because it was still under ___.", "새 TV가 고장 났지만 아직 보증 기간이라 제조사가 무료로 고쳐 주었다.", "warranty"]], "mix"],
+    ["n", "약", "💊", [
+      ["medicine", "약, 의학", "약을 두루 말한다. 보통 셀 수 없다. '의학'이라는 뜻도 있다.", "Did you take your medicine?", "약 먹었어요?"],
+      ["pill", "알약", "삼켜 먹는 알약 하나하나를 말한다.", "This pill is hard to swallow.", "이 알약은 삼키기 어렵다."],
+      ["prescription", "처방전, 처방약", "의사가 어떤 약을 먹으라고 써 준 것이다.", "The doctor wrote me a prescription.", "의사가 처방전을 써 주었다."],
+    ], [["The label says to swallow one small white ___ after each meal.", "설명서에는 식사 후에 작은 흰색 알약을 한 알씩 먹으라고 쓰여 있다.", "pill"], ["He studied ___ at university and became a doctor.", "그는 대학에서 의학을 공부해 의사가 되었다.", "medicine"]]],
+    ["n", "빚", "🏦", [
+      ["loan", "대출(금)", "은행 등에서 빌린 돈이다. get a loan으로 쓴다.", "We got a loan to buy a house.", "우리는 집을 사려고 대출을 받았다."],
+      ["debt", "빚", "갚아야 할 돈 전체다. in debt는 '빚이 있는'이다.", "He finally paid off his debts.", "그는 마침내 빚을 다 갚았다."],
+    ], [["He spent more than he earned and is now deeply in ___.", "그는 번 돈보다 많이 써서 지금 빚이 아주 많다.", "debt"], ["I filled out a form at the bank to apply for a student ___.", "나는 학자금 대출을 신청하려고 은행에서 서류를 썼다.", "loan"]]],
+    ["n", "내야 하는 돈", "🚓", [
+      ["tax", "세금", "나라에 내는 돈이다.", "The price includes tax.", "가격에 세금이 포함되어 있다."],
+      ["toll", "통행료", "고속도로나 다리를 지날 때 내는 돈이다.", "There is a toll on this road.", "이 도로는 통행료가 있다."],
+      ["fine", "벌금, 과태료", "법이나 규칙을 어겨서 내는 돈이다.", "The library charged me a fine.", "도서관에서 연체료를 물렸다."],
+    ], [["The police officer stopped him, and he had to pay a ___ for speeding.", "경찰관이 그를 세웠고, 그는 속도위반 벌금을 내야 했다.", "fine"], ["Workers pay income ___ to the government every year.", "직장인은 해마다 정부에 소득세를 낸다.", "tax"]], "mix"],
+    ["v", "고치다 · 바꾸다", "🔧", [
+      ["repair", "수리하다", "고장 난 것을 고쳐서 다시 쓴다.", "He repaired the roof.", "그는 지붕을 수리했다."],
+      ["replace", "교체하다", "헌것을 빼고 새것으로 바꾼다. replace A with B로 쓴다.", "We replaced the old sofa.", "우리는 낡은 소파를 새것으로 바꿨다."],
+    ], [["The battery is dead and can't be fixed, so ___ it with a new one.", "배터리가 다 되어 고칠 수 없으니 새것으로 바꾸세요.", "replace"], ["If they can ___ my old phone, I won't need to buy a new one.", "쓰던 휴대폰을 수리할 수 있다면 새로 살 필요가 없다.", "repair"]]],
+    ["v", "첨부하다 · 동봉하다", "✉️", [
+      ["attach", "첨부하다", "이메일에 파일을 붙인다. attach A to B로 쓴다.", "I attached the report to this email.", "이 이메일에 보고서를 첨부했습니다."],
+      ["enclose", "동봉하다", "편지 봉투나 소포 안에 함께 넣는다.", "I have enclosed a copy of my passport.", "여권 사본을 동봉했습니다."],
+    ], [["I forgot to ___ the file to my email, so I'm sending it again.", "이메일에 파일을 첨부하는 것을 깜빡해서 다시 보냅니다.", "attach"], ["If you write to us, please ___ a stamp inside the envelope for our reply.", "편지를 보내실 때는 답장용 우표를 봉투 안에 동봉해 주세요.", "enclose"]]],
+    ["v", "알리다", "📢", [
+      ["notify", "(사람에게) 알리다, 통지하다", "정해진 사람에게 알린다. notify 사람 of로 쓴다.", "Please notify us of any changes.", "변경 사항이 있으면 저희에게 알려 주세요."],
+      ["announce", "발표하다", "여러 사람에게 공식적으로 알린다. 뒤에 발표할 내용이 바로 온다.", "The company announced a new plan.", "회사는 새로운 계획을 발표했다."],
+    ], [["We will ___ you of the result by email.", "결과는 이메일로 알려 드리겠습니다.", "notify"], ["The company will ___ its new phone on live TV.", "그 회사는 TV 생방송에서 새 휴대폰을 발표할 것이다.", "announce"]]],
+    ["v", "신청하다 · 제출하다", "📝", [
+      ["apply", "지원하다, 신청하다", "일자리나 비자 등을 신청한다. apply for로 쓴다.", "I applied for a new passport.", "나는 새 여권을 신청했다."],
+      ["submit", "제출하다", "서류나 보고서를 낸다. 뒤에 서류가 바로 온다.", "She submitted her essay on time.", "그녀는 에세이를 제때 제출했다."],
+    ], [["I'd like to ___ for the sales job.", "영업직에 지원하고 싶습니다.", "apply"], ["Please ___ your report by Friday.", "금요일까지 보고서를 제출해 주세요.", "submit"]]],
+    ["v", "얻다", "🪙", [
+      ["earn", "(일해서) 벌다", "일해서 돈을 번다. earn a living은 '생계를 꾸리다'다.", "She earns 3 million won a month.", "그녀는 한 달에 3백만 원을 번다."],
+      ["gain", "얻다, 늘다", "경험을 얻거나 몸무게가 늘 때 쓴다.", "I gained a lot of experience there.", "나는 거기에서 많은 경험을 쌓았다."],
+      ["win", "이기다, (상 · 복권에) 당첨되다", "대회, 상, 복권에 쓴다.", "He won the lottery.", "그는 복권에 당첨되었다."],
+    ], [["If you eat fast food every night, you will ___ weight.", "매일 밤 패스트푸드를 먹으면 살이 찔 것이다.", "gain"], ["He drives a taxi ten hours a day to ___ a living.", "그는 생계를 꾸리려고 하루에 열 시간씩 택시를 몬다.", "earn"]]],
+    ["v", "돈을 쓰다", "💳", [
+      ["spend", "(돈을) 쓰다", "물건이나 서비스에 돈을 쓴다. spend A on B로 쓴다.", "We spend too much on food.", "우리는 식비를 너무 많이 쓴다."],
+      ["invest", "투자하다", "이익을 얻으려고 돈이나 시간을 들인다. invest in으로 쓴다.", "The company invested in new technology.", "그 회사는 신기술에 투자했다."],
+    ], [["How much do you ___ on coffee each month?", "한 달에 커피값으로 얼마를 쓰나요?", "spend"], ["Many people ___ in real estate to make a profit.", "많은 사람이 이익을 내려고 부동산에 투자한다.", "invest"]]],
+    ["v", "지불하다 · 형편이 되다", "🏷️", [
+      ["pay", "지불하다", "돈을 낸다. 산 물건 앞에는 for를 쓴다.", "I'll pay for dinner.", "저녁은 내가 살게."],
+      ["afford", "(살) 형편이 되다", "돈이나 시간이 충분하다. 보통 can이나 can't와 함께 쓴다.", "We can't afford a vacation this year.", "올해는 휴가 갈 형편이 안 된다."],
+    ], [["Can I ___ by credit card?", "신용카드로 계산해도 되나요?", "pay"], ["That house is too expensive. We can't ___ it.", "그 집은 너무 비싸요. 우리 형편으로는 살 수 없어요.", "afford"]], "mix"],
+    ["v", "돈을 찾다 · 보내다", "🏧", [
+      ["withdraw", "인출하다", "계좌에서 돈을 찾는다.", "I withdrew some cash from the ATM.", "나는 현금 인출기에서 돈을 조금 찾았다."],
+      ["transfer", "이체하다, 옮기다", "다른 계좌로 돈을 보낸다. 다른 부서로 옮길 때도 쓴다.", "I transferred the rent this morning.", "오늘 아침에 집세를 이체했다."],
+    ], [["I need paper cash, so I'll ___ 50,000 won from the ATM.", "현금이 필요해서 현금 인출기에서 5만 원을 찾을 거예요.", "withdraw"], ["Please ___ the money from your account to mine.", "당신 계좌에서 제 계좌로 돈을 이체해 주세요.", "transfer"]], "mix"],
+    ["v", "늘리다 · 넓히다", "📐", [
+      ["extend", "연장하다, 늘이다", "기간이나 길이를 늘인다.", "They extended the deadline by a week.", "그들은 마감을 일주일 연장했다."],
+      ["expand", "확장하다, 커지다", "크기나 사업의 규모를 키운다.", "The cafe is expanding quickly.", "그 카페는 빠르게 규모를 키우고 있다."],
+    ], [["My visa ends soon. Can I ___ it for another month?", "비자가 곧 끝나요. 한 달 더 연장할 수 있나요?", "extend"], ["Metals ___ and get bigger when they are heated.", "금속은 열을 받으면 팽창해서 커진다.", "expand"]]],
+    ["v", "언급하다 · 참고하다", "📄", [
+      ["mention", "언급하다, 말하다", "짧게 말한다. 뒤에 to 없이 내용이 바로 온다.", "She didn't mention her new job.", "그녀는 새 직장 얘기를 하지 않았다."],
+      ["refer", "참고하다, 가리키다", "자료를 참고하거나 무엇을 가리킨다. 이 뜻으로는 refer to로 쓴다.", "Please refer to the attached file.", "첨부 파일을 참고해 주세요."],
+    ], [["For more details, please ___ to page ten of the manual.", "자세한 내용은 설명서 10쪽을 참고하세요.", "refer"], ["Did he ___ when he would come back?", "그가 언제 돌아온다고 말했나요?", "mention"]]],
+    ["v", "낫다 · 치료하다", "🏥", [
+      ["recover", "회복하다", "아픈 사람이 다시 건강해진다. recover from으로 쓴다.", "She recovered quickly after the surgery.", "그녀는 수술 후 빨리 회복했다."],
+      ["cure", "치료하다, 낫게 하다", "약이나 치료로 병을 낫게 한다. 뒤에 병이나 사람이 온다.", "The new drug cured him.", "그 신약이 그를 낫게 했다."],
+    ], [["It may take a month to ___ from the flu.", "독감에서 회복하는 데 한 달이 걸릴 수도 있다.", "recover"], ["Scientists are looking for a drug to ___ this disease.", "과학자들은 이 병을 치료할 약을 찾고 있다.", "cure"]]],
+    ["a", "가능한 · 편리한", "📱", [
+      ["available", "이용할 수 있는, 시간이 되는", "사람이 시간이 되거나 물건을 구할 수 있다.", "Are you available on Monday?", "월요일에 시간 되세요?"],
+      ["convenient", "편리한, 편한", "이용하기 쉽거나 시간, 장소가 편하다. 사람을 주어로 쓰지 않는다.", "The subway is fast and convenient.", "지하철은 빠르고 편리하다."],
+    ], [["Is Dr. Kim ___ to see me this afternoon?", "김 선생님이 오늘 오후에 저를 봐 주실 시간이 되나요?", "available"], ["Using the app is easier and more ___ than going to the bank.", "앱을 쓰는 것이 은행에 가는 것보다 쉽고 편리하다.", "convenient"]]],
+    ["a", "책임 있는 · 믿을 만한", "🧑‍💼", [
+      ["responsible", "책임이 있는, 책임감 있는", "맡은 일에 책임이 있다. responsible for로 쓴다.", "Who is responsible for this project?", "이 프로젝트는 누가 책임지고 있나요?"],
+      ["reliable", "믿을 만한", "늘 제대로 하거나 고장이 없어 믿을 수 있다. 물건에도 쓴다.", "He is a reliable worker.", "그는 믿을 만한 직원이다."],
+    ], [["You are ___ for your own actions.", "자기 행동은 자기가 책임져야 한다.", "responsible"], ["My old car is still very ___. It never breaks down.", "내 차는 오래되었지만 아직 아주 믿을 만하다. 고장이 전혀 없다.", "reliable"]]],
+    ["a", "유효한 · 합법적인", "🛂", [
+      ["valid", "유효한", "여권, 표, 쿠폰 등을 아직 쓸 수 있다.", "This ticket is valid for one day.", "이 표는 하루 동안 유효하다."],
+      ["legal", "합법적인, 법률의", "법으로 허락된다. 법과 관련된 것에도 쓴다.", "She gave me legal advice.", "그녀는 나에게 법률 조언을 해 주었다."],
+    ], [["This coupon is ___ until December 31.", "이 쿠폰은 12월 31일까지 쓸 수 있다.", "valid"], ["Is it ___ to park here, or is it against the law?", "여기에 주차해도 되나요, 아니면 법에 어긋나나요?", "legal"]]],
+    ["a", "국내의 · 지역의", "🗺️", [
+      ["domestic", "국내의", "한 나라 안의 것이다. international의 반대말이다.", "The domestic terminal is on the left.", "국내선 터미널은 왼쪽에 있습니다."],
+      ["local", "지역의, 현지의", "어떤 동네나 지역의 것이다.", "We ate at a local restaurant.", "우리는 현지 식당에서 먹었다."],
+    ], [["The plane will land in Paris at 9 a.m. ___ time.", "비행기는 현지 시각으로 오전 9시에 파리에 도착합니다.", "local"], ["Flights from Seoul to Jeju are ___, not international.", "서울에서 제주로 가는 항공편은 국제선이 아니라 국내선이다.", "domestic"]]],
+    ["n", "목적 · 목표", "🥅", [
+      ["purpose", "목적", "왜 하는지를 말한다. on purpose는 '일부러'다.", "What is the purpose of your visit?", "방문 목적이 무엇입니까?"],
+      ["goal", "목표", "앞으로 이루고 싶은 것이다. reach a goal로 쓴다.", "We reached our sales goal.", "우리는 판매 목표를 달성했다."],
+    ], [["It wasn't an accident. He did it on ___.", "그건 사고가 아니었다. 그가 일부러 한 일이었다.", "purpose"], ["Our team worked hard and reached its sales ___ of 100 cars.", "우리 팀은 열심히 일해서 자동차 100대 판매 목표를 달성했다.", "goal"]]],
+    ["n", "재료", "🧂", [
+      ["ingredient", "(음식) 재료", "음식이나 화장품에 들어가는 재료다.", "Mix the ingredients in a bowl.", "그릇에 재료를 섞으세요."],
+      ["material", "재료, 자료", "옷이나 건물을 만드는 재료다. 수업이나 회의 자료도 말한다.", "Cotton is a soft material.", "면은 부드러운 소재다."],
+    ], [["Flour is the main ___ in bread.", "밀가루는 빵의 주재료다.", "ingredient"], ["Brick is a common building ___ for houses.", "벽돌은 집을 지을 때 흔히 쓰는 건축 재료다.", "material"]]],
+    ["n", "일정 · 안건", "🗒️", [
+      ["schedule", "일정(표)", "언제 무엇을 하는지 정한 것이다. behind schedule은 '일정보다 늦은'이다.", "My schedule is full this week.", "이번 주는 일정이 꽉 찼다."],
+      ["agenda", "회의 안건", "회의에서 다룰 내용을 적은 목록이다.", "Let's move on to the next item on the agenda.", "다음 안건으로 넘어갑시다."],
+    ], [["The project is two weeks behind ___.", "프로젝트가 일정보다 2주 늦어졌다.", "schedule"], ["The first item on today's meeting ___ is the budget.", "오늘 회의의 첫 번째 안건은 예산이다.", "agenda"]]],
+    ["n", "지점 · 부서", "🏢", [
+      ["branch", "지점", "은행이나 가게가 다른 곳에 낸 지점이다.", "The bank has a branch near my house.", "그 은행은 우리 집 근처에 지점이 있다."],
+      ["department", "부서", "회사 안에서 맡은 일에 따라 나눈 조직이다.", "She works in the marketing department.", "그녀는 마케팅 부서에서 일한다."],
+    ], [["Our Seoul bank just opened a new ___ in Busan.", "서울에 있는 우리 은행이 얼마 전 부산에 새 지점을 열었다.", "branch"], ["The human resources ___ on the third floor handles hiring.", "채용은 3층 인사부에서 맡고 있다.", "department"]]],
+  ],
+});
+
+;
+
+/* ── data/antonyms.js ── */
+// ↔️ 반대말: [품사, 단어, 뜻, 반대말, 뜻, 두 단어가 모두 든 예문, 해석]
+const ANTONYM_SRC = {
+  "elementary-low": [
+    ["a", "hot", "뜨거운", "cold", "차가운", "Soup is hot, but ice cream is cold.", "수프는 뜨겁지만 아이스크림은 차가워요."],
+    ["a", "big", "큰", "small", "작은", "A bear is big, but a mouse is small.", "곰은 크지만 쥐는 작아요."],
+    ["a", "happy", "행복한", "sad", "슬픈", "I was sad, but now I'm happy.", "나는 슬펐지만 지금은 행복해요."],
+    ["a", "fast", "빠른", "slow", "느린", "A rabbit is fast, but a turtle is slow.", "토끼는 빠르지만 거북이는 느려요."],
+    ["a", "tall", "키가 큰", "short", "키가 작은", "My dad is tall, but I am short.", "우리 아빠는 키가 크지만 나는 키가 작아요."],
+    ["a", "old", "나이 든", "young", "어린, 젊은", "Grandpa is old, but my sister is young.", "할아버지는 나이가 많지만 내 동생은 어려요."],
+    ["a", "good", "좋은", "bad", "나쁜", "Milk is good for you, but too much candy is bad.", "우유는 몸에 좋지만 사탕을 너무 많이 먹으면 나빠요."],
+    ["a", "clean", "깨끗한", "dirty", "더러운", "My hands are clean, but my shoes are dirty.", "내 손은 깨끗하지만 신발은 더러워요."],
+    ["a", "full", "배부른", "hungry", "배고픈", "I was hungry, but now I'm full.", "나는 배고팠지만 지금은 배불러요."],
+    ["a", "wet", "젖은", "dry", "마른", "My hair is wet, but my towel is dry.", "내 머리는 젖었지만 수건은 말랐어요."],
+    ["v", "open", "열다", "close", "닫다", "Open the window and close the door.", "창문을 열고 문을 닫아."],
+    ["v", "sit", "앉다", "stand", "서다", "Dogs can sit, and some can stand on two legs.", "개는 앉을 수 있고, 두 발로 설 수 있는 개도 있어요."],
+    ["v", "come", "오다", "go", "가다", "Come here first, and then go to bed.", "먼저 이리 왔다가 자러 가렴."],
+    ["v", "push", "밀다", "pull", "당기다", "Push the door to go in, and pull it to come out.", "들어갈 때는 문을 밀고, 나올 때는 당기세요."],
+    ["v", "laugh", "웃다", "cry", "울다", "Babies laugh and cry a lot.", "아기는 많이 웃고 많이 울어요."],
+    ["d", "up", "위로", "down", "아래로", "The ball goes up and down.", "공이 위아래로 움직여요."],
+    ["d", "in", "안에", "out", "밖에", "The cat goes in and out.", "고양이가 들락날락해요."],
+    ["d", "on", "켜진", "off", "꺼진", "The light goes on and off.", "불이 켜졌다 꺼졌다 해요."],
+    ["n", "day", "낮", "night", "밤", "We play in the day and sleep at night.", "우리는 낮에 놀고 밤에 자요."],
+    ["n", "front", "앞", "back", "뒤", "I sit in the front, and he sits in the back.", "나는 앞에 앉고 그는 뒤에 앉아요."],
+  ],
+  "elementary-mid": [
+    ["a", "easy", "쉬운", "difficult", "어려운", "Question one is easy, but question two is difficult.", "1번 문제는 쉽지만 2번 문제는 어려워요."],
+    ["a", "heavy", "무거운", "light", "가벼운", "A rock is heavy, but a feather is light.", "돌은 무겁지만 깃털은 가벼워요."],
+    ["a", "early", "이른, 일찍", "late", "늦은, 늦게", "Mom gets up early, but I get up late.", "엄마는 일찍 일어나지만 나는 늦게 일어나요."],
+    ["a", "strong", "강한", "weak", "약한", "Lions are strong, but baby lions are weak.", "사자는 강하지만 새끼 사자는 약해요."],
+    ["a", "cheap", "싼", "expensive", "비싼", "The pencil is cheap, but the phone is expensive.", "연필은 싸지만 휴대폰은 비싸요."],
+    ["a", "noisy", "시끄러운", "quiet", "조용한", "The street is noisy, but my room is quiet.", "거리는 시끄럽지만 내 방은 조용해요."],
+    ["a", "thick", "두꺼운", "thin", "얇은", "This book is thick, but that one is thin.", "이 책은 두껍지만 저 책은 얇아요."],
+    ["a", "rich", "부유한", "poor", "가난한", "The rich man helped the poor family.", "부자가 가난한 가족을 도와주었어요."],
+    ["a", "same", "같은", "different", "다른", "We have the same hat but different shoes.", "우리는 모자는 같지만 신발은 달라요."],
+    ["a", "safe", "안전한", "dangerous", "위험한", "The park is safe, but the road is dangerous.", "공원은 안전하지만 도로는 위험해요."],
+    ["a", "right", "맞는", "wrong", "틀린", "Two answers are right, and one is wrong.", "답 두 개는 맞고 하나는 틀렸어요."],
+    ["a", "full", "가득 찬", "empty", "텅 빈", "My cup is full, but yours is empty.", "내 컵은 가득 찼지만 네 컵은 비었어요."],
+    ["v", "win", "이기다", "lose", "지다", "Sometimes we win, and sometimes we lose.", "우리는 이길 때도 있고 질 때도 있어요."],
+    ["v", "remember", "기억하다", "forget", "잊다", "I remember her face, but I always forget her name.", "나는 그녀의 얼굴은 기억하지만 이름은 늘 잊어버려요."],
+    ["v", "buy", "사다", "sell", "팔다", "They buy old bikes, fix them, and sell them.", "그들은 헌 자전거를 사서 고친 뒤에 팔아요."],
+    ["v", "start", "시작하다", "finish", "끝내다", "We start school at nine and finish at three.", "우리는 학교 수업을 아홉 시에 시작해서 세 시에 끝내요."],
+    ["v", "arrive", "도착하다", "leave", "떠나다", "Buses arrive and leave every ten minutes.", "버스는 10분마다 도착하고 떠나요."],
+    ["v", "ask", "묻다", "answer", "대답하다", "You ask the questions, and I'll answer them.", "네가 질문하면 내가 대답할게."],
+    ["d", "inside", "안에", "outside", "밖에", "It's warm inside but cold outside.", "안은 따뜻하지만 밖은 추워요."],
+    ["d", "always", "항상", "never", "절대 … 않다", "I always eat breakfast and never skip it.", "나는 항상 아침을 먹고 절대 거르지 않아요."],
+  ],
+  "elementary-high": [
+    ["a", "wide", "넓은", "narrow", "좁은", "The river is wide, but the bridge is narrow.", "강은 넓지만 다리는 좁아요."],
+    ["a", "deep", "깊은", "shallow", "얕은", "This pool is deep, but that one is shallow.", "이 수영장은 깊지만 저 수영장은 얕아요."],
+    ["a", "polite", "예의 바른", "rude", "무례한", "Be polite, even when others are rude.", "다른 사람이 무례하더라도 예의 바르게 행동하세요."],
+    ["a", "lazy", "게으른", "diligent", "부지런한", "The ant is diligent, but the grasshopper is lazy.", "개미는 부지런하지만 베짱이는 게을러요."],
+    ["a", "careful", "조심하는", "careless", "조심성 없는", "A careful driver is safer than a careless one.", "조심하는 운전자가 조심성 없는 운전자보다 안전해요."],
+    ["a", "healthy", "건강한", "sick", "아픈", "I was sick last week, but I'm healthy now.", "나는 지난주에 아팠지만 지금은 건강해요."],
+    ["a", "ancient", "고대의", "modern", "현대의", "Rome has ancient temples and modern shops.", "로마에는 고대 신전도 있고 현대식 가게도 있어요."],
+    ["a", "possible", "가능한", "impossible", "불가능한", "Flying to the moon was once impossible, but now it's possible.", "달에 가는 일은 예전에는 불가능했지만 이제는 가능해요."],
+    ["a", "useful", "쓸모 있는", "useless", "쓸모없는", "A map is useful, but a broken compass is useless.", "지도는 쓸모 있지만 고장 난 나침반은 쓸모없어요."],
+    ["a", "smooth", "매끄러운", "rough", "거친", "The glass is smooth, but the rock is rough.", "유리는 매끄럽지만 바위는 거칠어요."],
+    ["a", "public", "공공의", "private", "개인의", "This is a private garden, not a public park.", "여기는 공원이 아니라 개인 정원이에요."],
+    ["v", "borrow", "빌리다", "lend", "빌려주다", "May I borrow a pen, or can you lend me a pencil?", "펜을 빌려도 될까, 아니면 연필을 빌려줄래?"],
+    ["v", "raise", "올리다", "lower", "내리다", "Raise your arms, and then lower them slowly.", "팔을 올렸다가 천천히 내리세요."],
+    ["v", "catch", "(버스를) 잡아타다", "miss", "(버스를) 놓치다", "Hurry to catch the bus, or you will miss it.", "서둘러 버스를 타. 안 그러면 놓칠 거야."],
+    ["v", "succeed", "성공하다", "fail", "실패하다", "You may fail many times before you succeed.", "성공하기 전에 여러 번 실패할 수도 있어요."],
+    ["v", "agree", "동의하다", "disagree", "동의하지 않다", "Some of us agree, and others disagree.", "우리 가운데 동의하는 사람도 있고 아닌 사람도 있어요."],
+    ["v", "appear", "나타나다", "disappear", "사라지다", "Stars appear at night and disappear in the morning.", "별은 밤에 나타났다가 아침이면 사라져요."],
+    ["n", "war", "전쟁", "peace", "평화", "After the long war, peace finally came.", "긴 전쟁이 끝나고 마침내 평화가 찾아왔어요."],
+    ["n", "beginning", "시작, 처음", "end", "끝", "I read the book from beginning to end.", "나는 그 책을 처음부터 끝까지 읽었어요."],
+    ["d", "forward", "앞으로", "backward", "뒤로", "Take one step forward and two steps backward.", "앞으로 한 걸음, 뒤로 두 걸음 가세요."],
+  ],
+  middle: [
+    ["v", "accept", "받아들이다", "refuse", "거절하다", "You can accept or refuse the invitation.", "초대를 받아들여도 되고 거절해도 된다."],
+    ["v", "increase", "늘다, 늘리다", "decrease", "줄다, 줄이다", "Prices increase in summer and decrease in winter.", "가격은 여름에 오르고 겨울에 내린다."],
+    ["v", "include", "포함하다", "exclude", "제외하다", "Prices include tax but exclude delivery.", "가격에 세금은 포함되지만 배송비는 제외된다."],
+    ["v", "attack", "공격하다", "defend", "방어하다", "Some players attack while others defend.", "공격하는 선수도 있고 수비하는 선수도 있다."],
+    ["v", "allow", "허락하다", "forbid", "금지하다", "Some schools allow phones, but others forbid them.", "휴대폰을 허용하는 학교도 있고 금지하는 학교도 있다."],
+    ["v", "save", "아끼다", "waste", "낭비하다", "Save water; don't waste it.", "물을 아껴 쓰고 낭비하지 마라."],
+    ["v", "praise", "칭찬하다", "blame", "탓하다, 나무라다", "Praise people when they do well instead of always blaming them.", "늘 나무라지만 말고 잘했을 때는 칭찬해라."],
+    ["v", "float", "뜨다", "sink", "가라앉다", "Wood will float, but stones will sink.", "나무는 물에 뜨지만 돌은 가라앉는다."],
+    ["v", "hide", "숨기다", "show", "보여 주다", "Don't hide your feelings; show them.", "감정을 숨기지 말고 보여 줘."],
+    ["v", "connect", "연결하다", "separate", "떼어 놓다", "Bridges connect towns that rivers separate.", "다리는 강으로 갈라진 마을을 이어 준다."],
+    ["a", "guilty", "유죄의", "innocent", "무죄의", "Is he guilty or innocent?", "그는 유죄인가, 무죄인가?"],
+    ["a", "permanent", "영구적인", "temporary", "일시적인", "It started as a temporary job but became permanent.", "처음에는 임시직이었지만 정규직이 되었다."],
+    ["a", "positive", "긍정적인", "negative", "부정적인", "Try to turn negative thoughts into positive ones.", "부정적인 생각을 긍정적인 생각으로 바꿔 봐."],
+    ["a", "active", "적극적인", "passive", "소극적인", "Be an active learner, not a passive one.", "소극적으로 배우지 말고 적극적으로 배워라."],
+    ["a", "major", "주요한, 큰", "minor", "사소한, 작은", "We fixed the major problems and left the minor ones.", "우리는 큰 문제는 고치고 사소한 문제는 남겨 두었다."],
+    ["a", "generous", "너그러운", "selfish", "이기적인", "He used to be selfish, but now he is generous.", "그는 예전에 이기적이었지만 지금은 너그럽다."],
+    ["n", "victory", "승리", "defeat", "패배", "The team enjoyed a victory after three defeats.", "그 팀은 세 번 패배한 뒤 승리의 기쁨을 맛보았다."],
+    ["n", "advantage", "장점, 유리한 점", "disadvantage", "단점, 불리한 점", "Every plan has an advantage and a disadvantage.", "모든 계획에는 장점과 단점이 있다."],
+    ["n", "question", "질문, 의문", "answer", "답, 대답", "Read the question before you write the answer.", "답을 쓰기 전에 질문을 읽어라."],
+    ["n", "arrival", "도착", "departure", "출발", "The board shows arrival and departure times.", "안내판에 도착 시각과 출발 시각이 나온다."],
+  ],
+  high: [
+    ["v", "expand", "커지다, 확장하다", "shrink", "줄어들다", "Some companies expand while others shrink.", "커지는 회사도 있고 작아지는 회사도 있다."],
+    ["v", "conceal", "숨기다", "reveal", "드러내다", "He tried to conceal the truth, but his face revealed it.", "그는 진실을 숨기려 했지만 얼굴에 다 드러났다."],
+    ["v", "preserve", "보존하다", "destroy", "파괴하다", "We should preserve forests, not destroy them.", "우리는 숲을 파괴하지 말고 보존해야 한다."],
+    ["v", "encourage", "격려하다", "discourage", "기를 꺾다, 막다", "Good teachers encourage students and never discourage them.", "좋은 교사는 학생을 격려하고 절대 기를 꺾지 않는다."],
+    ["v", "approve", "승인하다", "reject", "거부하다", "The committee can approve or reject the plan.", "위원회는 그 계획을 승인하거나 거부할 수 있다."],
+    ["v", "simplify", "단순하게 하다", "complicate", "복잡하게 하다", "Let's simplify the rules, not complicate them.", "규칙을 복잡하게 하지 말고 단순하게 하자."],
+    ["v", "admit", "인정하다", "deny", "부인하다", "He neither admitted nor denied the rumor.", "그는 소문을 인정하지도 부인하지도 않았다."],
+    ["v", "unite", "하나로 뭉치다", "divide", "나누다, 분열시키다", "Music can unite people whom politics divide.", "음악은 정치로 갈라진 사람들을 하나로 묶을 수 있다."],
+    ["v", "ascend", "올라가다", "descend", "내려가다", "It takes longer to ascend the mountain than to descend it.", "산을 내려가는 것보다 올라가는 데 시간이 더 걸린다."],
+    ["v", "construct", "건설하다", "demolish", "철거하다", "They will demolish the old school and construct a new one.", "그들은 낡은 학교를 철거하고 새 학교를 지을 것이다."],
+    ["a", "abstract", "추상적인", "concrete", "구체적인", "Use concrete examples to explain abstract ideas.", "추상적인 개념은 구체적인 예로 설명해라."],
+    ["a", "voluntary", "자발적인", "compulsory", "의무적인", "The trip is voluntary, but the class is compulsory.", "여행은 원하는 사람만 가지만 수업은 꼭 들어야 한다."],
+    ["a", "optimistic", "낙관적인", "pessimistic", "비관적인", "She is optimistic, but her brother is pessimistic.", "그녀는 낙관적이지만 남동생은 비관적이다."],
+    ["a", "superior", "더 뛰어난", "inferior", "더 못한", "The new model is superior, and the old one is inferior.", "새 모델이 더 좋고 예전 모델은 그보다 못하다."],
+    ["a", "artificial", "인공의", "natural", "천연의, 자연의", "I prefer natural light to artificial light.", "나는 인공조명보다 자연광을 더 좋아한다."],
+    ["a", "rigid", "융통성 없는, 뻣뻣한", "flexible", "융통성 있는, 유연한", "The old schedule was rigid, but the new one is flexible.", "예전 일정은 융통성이 없었지만 새 일정은 조정할 수 있다."],
+    ["a", "abundant", "풍부한", "scarce", "부족한, 드문", "Food is abundant in summer but scarce in winter.", "먹이는 여름에는 풍부하지만 겨울에는 부족하다."],
+    ["a", "internal", "내부의", "external", "외부의", "The doctor checked for internal and external injuries.", "의사는 몸 안팎에 다친 곳이 있는지 확인했다."],
+    ["n", "majority", "다수", "minority", "소수", "The majority agreed, but a minority did not.", "다수는 찬성했지만 소수는 찬성하지 않았다."],
+    ["n", "strength", "강점, 힘", "weakness", "약점, 약함", "Know both your strength and your weakness.", "자신의 강점과 약점을 모두 알아야 한다."],
+  ],
+  adult: [
+    ["n", "income", "수입", "expense", "지출, 비용", "Compare your monthly income with each expense.", "한 달 수입과 지출 항목을 하나씩 비교해 보세요."],
+    ["n", "profit", "이익", "loss", "손실", "Last year's loss became this year's profit.", "작년에는 손실이 났지만 올해는 이익이 났다."],
+    ["n", "employer", "고용주", "employee", "직원", "The employer thanked each employee.", "고용주는 직원 한 사람 한 사람에게 고마움을 전했다."],
+    ["n", "landlord", "집주인", "tenant", "세입자", "The tenant called the landlord about the leak.", "세입자는 물이 새서 집주인에게 전화했다."],
+    ["v", "hire", "고용하다", "fire", "해고하다", "Only the owner can hire or fire workers.", "사장만 직원을 고용하거나 해고할 수 있다."],
+    ["v", "deposit", "입금하다", "withdraw", "출금하다", "You can deposit or withdraw cash at this ATM.", "이 현금 인출기에서 현금을 입금하거나 출금할 수 있다."],
+    ["v", "import", "수입하다", "export", "수출하다", "We import coffee and export cars.", "우리는 커피를 수입하고 자동차를 수출한다."],
+    ["v", "speed up", "속도를 높이다", "slow down", "속도를 줄이다", "Don't speed up here; slow down near the school.", "여기서 속도를 높이지 말고, 학교 근처에서는 속도를 줄이세요."],
+    ["v", "check in", "체크인하다", "check out", "체크아웃하다", "You can check in at three and must check out by eleven.", "체크인은 세 시부터이고, 체크아웃은 열한 시까지 해야 합니다."],
+    ["v", "gain", "(살이) 찌다, 얻다", "lose", "(살이) 빠지다, 잃다", "It's easy to gain weight but hard to lose it.", "살이 찌기는 쉽지만 빼기는 어렵다."],
+    ["v", "turn up", "(소리를) 키우다", "turn down", "(소리를) 줄이다", "Turn up the radio, but turn down the TV.", "라디오 소리는 키우고 TV 소리는 줄여 줘."],
+    ["a", "full-time", "전일제의", "part-time", "시간제의", "She moved from a part-time job to a full-time one.", "그녀는 시간제 일을 하다가 전일제 일자리로 옮겼다."],
+    ["a", "domestic", "국내의", "international", "국제의", "The domestic and international terminals are far apart.", "국내선 터미널과 국제선 터미널은 멀리 떨어져 있다."],
+    ["a", "formal", "격식을 차린", "casual", "편한, 격식 없는", "Wear formal clothes to the interview and casual ones to the picnic.", "면접에는 정장을, 소풍에는 편한 옷을 입으세요."],
+    ["a", "refundable", "환불되는", "non-refundable", "환불이 안 되는", "The cheap ticket is non-refundable, but this one is refundable.", "싼 표는 환불이 안 되지만 이 표는 환불된다."],
+    ["a", "vacant", "비어 있는", "occupied", "사용 중인", "Room 5 is occupied, but room 6 is vacant.", "5호실은 사용 중이지만 6호실은 비어 있다."],
+    ["a", "mandatory", "의무적인", "optional", "선택할 수 있는", "The safety class is mandatory, but the tour is optional.", "안전 교육은 꼭 받아야 하지만 견학은 선택이다."],
+    ["a", "gross", "(세금을) 떼기 전의", "net", "(세금을) 뗀 후의", "My gross pay is 3 million won, but my net pay is less.", "내 급여는 세전으로 3백만 원이지만 실수령액은 더 적다."],
+    ["a", "experienced", "경험이 많은", "inexperienced", "경험이 부족한", "An experienced nurse trains the inexperienced ones.", "경험 많은 간호사가 경험이 부족한 간호사들을 가르친다."],
+    ["a", "available", "구할 수 있는", "unavailable", "구할 수 없는", "The black one is available, but the red one is unavailable.", "검은색은 살 수 있지만 빨간색은 살 수 없다."],
+  ],
+};
+
+;
+
 /* ── data/affixes.js ── */
 // 접두사 · 접미사: 단어 조각의 뜻을 알면 처음 보는 단어도 짐작할 수 있다.
 // 행: [접사, 뜻, 설명, [[원래 단어, 만든 단어, 만든 단어 뜻], ...]]. 만든 단어는 전체에서 겹치지 않는다.
@@ -23385,6 +24294,8 @@ function normalizeProfile(profile) {
     p.wordLast = Object.fromEntries([...old, ...recent]);
   }
   if (!isPlainObject(p.playLast)) p.playLast = {};
+  // 비슷한 말 · 반대말 문제가 마지막으로 나온 때 (안 나온 문제부터 내려고)
+  if (!isPlainObject(p.relLast)) p.relLast = {};
   if (!Array.isArray(p.diary)) p.diary = [];
   p.shop ||= {};
   p.shop.spent ||= 0;
@@ -23450,7 +24361,7 @@ function normalizeProfile(profile) {
   if (p.testStars !== true) delete p.testStars;
   delete p.transcendPet;
   if (p.diag && !(typeof p.diag === "object" && levelById(p.diag.levelId) && /^\d{4}-\d{2}-\d{2}$/.test(p.diag.date))) delete p.diag;
-  for (const section of ["grammar", "reading", "chunks", "basics", "irregular", "verbPattern", "drill", "speaking", "listening", "writing", "idiom", "affix", "exam", "crossword", "roleplay", "email", "picture", "memory", "spelling", "weekly", "topic", "numbers", "sounds", "story", "speed", "wordchain", "bingo", "aloud", "wordsearch", "wordguess", "riddle", "sentdict", "typing", "wordlist", "monster", "wordrain", "xmas", "pairs", "chant", "culture", "drawgame", "school", "house", "biz", "fishing", "coloring", "basket", "balloon", "parentTalk", "konglish", "linking", "dailyWrite", "board", "clock", "blocks", "storeGame", "tableTalk", "treasure", "position", "blend", "animal20", "scene"]) {
+  for (const section of ["grammar", "reading", "chunks", "basics", "irregular", "verbPattern", "drill", "speaking", "listening", "writing", "idiom", "affix", "synonym", "antonym", "exam", "crossword", "roleplay", "email", "picture", "memory", "spelling", "weekly", "topic", "numbers", "sounds", "story", "speed", "wordchain", "bingo", "aloud", "wordsearch", "wordguess", "riddle", "sentdict", "typing", "wordlist", "monster", "wordrain", "xmas", "pairs", "chant", "culture", "drawgame", "school", "house", "biz", "fishing", "coloring", "basket", "balloon", "parentTalk", "konglish", "linking", "dailyWrite", "board", "clock", "blocks", "storeGame", "tableTalk", "treasure", "position", "blend", "animal20", "scene"]) {
     // 백업 파일에서 온 엉뚱한 값(글자 · 배열 · 숫자 아닌 점수)은 버린다
     const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
     const sec = obj(p[section]);
@@ -23529,6 +24440,12 @@ function markWordSeen(profile, wordId, levelId) {
   profile.wordLast[wordId] = Math.floor(Date.now() / 1000);
   const cutoff = daysAgoKey(WORD_SEEN_KEEP_DAYS);
   for (const [id, v] of Object.entries(profile.wordSeen)) if (!(v.date >= cutoff)) delete profile.wordSeen[id];
+}
+
+function markRelatedSeen(profileName, questionId) {
+  updateProfile(profileName, (profile) => {
+    profile.relLast[questionId] = Math.floor(Date.now() / 1000);
+  });
 }
 
 // 놀이 게임에 나온 단어 (다음 게임에서는 안 나온 단어부터)
@@ -24145,6 +25062,12 @@ function importBackup(data) {
       .map((l) => ({ id: l.id, title: cleanText(l.title, 20) || "단어장", words: l.words.map((w) => ({ w: cleanText(w?.w, 40), ko: cleanText(w?.ko, 60) })).filter((w) => w.w && w.ko).slice(0, 100) }));
     const nowSec = Math.floor(Date.now() / 1000);
     for (const key of ["wordLast", "playLast"]) p[key] = Object.fromEntries(Object.entries(p[key]).filter(([id, t]) => findWordById(id) && Number.isFinite(t) && t > 0).map(([id, t]) => [id, Math.min(nowSec, Math.floor(t))]));
+    p.relLast = Object.fromEntries(
+      Object.entries(p.relLast)
+        .filter(([id, t]) => /^[sa]\|[a-z-]+\|[a-z -]+(\|[0-9p])?$/.test(id) && Number.isFinite(t) && t > 0)
+        .slice(0, 2000)
+        .map(([id, t]) => [id, Math.min(nowSec, Math.floor(t))])
+    );
     p.missionWeeks = p.missionWeeks.filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-60);
     p.bonusStars = Math.max(0, Math.floor(Number(p.bonusStars) || 0));
     p.homeHidden = [...new Set(p.homeHidden.filter(isPinId))].slice(0, 100);
@@ -25700,6 +26623,7 @@ function renderHomeScreen(root, ctx) {
           ${homeTile({ id: "vacationBtn", emoji: "⛄", title: "방학 계획표", meta: getProfileData(profileName).vacation ? escapeHtml(getProfileData(profileName).vacation.title) : "계획 세우기" })}
           ${homeTile({ id: "chantBtn", emoji: "🎵", title: "챈트", meta: `${sectionCount(profileName, "chant", CHANTS)} / ${CHANTS.length}곡` })}
           ${homeTile({ id: "cultureBtn", emoji: "🌍", title: "세계 문화", meta: `카드 ${sectionCount(profileName, "culture", CULTURE_CARDS)} / ${CULTURE_CARDS.length}` })}
+          ${homeTile({ id: "relatedBtn", emoji: "🟰", title: "비슷한 말 · 반대말", meta: "look · see · watch" })}
           ${homeTile({ id: "idiomsBtn", emoji: "🔗", title: "숙어 · 표현", meta: `${sectionCount(profileName, "idiom", IDIOM_SETS)} / ${IDIOM_SETS.length} 단계` })}
           ${show.advanced ? homeTile({ id: "affixesBtn", emoji: "🔠", title: "접두사 · 접미사", meta: `${sectionCount(profileName, "affix", AFFIX_SETS)} / ${AFFIX_SETS.length} 묶음` }) : ""}
         </div>
@@ -25838,6 +26762,7 @@ function renderHomeScreen(root, ctx) {
   bind("speakingBtn", actions.openSpeaking);
   bind("listeningBtn", actions.openListening);
   bind("writingBtn", actions.openWriting);
+  bind("relatedBtn", actions.openRelated);
   bind("idiomsBtn", actions.openIdioms);
   bind("examBtn", actions.openExam);
   bind("crosswordBtn", actions.openCrossword);
@@ -28182,6 +29107,322 @@ const AFFIX_SCREEN = {
 
 ;
 
+/* ── js/screens/relatedWords.js ── */
+// 🟰 비슷한 말 · ↔️ 반대말: 단계별 정리 → 예문 → 10문제 퀴즈, 단어 · 뜻으로 찾기
+const REL_TEST_SIZE = 10;
+const REL_KINDS = {
+  synonym: { emoji: "🟰", title: "비슷한 말", unit: "묶음" },
+  antonym: { emoji: "↔️", title: "반대말", unit: "쌍" },
+};
+
+// id는 단계 + 첫 단어로 만든다 (순서를 바꾸거나 끼워 넣어도 '안 나온 것부터' 기록이 그대로 남게)
+const SYNONYM_GROUPS = Object.fromEntries(
+  Object.entries(SYNONYM_SRC).map(([levelId, rows]) => [
+    levelId,
+    rows.map(([pos, title, emoji, words, blanks, mix]) => ({
+      id: `s|${levelId}|${words[0][0]}`,
+      levelId,
+      pos,
+      title,
+      emoji,
+      mix: mix === "mix",
+      words: words.map(([word, ko, tip, en, tr]) => ({ word, ko, tip, en, tr })),
+      blanks: blanks.map(([q, ko, answer]) => ({ q, ko, answer })),
+    })),
+  ])
+);
+const ANTONYM_PAIRS = Object.fromEntries(
+  Object.entries(ANTONYM_SRC).map(([levelId, rows]) => [
+    levelId,
+    rows.map(([pos, a, aKo, b, bKo, en, tr]) => ({ id: `a|${levelId}|${a}`, levelId, pos, words: [{ word: a, ko: aKo }, { word: b, ko: bKo }], en, tr })),
+  ])
+);
+
+// 뜻 글자는 다르지만 같이 보기로 내면 정답이 둘처럼 보이는 묶음 (묶음의 첫 단어로 적는다)
+const SYNONYM_APART = {
+  "elementary-low": [["big", "tall", "many"], ["see", "find"], ["bring", "catch"], ["like", "want"], ["hot", "cold"]],
+  "elementary-mid": [["talk", "answer", "tell"], ["visit", "stay", "arrive", "enter", "travel"], ["quiet", "alone", "tired"], ["city", "beach"], ["win", "break"], ["afraid", "wrong"]],
+  "elementary-high": [["let", "agree"], ["decide", "change", "agree"], ["attend", "gather", "collect"], ["sad", "sore", "hard"], ["help", "spend"], ["discover", "collect"], ["fit", "agree"], ["famous", "interested"]],
+  middle: [["complain", "describe", "suggest", "refuse"], ["provide", "suggest"], ["avoid", "refuse"], ["common", "possible"], ["expect", "realize"], ["search", "realize"], ["chance", "way"], ["reason", "fault"], ["reason", "subject"], ["respect", "expect"], ["steal", "borrow"], ["achieve", "realize"], ["fair", "common"]],
+  high: [
+    ["distinguish", "confirm", "observe", "examine", "evaluate", "infer", "imply"],
+    ["ensure", "confirm", "trust"],
+    ["affect", "contribute", "cause"],
+    ["imply", "reveal"],
+    ["quit", "postpone"],
+    ["aware", "able"],
+    ["criticize", "examine", "evaluate"],
+    ["confirm", "reveal"],
+    ["emotion", "attitude"],
+  ],
+  adult: [
+    ["fee", "salary", "rent", "tax", "receipt", "loan"],
+    ["apply", "attach", "notify", "mention"],
+    ["earn", "spend", "recover"],
+    ["repair", "recover"],
+    ["repair", "withdraw"],
+    ["pay", "spend", "withdraw"],
+    ["earn", "extend"],
+    ["purpose", "schedule", "appointment"],
+    ["available", "valid", "responsible"],
+  ],
+};
+const ANTONYM_APART = {
+  "elementary-low": [["happy", "good"], ["good", "clean"], ["big", "tall"], ["old", "big"]],
+  "elementary-mid": [["heavy", "strong", "thick", "rich"], ["start", "arrive"], ["same", "right"], ["easy", "safe"], ["cheap", "rich"]],
+  "elementary-high": [["wide", "deep"], ["polite", "careful", "lazy"], ["possible", "useful"], ["catch", "succeed"], ["smooth", "polite"]],
+  middle: [["accept", "include", "allow", "connect"], ["praise", "accept"], ["increase", "save"], ["positive", "active", "generous"], ["attack", "connect"], ["victory", "advantage"]],
+  high: [["preserve", "construct", "unite", "expand"], ["encourage", "approve", "admit"], ["conceal", "admit"], ["optimistic", "superior", "abundant"], ["rigid", "voluntary"], ["majority", "strength"]],
+  adult: [["income", "profit"], ["employer", "landlord"], ["deposit", "gain", "import"], ["speed up", "turn up"], ["mandatory", "formal"], ["vacant", "available"], ["hire", "import"]],
+};
+
+function relApart(kind, a, b) {
+  const table = (kind === "synonym" ? SYNONYM_APART : ANTONYM_APART)[a.levelId] || [];
+  const key = (g) => g.words.map((w) => w.word);
+  return table.some((set) => key(a).some((w) => set.includes(w)) && key(b).some((w) => set.includes(w)));
+}
+
+// 오답 보기: 같은 단계의 다른 묶음에서, 뜻이 겹치지 않는 것만. 품사가 같은 것을 먼저 쓴다.
+function relDistractors(kind, group, groups, n = 3) {
+  const own = group.words.map((w) => w.word);
+  const others = shuffle(groups.filter((g) => g !== group && !relApart(kind, group, g)));
+  const picked = [];
+  for (const g of [...others.filter((x) => x.pos === group.pos), ...others.filter((x) => x.pos !== group.pos)]) {
+    const w = shuffle(g.words).find((x) => !own.includes(x.word) && !picked.includes(x.word) && !group.words.some((o) => meaningsClash(o.ko, x.ko)));
+    if (w) picked.push(w.word);
+    if (picked.length === n) break;
+  }
+  return picked;
+}
+
+const relCompareHtml = (group) => group.words.map((w) => `<b>${w.word}</b> ${w.ko}<br>${w.tip}`).join("<br><br>");
+
+function synonymBlankQuestion(group, i) {
+  const b = group.blanks[i];
+  const full = b.q.replace("___", b.answer);
+  return {
+    id: `${group.id}|${i}`,
+    kind: "synonym",
+    label: "빈칸에 어울리는 말은?",
+    q: b.q,
+    ko: b.ko,
+    choices: shuffle(group.words.map((w) => w.word)),
+    correctAnswer: b.answer,
+    explain: relCompareHtml(group),
+    summary: full,
+    listenText: full,
+    selectedAnswer: null,
+  };
+}
+
+function synonymPickQuestion(group, groups) {
+  const [w, answer] = shuffle(group.words);
+  return {
+    id: `${group.id}|p`,
+    kind: "synonym",
+    label: "비슷한 말은?",
+    q: w.word,
+    big: true,
+    ko: `예) ${w.en}`,
+    choices: shuffle([answer.word, ...relDistractors("synonym", group, groups)]),
+    correctAnswer: answer.word,
+    explain: relCompareHtml(group),
+    summary: `${w.word} ≈ ${answer.word}`,
+    listenText: w.en,
+    selectedAnswer: null,
+  };
+}
+
+function antonymQuestion(pair, groups) {
+  const [w, answer] = shuffle(pair.words);
+  return {
+    id: pair.id,
+    kind: "antonym",
+    label: "반대말은?",
+    q: w.word,
+    big: true,
+    ko: w.ko,
+    choices: shuffle([answer.word, ...relDistractors("antonym", pair, groups)]),
+    correctAnswer: answer.word,
+    explain: `<b>${w.word}</b> ${w.ko} ↔ <b>${answer.word}</b> ${answer.ko}<br>${pair.en}<br>${pair.tr}`,
+    summary: `${w.word} ↔ ${answer.word}`,
+    listenText: pair.en,
+    selectedAnswer: null,
+  };
+}
+
+// 안 나온 묶음 → 오래된 묶음 순서로 10개. 묶음 안에서도 안 나온 문제부터 낸다.
+function buildSynonymQuestions(levelId, last = {}) {
+  const groups = SYNONYM_GROUPS[levelId] || [];
+  const ids = (g) => [...g.blanks.map((_, i) => `${g.id}|${i}`), ...(g.mix ? [] : [`${g.id}|p`])];
+  const groupLast = Object.fromEntries(groups.map((g) => [g.id, Math.max(...ids(g).map((id) => last[id] || 0))]));
+  const questions = freshFirst(groups, groupLast)
+    .slice(0, REL_TEST_SIZE)
+    .map((g) => {
+      const next = freshFirst(ids(g).map((id) => ({ id })), last)[0].id;
+      return next.endsWith("|p") ? synonymPickQuestion(g, groups) : synonymBlankQuestion(g, Number(next.split("|").pop()));
+    });
+  return shuffle(questions);
+}
+
+function buildAntonymQuestions(levelId, last = {}) {
+  const pairs = ANTONYM_PAIRS[levelId] || [];
+  return shuffle(freshFirst(pairs, last).slice(0, REL_TEST_SIZE).map((p) => antonymQuestion(p, pairs)));
+}
+
+// 단어는 앞부분, 뜻은 들어 있는 글자로 찾는다. 내 단계가 먼저, 나머지는 낮은 단계부터.
+function searchRelated(kind, query, myLevelId) {
+  const q = query.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!q) return [];
+  const table = kind === "synonym" ? SYNONYM_GROUPS : ANTONYM_PAIRS;
+  const order = [...LEVELS.filter((l) => l.id === myLevelId), ...LEVELS.filter((l) => l.id !== myLevelId)];
+  const compact = (s) => s.replace(/\s+/g, "");
+  const english = /^[a-z][a-z '-]*$/.test(q);
+  const hit = (g) =>
+    english
+      ? g.words.some((w) => w.word.startsWith(q) || w.word.split(/[ -]/).some((part) => part.startsWith(q)))
+      : [g.title || "", ...g.words.map((w) => w.ko)].some((t) => compact(t).includes(compact(q)));
+  return order.flatMap((l) => (table[l.id] || []).filter(hit));
+}
+
+let relView = { profileName: null, kind: "synonym", levelId: null, query: "", openId: null };
+
+function relGroupHtml(g, open) {
+  return `
+    <details class="basic-grade vp-group rel-group" data-group="${g.id}" style="--accent:${levelById(g.levelId).color}" ${open ? "open" : ""}>
+      <summary class="basic-grade-title"><span class="rel-sum"><b>${g.emoji} ${g.words.map((w) => w.word).join(" · ")}</b><small>${g.title}${g.mix ? ` <span class="rel-mix">헷갈리는 말</span>` : ""}</small></span></summary>
+      <div class="vp-body">
+        <ul class="vp-list">
+          ${g.words
+            .map(
+              (w) => `
+          <li class="vp-verb">
+            <p class="vp-verb-head rel-head">${speakBtnHtml(w.word)}<b>${w.word}</b> <span>${w.ko}</span></p>
+            <p class="lesson-point-text">${w.tip}</p>
+            <div class="lesson-example">${speakBtnHtml(w.en)}<div><p class="lesson-example-en">${w.en}</p><p class="lesson-example-ko">${w.tr}</p></div></div>
+          </li>`
+            )
+            .join("")}
+        </ul>
+      </div>
+    </details>`;
+}
+
+function relPairHtml(p) {
+  return `
+    <li class="vp-verb">
+      <div class="rel-pair">
+        ${p.words.map((w) => `<div class="rel-side">${speakBtnHtml(w.word)}<div><b>${w.word}</b><small>${w.ko}</small></div></div>`).join(`<span class="rel-arrow" aria-label="반대말">↔</span>`)}
+      </div>
+      <div class="lesson-example">${speakBtnHtml(p.en)}<div><p class="lesson-example-en">${p.en}</p><p class="lesson-example-ko">${p.tr}</p></div></div>
+    </li>`;
+}
+
+const relListHtml = (kind, list, openId) =>
+  kind === "synonym" ? list.map((g) => relGroupHtml(g, g.id === openId)).join("") : `<ul class="vp-list">${list.map(relPairHtml).join("")}</ul>`;
+
+function renderRelatedWordsScreen(root, ctx, redrawn = false) {
+  const { profileName, startTest, back } = ctx;
+  const myLevel = myLevelOf(profileName) || LEVELS[0].id;
+  // 단계는 사람마다 다르므로, 프로필이나 내 단계가 바뀌면 처음 상태로 되돌린다
+  if (relView.profileName !== profileName || relView.myLevel !== myLevel) relView = { profileName, myLevel, kind: relView.kind, levelId: myLevel, query: "", openId: null };
+  const { kind, levelId } = relView;
+  const level = levelById(levelId);
+  const list = (kind === "synonym" ? SYNONYM_GROUPS : ANTONYM_PAIRS)[levelId] || [];
+  const best = getSectionBest(profileName, kind, levelId);
+  const redraw = () => renderRelatedWordsScreen(root, ctx, true);
+
+  root.innerHTML = `
+    <div class="screen screen-vp${redrawn ? " no-anim" : ""}">
+      <button class="back-btn" id="backBtn">← 홈</button>
+      <h1 class="title">🟰 비슷한 말 · 반대말</h1>
+      <p class="subtitle">뜻이 비슷해도 쓰임은 달라요</p>
+      <div class="segmented segmented--wide" role="tablist" aria-label="종류">
+        ${Object.entries(REL_KINDS).map(([id, k]) => `<button class="segmented-btn${id === kind ? " active" : ""}" data-kind="${id}" role="tab" aria-selected="${id === kind}">${k.emoji} ${k.title}</button>`).join("")}
+      </div>
+      <div class="home-search"><input id="relSearch" type="search" placeholder="🔎 단어나 뜻으로 찾기" aria-label="단어나 뜻으로 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(relView.query)}"></div>
+      <div id="relResults"></div>
+      <div id="relBrowse">
+        <div class="level-pick rel-levels" role="group" aria-label="단계">
+          ${LEVELS.map((l) => `<button class="pick-chip${l.id === levelId ? " active" : ""}" data-level="${l.id}" aria-pressed="${l.id === levelId}">${shortLevelLabel(l)}${l.id === myLevel ? " ★" : ""}</button>`).join("")}
+        </div>
+        <p class="settings-help">${shortLevelLabel(level)} ${list.length}${REL_KINDS[kind].unit}${best ? ` · 최고 ${best.correct}/${best.total}` : ""} · ★는 내 단계예요</p>
+        <button class="primary-btn" id="relTest">✏️ 퀴즈 풀기 (${REL_TEST_SIZE}문제)</button>
+        <div class="rel-list">${relListHtml(kind, list, relView.openId)}</div>
+      </div>
+    </div>
+  `;
+
+  const bindList = (el) => {
+    el.querySelectorAll("[data-speak]").forEach((btn) => btn.addEventListener("click", () => speak(decodeURIComponent(btn.dataset.speak))));
+  };
+  const browse = root.querySelector("#relBrowse");
+  const results = root.querySelector("#relResults");
+  bindList(browse);
+  browse.querySelectorAll(".rel-group").forEach((el) =>
+    el.addEventListener("toggle", () => {
+      if (el.open) relView.openId = el.dataset.group;
+      else if (relView.openId === el.dataset.group) relView.openId = null;
+    })
+  );
+
+  // 찾는 동안에는 결과만 다시 그린다 (입력 칸을 다시 그리면 한글 입력이 끊긴다)
+  const showResults = () => {
+    const query = relView.query.trim();
+    browse.hidden = !!query;
+    if (!query) {
+      results.innerHTML = "";
+      return;
+    }
+    const found = searchRelated(kind, query, myLevel);
+    const other = kind === "synonym" ? "antonym" : "synonym";
+    const otherCount = searchRelated(other, query, myLevel).length;
+    const byLevel = [...new Set(found.map((g) => g.levelId))];
+    results.innerHTML = `
+      ${byLevel
+        .map((id) => {
+          const items = found.filter((g) => g.levelId === id);
+          const l = levelById(id);
+          return `<section class="rel-found"><h2 class="group-title">${l.emoji} ${shortLevelLabel(l)} <small>${items.length}${REL_KINDS[kind].unit}</small></h2>${relListHtml(kind, items, found.length === 1 ? found[0].id : null)}</section>`;
+        })
+        .join("")}
+      ${found.length ? "" : `<p class="settings-help" role="status">${REL_KINDS[kind].title}에는 없는 말이에요. 다른 단어나 뜻으로 찾아보세요.</p>`}
+      ${otherCount ? `<button class="secondary-btn" id="relOther">${REL_KINDS[other].emoji} ${REL_KINDS[other].title}에서 ${otherCount}${REL_KINDS[other].unit} 보기</button>` : ""}
+    `;
+    bindList(results);
+    results.querySelector("#relOther")?.addEventListener("click", () => {
+      relView.kind = other;
+      redraw();
+    });
+  };
+  showResults();
+  root.querySelector("#relSearch").addEventListener("input", (e) => {
+    relView.query = e.target.value;
+    showResults();
+  });
+
+  root.querySelector("#backBtn").addEventListener("click", () => {
+    relView.query = "";
+    back();
+  });
+  root.querySelectorAll("[data-kind]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      relView.kind = btn.dataset.kind;
+      redraw();
+    })
+  );
+  root.querySelectorAll("[data-level]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      relView.levelId = btn.dataset.level;
+      relView.openId = null;
+      redraw();
+    })
+  );
+  root.querySelector("#relTest").addEventListener("click", () => startTest(kind, levelId));
+}
+
+;
+
 /* ── js/screens/exam.js ── */
 // 단원 모의고사: 학년(BASIC_GRADES)마다 20문제, 듣기 · 문법 · 어휘 · 동사 · 숙어를 섞어 100점 만점으로 채점한다.
 const EXAM_SIZE = 20;
@@ -28306,6 +29547,7 @@ function goalTaskCatalog() {
   add("🔀 to부정사 · 동명사", "verbPattern|all", "종합 테스트 80점 이상", (p) => passed(getSectionBest(p, "verbPattern", "all")));
   for (const s of IDIOM_SETS) add("🧩 숙어 · 구동사", `idiom|${s.id}`, `${s.title} 테스트 80점 이상`, (p) => passed(getSectionBest(p, "idiom", s.id)));
   for (const s of AFFIX_SETS) add("🔠 접두사 · 접미사", `affix|${s.id}`, `${s.title.split(":")[0]} 테스트 80점 이상`, (p) => passed(getSectionBest(p, "affix", s.id)));
+  for (const [kind, k] of Object.entries(REL_KINDS)) for (const lv of LEVELS) add("🟰 비슷한 말 · 반대말", `${kind}|${lv.id}`, `${shortLevelLabel(lv)} ${k.title} 퀴즈 80점 이상`, (p) => passed(getSectionBest(p, kind, lv.id)));
   for (const s of LISTENING_SETS) add("🎧 듣기 평가", `listening|${s.levelId}`, `${levelById(s.levelId).label} 80점 이상`, (p) => passed(getSectionBest(p, "listening", s.levelId)));
   for (const g of TALK_GROUPS) add("🎙️ 따라 말하기", `speaking|${g.id}`, `${g.label} 8문장 중 6개 통과`, (p) => passed(getSectionBest(p, "speaking", g.id), 0.75));
   for (const g of BASIC_GRADES) add("✍️ 영작 연습", `writing|${g.id}`, `${g.label} 단어 배열 80점 이상`, (p) => passed(getSectionBest(p, "writing", `order:${g.id}`)));
@@ -33634,6 +34876,7 @@ const HOME_TILE_ALIASES = {
   monsterBtn: "monster 오답 몬스터",
   rainBtn: "rain 비 게임",
   pairsBtn: "pair 반대말 짝",
+  relatedBtn: "synonym antonym 동의어 유의어 반의어 비슷한 단어 헷갈리는 말 차이",
   drawBtn: "draw 그림 그리기",
   typingBtn: "typing 타자 키보드",
   dictationBtn: "dictation 받아쓰기",
@@ -38508,6 +39751,7 @@ function renderReportScreen(root, { profileName, actions }) {
             { name: "🎧 듣기 평가 단계", done: LISTENING_SETS.filter((s) => getSectionBest(profileName, "listening", s.levelId)).length, total: LISTENING_SETS.length },
             { name: "✍️ 영작 연습 학년", done: BASIC_GRADES.filter((g) => getSectionBest(profileName, "writing", `order:${g.id}`) || getSectionBest(profileName, "writing", `type:${g.id}`)).length, total: BASIC_GRADES.length },
             { name: "🧩 숙어 · 🔠 접사", done: sectionDone("idiom", IDIOM_SETS) + sectionDone("affix", AFFIX_SETS), total: IDIOM_SETS.length + AFFIX_SETS.length },
+            { name: "🟰 비슷한 말 · 반대말 퀴즈", done: sectionDone("synonym", LEVELS) + sectionDone("antonym", LEVELS), total: LEVELS.length * 2 },
             { name: "🧩 가로세로 낱말 단계", done: LEVELS.filter((lv) => getSectionBest(profileName, "crossword", lv.id)).length, total: LEVELS.length },
             { name: "📝 단원 모의고사 학년", done: sectionDone("exam", BASIC_GRADES), total: BASIC_GRADES.length },
           ]
@@ -39719,6 +40963,8 @@ function startReadingQuiz(passageId) {
 const startDaily = () => startMc({ type: "daily" }, buildDailyQuestions(currentProfile()));
 const startExam = (gradeId) => startMc({ type: "exam", id: gradeId }, buildExamQuestions(gradeId));
 const startIdiomTest = (setId) => startMc({ type: "idiom", id: setId }, buildIdiomQuestions(setId));
+const REL_BUILDERS = { synonym: buildSynonymQuestions, antonym: buildAntonymQuestions };
+const startRelatedTest = (kind, levelId) => startMc({ type: kind, id: levelId }, REL_BUILDERS[kind](levelId, getProfileData(currentProfile()).relLast));
 const startAffixTest = (setId) => startMc({ type: "affix", id: setId }, buildAffixQuestions(setId));
 const startListening = (levelId) => startMc({ type: "listening", id: levelId }, buildListeningQuestions(levelId));
 const startDrillReview = () => startMc({ type: "drillReview" }, buildDrillReviewQuestions(currentProfile()));
@@ -39771,6 +41017,10 @@ function mcSourceInfo(source) {
     const set = (source.type === "idiom" ? IDIOM_SETS : AFFIX_SETS).find((s) => s.id === source.id);
     const screen = source.type === "idiom" ? "idioms" : "affixes";
     return { label: `${set.emoji} ${set.title}`, level: levelById(set.levelId), quitTo: screen, listScreen: screen };
+  }
+  if (REL_KINDS[source.type]) {
+    const level = levelById(source.id);
+    return { label: `${REL_KINDS[source.type].emoji} ${REL_KINDS[source.type].title} · ${shortLevelLabel(level)}`, level, quitTo: "related", listScreen: "related" };
   }
   if (source.type === "listening") {
     const level = levelById(source.id);
@@ -39836,6 +41086,7 @@ function selectMcAnswer(question, choice) {
     recordAnswerOutcome(currentProfile(), question.id, question.levelId, isCorrect);
   }
   if (question.kind === "grammar") recordGrammarAnswer(currentProfile(), question.id, isCorrect);
+  if (REL_KINDS[question.kind]) markRelatedSeen(currentProfile(), question.id);
   if (question.drill) recordDrillAnswer(currentProfile(), question.id, isCorrect);
   recordActivity(currentProfile());
   set({});
@@ -39872,7 +41123,7 @@ function nextMcQuestion() {
     const [bookId, setId] = mc.source.id.split(":");
     isNewBest = recordSectionResult(currentProfile(), bookId, setId, correct, total);
   }
-  if (["topic", "numbers", "sounds", "story", "riddle", "school", "biz", "scene"].includes(mc.source.type)) isNewBest = recordSectionResult(currentProfile(), mc.source.type, mc.source.id, correct, total);
+  if (["synonym", "antonym", "topic", "numbers", "sounds", "story", "riddle", "school", "biz", "scene"].includes(mc.source.type)) isNewBest = recordSectionResult(currentProfile(), mc.source.type, mc.source.id, correct, total);
   if (mc.source.type === "weekly") isNewBest = recordSectionResult(currentProfile(), "weekly", mc.source.id, correct, total);
   set({ mc: { ...mc, isNewBest }, screen: "mcResult" });
   announceBadges(checkNewBadges(currentProfile()));
@@ -39956,6 +41207,17 @@ function mcResultActions(source, hasWrong) {
         { ...retry, onClick: () => start(source.id) },
         { label: "📖 다시 공부하기", onClick: () => set({ screen }) },
         ...(next ? [{ label: `다음: ${next.emoji} ${next.title}`, onClick: () => start(next.id) }] : []),
+        { label: "🏠 홈으로", onClick: goHome },
+      ],
+    };
+  }
+  if (REL_KINDS[source.type]) {
+    const other = source.type === "synonym" ? "antonym" : "synonym";
+    return {
+      actions: [
+        { ...retry, onClick: () => startRelatedTest(source.type, source.id) },
+        { label: "📖 다시 공부하기", onClick: () => set({ screen: "related" }) },
+        { label: `${REL_KINDS[other].emoji} ${REL_KINDS[other].title} 퀴즈`, onClick: () => startRelatedTest(other, source.id) },
         { label: "🏠 홈으로", onClick: goHome },
       ],
     };
@@ -41001,7 +42263,7 @@ function parentScreen(state) {
     case "level": case "readingList": case "chunkIntro":
     case "settings": case "wrongNote": case "report": case "vocab": case "grammarNotes": case "phonics": case "talk":
     case "irregular": case "verbPattern": case "speakingList": case "listeningList": case "writingList":
-    case "idioms": case "affixes": case "examList": case "goals": case "crosswordList": case "family": case "practiceList":
+    case "idioms": case "affixes": case "related": case "examList": case "goals": case "crosswordList": case "family": case "practiceList":
     case "pictureList": case "stickers": case "petDex": case "memory": case "spellingList":
     case "topicList": case "numbersList": case "soundsList": case "storyList": case "diaryList": case "speedList": case "battleSetup": case "shop":
     case "chainList": case "bingoSetup": case "calendar": case "printSetup":
@@ -41093,7 +42355,7 @@ window.addEventListener("popstate", () => {
 // ── 새 버전 반영: 문제를 푸는 중이 아닐 때 새로고침하고, 보던 화면으로 돌아온다 ──
 const RELOAD_SAFE_SCREENS = new Set([
   "profile", "home", "level", "grammarList", "readingList", "chunkIntro",
-  "vocab", "grammarNotes", "report", "wrongNote", "settings", "phonics", "talk", "irregular", "verbPattern", "speakingList", "listeningList", "writingList", "idioms", "affixes", "examList", "goals", "crosswordList", "family", "practiceList", "pictureList", "stickers", "spellingList", "topicList", "numbersList", "soundsList", "storyList", "diaryList", "speedList", "shop", "chainList", "bingoSetup", "calendar", "printSetup", "wordSearchList", "wordGuessList", "riddleList", "dictationList", "wordLists", "typingList", "roadmap", "wordRainList", "certificate", "advent", "pairsList", "drawSetup", "chantList", "cultureList", "schoolList", "vacation", "houseList", "bizList", "dailyWrite", "fishingList", "coloringList", "boardSetup", "tableTalk", "newsList", "sceneList", "petRoom", "yearReview", "yearGoal", "recArchive", "coupon", "petDex",
+  "vocab", "grammarNotes", "report", "wrongNote", "settings", "phonics", "talk", "irregular", "verbPattern", "speakingList", "listeningList", "writingList", "idioms", "affixes", "related", "examList", "goals", "crosswordList", "family", "practiceList", "pictureList", "stickers", "spellingList", "topicList", "numbersList", "soundsList", "storyList", "diaryList", "speedList", "shop", "chainList", "bingoSetup", "calendar", "printSetup", "wordSearchList", "wordGuessList", "riddleList", "dictationList", "wordLists", "typingList", "roadmap", "wordRainList", "certificate", "advent", "pairsList", "drawSetup", "chantList", "cultureList", "schoolList", "vacation", "houseList", "bizList", "dailyWrite", "fishingList", "coloringList", "boardSetup", "tableTalk", "newsList", "sceneList", "petRoom", "yearReview", "yearGoal", "recArchive", "coupon", "petDex",
 ]);
 const RESUME_KEY = "englishword:resume";
 
@@ -41242,6 +42504,7 @@ function render() {
           openSpeaking: () => set({ screen: "speakingList" }),
           openListening: () => set({ screen: "listeningList" }),
           openWriting: () => set({ screen: "writingList" }),
+          openRelated: () => set({ screen: "related" }),
           openIdioms: () => set({ screen: "idioms" }),
           openExam: () => set({ screen: "examList" }),
           openGoals: () => set({ screen: "goals" }),
@@ -41804,6 +43067,7 @@ function render() {
 
     examList: () => renderExamListScreen(root, { profileName: state.profileName, start: startExam, back: goHome }),
 
+    related: () => renderRelatedWordsScreen(root, { profileName: state.profileName, startTest: startRelatedTest, back: goHome }),
     idioms: () => renderWordPartsScreen(root, { profileName: state.profileName, config: IDIOM_SCREEN, startTest: startIdiomTest, back: goHome }),
     affixes: () => renderWordPartsScreen(root, { profileName: state.profileName, config: AFFIX_SCREEN, startTest: startAffixTest, back: goHome }),
 

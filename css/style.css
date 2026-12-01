@@ -1404,6 +1404,24 @@ button {
 .vp-verb { padding: 10px 12px; border-radius: 12px; background: var(--card-bg); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
 .vp-verb-head { margin: 0; font-size: 17px; }
 .vp-verb-head span { color: var(--muted); font-size: 14px; margin-left: 6px; }
+.rel-sum { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 2px 0; }
+.rel-sum b { font-size: 16px; overflow-wrap: anywhere; }
+.rel-sum small { color: var(--muted); font-size: 13px; font-weight: 700; }
+.rel-mix { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--primary-dark); font-size: 12px; }
+.rel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rel-head span { margin-left: 0; }
+.rel-head .speak-btn, .rel-side .speak-btn { width: 32px; height: 32px; font-size: 13px; flex-shrink: 0; }
+.rel-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.rel-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rel-side > div { display: flex; flex-direction: column; min-width: 0; }
+.rel-side b { font-size: 17px; overflow-wrap: anywhere; }
+.rel-side small { color: var(--muted); font-size: 13px; }
+.rel-arrow { color: var(--primary); font-weight: 800; }
+.rel-levels { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 8px; }
+.rel-levels .pick-chip { min-height: 44px; padding: 8px 4px; font-size: 13px; }
+#relTest { width: 100%; margin-top: 8px; }
+.rel-list { margin-top: 14px; }
+.rel-found { margin-top: 16px; }
 .vp-why { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--accent); }
 
 .transfer-input { width: 100%; min-height: 72px; margin: 10px 0; font-size: 16px; font-family: monospace; resize: vertical; word-break: break-all; }
